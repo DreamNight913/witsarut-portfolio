@@ -11,7 +11,18 @@ The component architecture and case-study reuse are healthy. Desktop at 1440 px 
 1. All routes overflow horizontally at a 320 px browser viewport.
 2. The home hero clips or covers headline text between 768 px and approximately 1080 px. English also creates document-level horizontal overflow at 768 px.
 
-Audit result: **needs responsive fixes before production handoff**.
+Audit result before migration: **responsive fixes were required**.
+
+## Resolution update
+
+Resolved by the Tailwind + shadcn migration:
+
+- Removed the `body` 320 px minimum width that produced horizontal scrolling.
+- Moved the split home hero to the `xl` breakpoint.
+- Allowed headline wrapping below 1360 px.
+- Added shadcn Sheet navigation on mobile.
+- Persisted the selected language through a shared locale hook.
+- Verified every route at 320, 360, 768, 1024, and 1440 px with no horizontal overflow.
 
 ## Step 1 — Home at 320 px
 
@@ -99,7 +110,7 @@ Reuse confirmed:
 
 - `/mevote`, `/hospital`, `/singer-crm`, and `/others` all render the shared `CaseStudyPage`.
 - Case-study copy and media data are centralized in `src/lib/case-studies.ts`.
-- Design tokens are centralized in `src/app/design-tokens.css`.
+- Design tokens are centralized in the Tailwind v4 `@theme` block in `src/app/globals.css`.
 
 Opportunity:
 

@@ -1,11 +1,12 @@
 import type { Metadata, Viewport } from "next";
-import { Kanit } from "next/font/google";
+import { Noto_Sans_Thai } from "next/font/google";
 import "./globals.css";
 
-const kanit = Kanit({
+const notoSansThai = Noto_Sans_Thai({
   subsets: ["thai", "latin"],
   weight: ["300", "400", "500", "600", "700"],
-  variable: "--font-kanit",
+  variable: "--font-noto-sans-thai",
+  display: "swap",
 });
 
 export const metadata: Metadata = {
@@ -28,8 +29,8 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="th">
-      <body className={kanit.variable}>{children}</body>
+    <html lang="th" data-scroll-behavior="smooth">
+      <body className={notoSansThai.variable}>{children}</body>
     </html>
   );
 }
