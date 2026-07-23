@@ -9,9 +9,12 @@ const kanit = Kanit({
 });
 
 export const metadata: Metadata = {
-  title: "วิศรุต ปะวันนา | Digital Product / UX/UI / Graphic Portfolio",
+  title: {
+    default: "วิศรุต ปะวันนา | UX/UI & Digital Product Designer",
+    template: "%s | Witsarut Pawanna",
+  },
   description:
-    "Portfolio bilingual ของวิศรุต ปะวันนา สำหรับงาน Digital Product, UX/UI, Graphic, Workflow และ Developer Handoff",
+    "พอร์ต UX/UI และ Digital Product ของวิศรุต ปะวันนา ครอบคลุม workflow, screen flow, system UI และ developer handoff",
 };
 
 export const viewport: Viewport = {

@@ -1,129 +1,106 @@
 ---
-version: "alpha"
-name: "Employment-first UX/UI Portfolio"
-description: "A Thai UX/UI designer portfolio identity built for full-time hiring decisions while remaining ready for freelance project inquiries."
-colors:
-  ink: "#111110"
-  text: "#F7F7F2"
-  muted: "#B8B3AA"
-  accent: "#D86645"
-  accent-dark: "#B84F34"
-  warm-surface: "#F3EFE7"
-  warm-surface-strong: "#E7DDCF"
-typography:
-  h1:
-    fontFamily: "Kanit"
-    fontSize: "4.55rem"
-    fontWeight: 600
-    lineHeight: 1.22
-    letterSpacing: "0"
-  h2:
-    fontFamily: "Kanit"
-    fontSize: "3rem"
-    fontWeight: 700
-    lineHeight: 1.25
-    letterSpacing: "0"
-  body:
-    fontFamily: "Kanit"
-    fontSize: "1rem"
-    fontWeight: 300
-    lineHeight: 1.75
-    letterSpacing: "0"
-  label:
-    fontFamily: "Kanit"
-    fontSize: "0.84rem"
-    fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0"
-rounded:
-  sm: "4px"
-  md: "8px"
-spacing:
-  base: "8px"
-  xs: "8px"
-  sm: "16px"
-  md: "24px"
-  lg: "32px"
-  xl: "48px"
-  wide-gap: "88px"
-  section: "96px"
-  page-x: "clamp(24px, 5vw, 96px)"
-components:
-  button-primary:
-    backgroundColor: "{colors.accent}"
-    textColor: "#FFFFFF"
-    rounded: "{rounded.md}"
-    height: "56px"
-    padding: "16px 24px"
-  button-secondary:
-    backgroundColor: "transparent"
-    textColor: "{colors.text}"
-    rounded: "{rounded.md}"
-    height: "56px"
-    padding: "16px 24px"
-  project-card:
-    backgroundColor: "#FFFFFF"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-  featured-case:
-    backgroundColor: "rgba(255,255,255,0.54)"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    layout: "editorial split"
-  case-detail:
-    backgroundColor: "{colors.ink}"
-    textColor: "{colors.text}"
-    layout: "narrow narrative with timeline blocks"
-  hero-image:
-    backgroundColor: "#C9A47C"
-    rounded: "0"
-  preview-tile:
-    backgroundColor: "#FFFFFF"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.md}"
-    size: "56px desktop / 48px mobile rail"
+version: "2.0"
+name: "Editorial Evidence Portfolio"
+description: "A recruiter-first editorial portfolio system for Witsarut Pawanna."
+sourceVisual: "Product Design ideation option 1"
 ---
 
-## Overview
+# Editorial Evidence Design System
 
-Employment-first, freelance-ready portfolio. The identity should help recruiters and hiring managers understand role fit quickly, then give freelance clients a secondary but clear path for project inquiries. The main proof points are three project showcases: MeVote Government Voting System, Hospital Patient WebView & Queue Kiosk, and Singer Membership CRM. Together they demonstrate requirement analysis, workflow thinking, UX/UI structure, graphic judgment, and developer handoff.
+The system combines a near-black personal-brand stage with warm editorial case-study surfaces. Its main job is to let a recruiter understand role fit quickly, then see real interface evidence without wading through process-heavy copy.
 
-## Colors
+## Design tokens
 
-The palette uses a near-black stage with warm white typography, then clay orange as the only strong interaction color. Warm surfaces appear after the hero to make project content easier to scan and to keep the page from becoming a one-note dark portfolio.
+The implementation source of truth is [`src/app/design-tokens.css`](src/app/design-tokens.css).
 
-## Typography
+### Color
 
-Use Kanit for every visible text element. Headlines are large and confident but should avoid excessive weight; use 600-700 for headings, 500-700 for controls and metadata, and 300-400 for body copy. Letter spacing stays at 0 so Thai glyphs remain natural and polished.
+| Token | Value | Use |
+| --- | --- | --- |
+| `--color-ink` | `#111110` | Hero, process, contact, case-study dark sections |
+| `--color-paper` | `#F3EFE7` | Main editorial surface |
+| `--color-paper-strong` | `#E7DDCF` | Alternate editorial section |
+| `--color-white` | `#F7F7F2` | Primary text on dark |
+| `--color-muted` | `#8A847B` | Supporting text on light |
+| `--color-muted-on-dark` | `#B8B3AA` | Supporting text on dark |
+| `--color-accent` | `#D86645` | Primary action, eyebrow, active detail |
+| `--color-accent-dark` | `#B84F34` | Primary action hover |
 
-## 8-Point Grid
+Use clay orange as the only strong interaction color. Do not introduce purple/blue gradients, decorative blobs, or glass effects into the portfolio shell.
 
-Use an 8px base unit for layout decisions. Spacing, gaps, card padding, section rhythm, mockup insets, button padding, and fixed navigation sizing should resolve to 8px increments: 8, 16, 24, 32, 40, 48, 56, 64, 72, 80, 96, and 128. Use 4px only for optical details such as small radius and focus offset.
+### Typography
 
-The page rhythm is: compact controls at 8-16px, content groups at 24-32px, section transitions at 72-96px, and large editorial breathing room at 96px. Typography can use responsive type scales, but the space around typography must stay on-grid.
+- Family: Kanit, Thai and Latin subsets.
+- Display: `--type-display`
+- Case title: `--type-h1-case`
+- Section title: `--type-h2`
+- Subsection title: `--type-h3`
+- Body: `--type-body`
+- Large body: `--type-body-lg`
+- Eyebrow/metadata: `--type-small`
 
-UX/UI writing follows the same rhythm. Keep each section headline short, put the clarifying subcopy directly under the headline, then use structured labels for scan points. Avoid repeating the same idea across sections; each block should answer one hiring/client question.
+Display headings use 600 weight with tight line height. Body text uses 300–400 weight and a maximum readable width of `--reading-max`.
 
-## Layout
+### Spacing and layout
 
-The hero follows a three-part composition: role-focused copy, a large portrait, and a vertical rail of capability tiles. Desktop should feel editorial and spacious. Mobile should stack content in reading order: role, headline, value line, CTAs, portrait, then capability tiles.
+- Base unit: 8px.
+- Scale: `--space-1` through `--space-16`.
+- Responsive page inset: `--page-x`.
+- Content maximum: `--content-max`.
+- Maximum corner radius: 8px.
+- Prefer spacing, alignment, typography, and thin dividers before adding surfaces or borders.
 
-Below the hero, the page should prioritize hiring comprehension: snapshot, three project showcase sections, How I Work, Capabilities, and final contact. Section 2 is MeVote Government Voting System, Section 3 is Hospital Patient WebView & Queue Kiosk, and Section 4 is Singer Membership CRM. Each project uses the same showcase system but different narrative emphasis and mock image placement so the work feels consistent without becoming repetitive.
+## Reusable patterns
 
-The MeVote detail page should use a focused narrative layout with overview, challenge, process timeline, handoff deliverables, reflection, and contact.
+The implementation lives in [`src/components/portfolio-patterns.tsx`](src/components/portfolio-patterns.tsx).
 
-## Shapes
+### EditorialHeader
 
-Buttons, project cards, and preview tiles use an 8px maximum radius. The portrait stays square-edged to match the reference image and keep the composition more gallery-like than app-like.
+Brand at left, Work/About language controls at right. It sits on the dark stage and collapses to brand + language control on mobile.
 
-## Components
+### EditorialButton and ArrowLink
 
-Primary buttons use clay orange with white text. Secondary buttons are outlined on dark backgrounds. Project showcase modules are summary-first, with context, challenge, role, process, outcome, deliverables, tags, and a mock image area visible for quick scanning. The case detail page uses timeline blocks to show how a brief becomes workflow, screen flow, UX/UI, and handoff. The fixed preview rail anchors navigation: Home, MeVote, Hospital, Singer, Process, Skills, and Contact.
+- Primary: clay fill, white label.
+- Secondary: transparent, one-pixel outline.
+- Text: clay label with underline and directional icon.
+- All actions use a visible focus ring and at least a 56px target height.
 
-## Motion
+### ProjectMedia
 
-Motion should feel smooth and editorial: short rise/fade entrances, gentle hover lift, and soft image scale. Keep easing natural and respect `prefers-reduced-motion`.
+One real project image, optional project-number label, square edges, no device-placeholder boxes. Project images are stored under `public/image/projects/`.
 
-## Do's and Don'ts
+### FeaturedCase
 
-Do keep contrast high, copy direct, and layouts stable across desktop and mobile. Do use the 8-point grid, warm photography, practical role labels, recruiter-friendly metadata, and concise outcomes. Do place supporting text under its headline when the section is project-led. Do not add off-grid spacing, gradient blobs, purple-blue palettes, decorative SVG hero art, oversized rounded cards, or vague self-promotional copy.
+Editorial split with concise problem/role/outcome evidence and an oversized product visual. Used for MeVote on the homepage.
+
+### ProjectRow
+
+Number, category, title, summary, case-study action, and one real project visual. Used for Hospital, Singer CRM, and Other Projects.
+
+### CaseStudyPage
+
+Shared route template in [`src/components/case-study-page.tsx`](src/components/case-study-page.tsx):
+
+1. Dark numbered project introduction.
+2. Oversized project visual.
+3. Role/surface/focus facts.
+4. Overview and challenge.
+5. Four-step editorial timeline.
+6. Deliverables.
+7. Reflection and contact.
+
+All case content lives in [`src/lib/case-studies.ts`](src/lib/case-studies.ts), so adding or updating a project does not require duplicating the page structure.
+
+## Responsive rules
+
+- Desktop: split hero and large evidence imagery.
+- Tablet: stack major editorial splits while preserving generous spacing.
+- Mobile: hide secondary header links, stack actions, remove multi-column fact layouts, and keep all controls at practical touch sizes.
+- Honor `prefers-reduced-motion`.
+
+## Asset guidance
+
+- Use real or generated interface evidence; never use blank placeholders.
+- Preserve the warm, practical, implementation-ready art direction.
+- Avoid decorative assets that do not explain the work.
+- Keep project visual crops sharp and readable at the consuming component’s aspect ratio.
