@@ -115,12 +115,12 @@ const layoutSource = await readFile(layoutPath, "utf8");
 const globalsSource = await readFile(globalsPath, "utf8");
 
 const requiredLineHeightTokens = [
-  "--text-caption--line-height: 1.125rem;",
-  "--text-label--line-height: 1.3125rem;",
-  "--text-body-sm--line-height: 1.5rem;",
-  "--text-body--line-height: 1.75rem;",
-  "--text-body-lg--line-height: 2rem;",
-  "--text-title-sm--line-height: 2rem;",
+  "--text-caption--line-height: 1.5;",
+  "--text-label--line-height: 1.5;",
+  "--text-body-sm--line-height: 1.65;",
+  "--text-body--line-height: 1.7;",
+  "--text-body-lg--line-height: 1.7;",
+  "--text-title-sm--line-height: 1.5;",
   "--text-title--line-height: 1.3;",
   "--text-heading--line-height: 1.18;",
   "--text-display--line-height: 1.16;",
