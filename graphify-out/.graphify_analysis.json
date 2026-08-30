@@ -1,0 +1,233 @@
+{
+  "communities": {
+    "0": [
+      "components_ui_card",
+      "components_ui_card_card",
+      "components_ui_card_cardcontent",
+      "components_ui_card_cardfooter",
+      "components_ui_card_cardheader",
+      "components_ui_navigation",
+      "components_ui_navigation_navigation",
+      "components_ui_navigation_navigationlink",
+      "components_ui_navigation_navigationlinkvariants",
+      "components_ui_separator",
+      "components_ui_separator_separator",
+      "lib_utils",
+      "lib_utils_cn"
+    ],
+    "1": [
+      "components_portfolio_patterns",
+      "components_portfolio_patterns_arrowlinkprops",
+      "components_portfolio_patterns_headerprops",
+      "components_portfolio_patterns_projectmedia",
+      "components_portfolio_patterns_projectmediaprops",
+      "components_ui_sheet",
+      "components_ui_sheet_sheetcontent",
+      "components_ui_sheet_sheetheader",
+      "components_ui_sheet_sheettitle"
+    ],
+    "2": [
+      "app_mevote_page",
+      "app_mevote_page_mevotepage",
+      "lib_case_studies",
+      "lib_case_studies_casecopy",
+      "lib_case_studies_casestudies",
+      "lib_case_studies_casestudy"
+    ],
+    "3": [
+      "app_layout",
+      "app_layout_metadata",
+      "app_layout_notosansthai",
+      "app_layout_rootlayout",
+      "app_layout_viewport"
+    ],
+    "4": [
+      "app_page",
+      "app_page_homecopy",
+      "app_page_mediaslot",
+      "components_portfolio_patterns_contactlink",
+      "components_portfolio_patterns_editorialfooter"
+    ],
+    "5": [
+      "app_page_home",
+      "components_case_study_page_casestudypage",
+      "components_portfolio_patterns_locale",
+      "hooks_use_portfolio_locale",
+      "hooks_use_portfolio_locale_useportfoliolocale"
+    ],
+    "6": [
+      "components_case_study_page",
+      "components_case_study_page_evidenceslot",
+      "components_case_study_page_mevotecopy",
+      "components_portfolio_patterns_arrowlink",
+      "components_portfolio_patterns_editorialheader"
+    ],
+    "7": [
+      "components_ui_badge",
+      "components_ui_badge_badge",
+      "components_ui_badge_badgevariants"
+    ],
+    "8": [
+      "components_ui_button",
+      "components_ui_button_button",
+      "components_ui_button_buttonvariants"
+    ],
+    "9": [
+      "app_hospital_page",
+      "app_hospital_page_hospitalpage"
+    ],
+    "10": [
+      "app_others_page",
+      "app_others_page_otherspage"
+    ],
+    "11": [
+      "app_singer_crm_page",
+      "app_singer_crm_page_singercrmpage"
+    ]
+  },
+  "cohesion": {
+    "0": 0.2948717948717949,
+    "1": 0.3055555555555556,
+    "2": 0.4,
+    "3": 0.4,
+    "4": 0.4,
+    "5": 0.4,
+    "6": 0.4,
+    "7": 1.0,
+    "8": 1.0,
+    "9": 1.0,
+    "10": 1.0,
+    "11": 1.0
+  },
+  "gods": [
+    {
+      "id": "lib_utils_cn",
+      "label": "cn()",
+      "degree": 22
+    },
+    {
+      "id": "components_ui_badge_badge",
+      "label": "Badge()",
+      "degree": 6
+    },
+    {
+      "id": "components_ui_button_button",
+      "label": "Button()",
+      "degree": 6
+    },
+    {
+      "id": "hooks_use_portfolio_locale_useportfoliolocale",
+      "label": "usePortfolioLocale()",
+      "degree": 5
+    },
+    {
+      "id": "components_portfolio_patterns_arrowlink",
+      "label": "ArrowLink()",
+      "degree": 4
+    },
+    {
+      "id": "components_ui_navigation_navigationlink",
+      "label": "NavigationLink()",
+      "degree": 4
+    },
+    {
+      "id": "components_case_study_page_casestudypage",
+      "label": "CaseStudyPage()",
+      "degree": 3
+    },
+    {
+      "id": "components_portfolio_patterns_locale",
+      "label": "Locale",
+      "degree": 3
+    },
+    {
+      "id": "components_portfolio_patterns_editorialheader",
+      "label": "EditorialHeader()",
+      "degree": 3
+    },
+    {
+      "id": "components_portfolio_patterns_contactlink",
+      "label": "ContactLink()",
+      "degree": 3
+    }
+  ],
+  "surprises": [
+    {
+      "source": "ProjectMedia()",
+      "target": "cn()",
+      "source_files": [
+        "components/portfolio-patterns.tsx",
+        "lib/utils.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities; peripheral node `ProjectMedia()` unexpectedly reaches hub `cn()`"
+    },
+    {
+      "source": "Home()",
+      "target": "usePortfolioLocale()",
+      "source_files": [
+        "app/page.tsx",
+        "hooks/use-portfolio-locale.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; peripheral node `Home()` unexpectedly reaches hub `usePortfolioLocale()`"
+    },
+    {
+      "source": "ArrowLink()",
+      "target": "cn()",
+      "source_files": [
+        "components/portfolio-patterns.tsx",
+        "lib/utils.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "Badge()",
+      "target": "cn()",
+      "source_files": [
+        "components/ui/badge.tsx",
+        "lib/utils.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    },
+    {
+      "source": "Button()",
+      "target": "cn()",
+      "source_files": [
+        "components/ui/button.tsx",
+        "lib/utils.ts"
+      ],
+      "confidence": "EXTRACTED",
+      "relation": "calls",
+      "why": "connects across different repos/directories; bridges separate communities"
+    }
+  ],
+  "questions": [
+    {
+      "type": "bridge_node",
+      "question": "Why does `cn()` connect `Community 0` to `Community 8`, `Community 1`, `Community 6`, `Community 7`?",
+      "why": "High betweenness centrality (0.142) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Badge()` connect `Community 7` to `Community 0`, `Community 1`, `Community 4`, `Community 6`?",
+      "why": "High betweenness centrality (0.019) - this node is a cross-community bridge."
+    },
+    {
+      "type": "bridge_node",
+      "question": "Why does `Button()` connect `Community 8` to `Community 0`, `Community 1`, `Community 4`, `Community 6`?",
+      "why": "High betweenness centrality (0.019) - this node is a cross-community bridge."
+    },
+    {
+      "type": "isolated_nodes",
+      "question": "What connects `notoSansThai`, `metadata`, `viewport` to the rest of the system?",
+      "why": "9 weakly-connected nodes found - possible documentation gaps or missing edges."
+    }
+  ]
+}

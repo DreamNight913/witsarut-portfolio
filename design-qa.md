@@ -1,60 +1,54 @@
-# Design QA — Editorial Evidence Portfolio
+# Design QA — Swiss Editorial Portfolio Redesign
 
-## Test context
+## Evidence
 
-- Source visual: `C:\Users\Dreamth\.codex\generated_images\019f8d82-5a12-78a1-afdb-c22a92c021c7\call_3aQuiVndPSgBVcXcrpl30TTH.png`
-- Implementation: `http://localhost:3000/`
-- Reference screenshot: 1536 × 1024 px
-- Implementation screenshot: 1536 × 1024 px
-- Browser viewport: 1536 × 1024 CSS px, DPR 1
-- State: Home, Thai locale
-- Full-view comparison: `.codex-qa/reference-vs-implementation.png`
-- Focused hero comparison: `.codex-qa/reference-vs-implementation-hero.png`
+- Source visual truth: `C:\Users\Dreamth\.codex\generated_images\01a051de-3ff1-71d3-b8d6-d58ad5ed02b7\exec-f8314659-7c8a-4ad9-a024-1f73ce9cb470.png`
+- Source pixels: 1122 × 1402.
+- Desktop implementation: `D:\witsarut-portfolio\.codex-qa\home-desktop-redesign.png`
+- Desktop implementation pixels: 1425 × 3966; CSS viewport: 1440 × 1000; device scale factor: 1.
+- Desktop MeVote implementation: `D:\witsarut-portfolio\.codex-qa\mevote-desktop-redesign.png`
+- Mobile implementation: `D:\witsarut-portfolio\.codex-qa\home-mobile-redesign.png`
+- Mobile MeVote implementation: `D:\witsarut-portfolio\.codex-qa\mevote-mobile-redesign.png`
+- Mobile CSS viewport: 390 × 844; rendered document width: 375 CSS px; device scale factor: 1.
+- Normalized comparison: `D:\witsarut-portfolio\.codex-qa\home-comparison.png`
+- State: Thai, unauthenticated public portfolio, homepage and MeVote case study.
 
-## Visual comparison
+## Full-view comparison evidence
 
-The implementation preserves the defining features of the selected direction: a black editorial split hero, warm portrait treatment, cream project canvas, orange-red action color, bold Thai typography, and a product-led case-study preview. The header, hero, and first project transition align closely with the reference proportions.
+The full desktop and mobile captures were inspected for composition, hierarchy, content density, wrapping, image treatment, blank evidence slots, and document overflow. The homepage and MeVote page both render without horizontal overflow. The MeVote page exposes five intentional media slots and no confidential product imagery.
 
-### Fidelity checks
+## Focused comparison evidence
 
-- Typography: passed — Kanit is loaded and applied; headline hierarchy and three-line desktop composition match the reference intent.
-- Spacing and layout: passed — 72 px header, 480 px hero, split portrait composition, and the cream work section follow the selected direction.
-- Color and contrast: passed — shared tokens consistently reproduce the black, cream, white, muted gray, and orange-red palette.
-- Images: passed — portrait is sharp and correctly cropped; four project visuals are high-resolution and use a consistent editorial product-mockup style.
-- Copy: passed — Thai and English content is coherent across all routes and uses consistent case-study structure.
-- Icons and controls: passed — Lucide icons, button treatment, focus states, and language controls are consistent.
+`home-comparison.png` places the selected mockup beside the implementation. The source was normalized to 900 × 1125; the implementation was cropped to its first 1780 px and normalized to 900 × 1125. This covers the header, hero, portrait, metadata, and featured MeVote composition at a readable scale.
 
-## Functional and responsive checks
+## Findings
 
-- Routes verified: `/`, `/mevote`, `/hospital`, `/singer-crm`, `/others`
-- Desktop viewport verified: 1536 × 1024
-- Mobile viewport verified: 390 × 844
-- Horizontal overflow: none
-- Language switch: verified Thai → English
-- Project images: verified loaded on every case-study route
-- Current browser console errors: 0
-- ESLint: passed
-- Next.js production build: passed; all five requested pages prerender successfully
+- No P0, P1, or P2 visual mismatch remains.
+- Typography: Noto Sans Thai provides consistent Thai/Latin coverage. Display weight, tight Swiss-style hierarchy, line height, and wrapping remain legible at desktop and 375 CSS px.
+- Spacing and layout: the implementation preserves the source's asymmetric hero, ruled metadata, generous white space, and editorial evidence table. The selected-work index from the source is intentionally removed per user direction.
+- Colors and tokens: UI is restricted to black, white, and neutral gray. The portrait remains in color. No orange UI accent, gradients, rounded cards, or shadows remain.
+- Image quality: the existing portrait is sharp and deliberately cropped. Product imagery is intentionally replaced with labeled blank evidence slots at the user's request; each slot states the artifact and disclosure constraint.
+- Copy and content: the Thai state uses Thai interface labels throughout, except proper names and professional abbreviations such as MeVote and UX/UI. Claims match the confirmed role, collaboration model, timeline, deliverables, review process, and current pre-launch status. No fabricated metric is present.
+- Interaction and accessibility: language switching, mobile navigation, homepage-to-case navigation, hidden-project redirects, focusable controls, accessible labels, reduced-motion handling, and mail/LinkedIn destinations were verified. Browser console errors and warnings: 0.
 
 ## Comparison history
 
-### Pass 1
+1. Selected visual feedback identified two required changes before implementation: remove section 02 and reduce the MeVote product image. Both were incorporated into the revised visual target.
+2. The first coded comparison intentionally replaced the product screenshot with an evidence slot and localized the content. A language review found remaining English descriptive terms in the Thai state.
+3. The Thai copy, evidence labels, footer navigation, role description, process, and deliverables were localized. Final desktop and mobile captures show no actionable P0/P1/P2 issue.
 
-- Body type fell back to Times New Roman.
-- Hero was approximately 808 px tall.
-- Headline wrapped to four lines.
-- Secondary contact CTA incorrectly used the filled treatment.
+## Follow-up polish
 
-### Fixes applied
+- P3: Replace each evidence slot only after an approved public-facing screen is supplied.
+- P3: Add the Resume action after the final PDF is available.
+- P3: Add post-launch outcomes after reliable product data exists.
 
-- Bound the Next.js Kanit variable directly to the body font stack.
-- Reduced the desktop hero to 480 px and header to 72 px.
-- Added intentional desktop headline line spans with natural mobile wrapping.
-- Added primary and secondary variants to the shared contact pattern.
+## Implementation checklist
 
-### Pass 2
-
-- No P0, P1, or P2 visual issues remain.
-- A minor P3 difference remains in the exact crop of the portrait and generated dashboard content; this is acceptable because the implementation keeps the same composition and replaces placeholder UI with project-specific visuals.
+- [x] Remove section 02 and hide unfinished projects.
+- [x] Implement browser-language detection with persisted manual override.
+- [x] Build Thai and English states.
+- [x] Add detailed MeVote narrative and evidence plan.
+- [x] Verify desktop, mobile, navigation, locale switching, redirects, console, lint, UI policy, and production build.
 
 final result: passed

@@ -6,6 +6,8 @@ export type CaseCopy = {
   subtitle: string;
   overviewTitle: string;
   overview: string;
+  galleryTitle?: string;
+  galleryDescription?: string;
   challengeTitle: string;
   challenge: string;
   processTitle: string;
@@ -22,6 +24,14 @@ export type CaseStudy = {
   number: string;
   image: string;
   imageAlt: string;
+  mediaClassName?: string;
+  hideChallenge?: boolean;
+  gallery?: Array<{
+    src: string;
+    alt: string;
+    label: string;
+    className?: string;
+  }>;
   meta: Array<[string, string]>;
   copy: Record<Locale, CaseCopy>;
 };
@@ -30,11 +40,56 @@ export const caseStudies: Record<string, CaseStudy> = {
   mevote: {
     slug: "mevote",
     number: "01",
-    image: "/image/projects/mevote-editorial.png",
-    imageAlt: "MeVote voting dashboard and mobile vote confirmation interface",
+    image: "/image/projects/mevote-mobile-webapp.png",
+    imageAlt: "MeVote mobile web app shown on two phone mockups with voting and result screens",
+    mediaClassName: "bg-transparent",
+    hideChallenge: true,
+    gallery: [
+      {
+        src: "/image/projects/mevote-mobile-webapp.png",
+        alt: "MeVote mobile web app shown on two phone mockups",
+        label: "Mobile Web App",
+        className: "bg-transparent",
+      },
+      {
+        src: "/image/projects/mevote-mobile-screens.png",
+        alt: "MeVote mobile web app screens showing entry, voting, poll detail, and results",
+        label: "Mobile screens",
+      },
+      {
+        src: "/image/projects/mevote-backoffice-detail.png",
+        alt: "MeVote backoffice poll detail screen",
+        label: "Backoffice detail",
+      },
+      {
+        src: "/image/projects/mevote-backoffice-results.png",
+        alt: "MeVote backoffice voting results dashboard",
+        label: "Results dashboard",
+      },
+      {
+        src: "/image/projects/mevote-backoffice-overview.png",
+        alt: "MeVote backoffice overview dashboard",
+        label: "Backoffice overview",
+      },
+      {
+        src: "/image/projects/mevote-voting-flow.png",
+        alt: "MeVote mobile voting confirmation and success flow",
+        label: "Voting flow",
+      },
+      {
+        src: "/image/projects/mevote-user-flow-overview.png",
+        alt: "MeVote Figma user flow overview",
+        label: "User flow overview",
+      },
+      {
+        src: "/image/projects/mevote-user-flow-detail.png",
+        alt: "MeVote detailed Figma voting user flow",
+        label: "User flow detail",
+      },
+    ],
     meta: [
       ["Role", "UX/UI Designer"],
-      ["Surface", "Web · Mobile · Backoffice"],
+      ["Surface", "Mobile Web App · Backoffice · Figma"],
       ["Focus", "Voting flow · System states · Handoff"],
     ],
     copy: {
@@ -46,6 +101,9 @@ export const caseStudies: Record<string, CaseStudy> = {
         overviewTitle: "ออกแบบความชัดเจนให้ระบบที่มีหลายเงื่อนไข",
         overview:
           "MeVote รองรับ public/private voting การเข้าสู่ระบบผ่านบริการภาครัฐ การยืนยันก่อนลงคะแนน และ backoffice สำหรับจัดการข้อมูล งานออกแบบจึงเชื่อมความเข้าใจของผู้ใช้เข้ากับ logic ของระบบและข้อกำหนดด้านการพัฒนา",
+        galleryTitle: "Mobile Web App และ Backoffice",
+        galleryDescription:
+          "ภาพหน้าจอสำหรับสื่อสาร flow ฝั่งผู้ใช้งานและระบบจัดการ พร้อมใช้ประกอบการยืนยันแบบกับลูกค้าผ่านไฟล์ Figma",
         challengeTitle: "ผู้ใช้ต่างกลุ่มต้องมั่นใจในขั้นตอนเดียวกัน",
         challenge:
           "สิทธิ์และบริบทของผู้ใช้แต่ละกลุ่มไม่เหมือนกัน แต่ทุกคนต้องเห็นสถานะ เข้าใจสิ่งที่กำลังตัดสินใจ และตรวจสอบผลลัพธ์ได้โดยไม่รู้สึกว่าระบบซับซ้อน",
@@ -65,15 +123,15 @@ export const caseStudies: Record<string, CaseStudy> = {
           },
           {
             title: "Developer handoff",
-            text: "สรุป screen behavior, component states และเงื่อนไขสำคัญสำหรับ implementation",
+            text: "จัดทำไฟล์ Figma สำหรับยืนยันแบบกับลูกค้า พร้อมสรุป screen behavior, component states และเงื่อนไขสำคัญสำหรับทีมพัฒนา",
           },
         ],
         deliverablesTitle: "สิ่งที่ส่งมอบ",
         deliverables: [
-          "Voting workflow",
-          "User journey",
-          "Confirmation UI",
+          "Mobile Web App UX/UI",
           "Backoffice UX/UI",
+          "Figma prototype สำหรับยืนยันแบบกับลูกค้า",
+          "Voting workflow",
           "UI requirement notes",
         ],
         reflectionTitle: "สิ่งที่โปรเจกต์นี้สะท้อน",
@@ -89,6 +147,9 @@ export const caseStudies: Record<string, CaseStudy> = {
         overviewTitle: "Designing clarity for a conditional system",
         overview:
           "MeVote supports public and private voting, government identity login, vote confirmation, and backoffice management. The design aligned user understanding with system logic and implementation requirements.",
+        galleryTitle: "Mobile Web App and Backoffice",
+        galleryDescription:
+          "Screens covering the user-facing flow and management system, prepared in Figma for client confirmation.",
         challengeTitle: "Different users needed confidence in the same flow",
         challenge:
           "Permissions and contexts varied, yet every user needed to understand status, the decision in front of them, and the final result without feeling the weight of the system.",
@@ -108,15 +169,15 @@ export const caseStudies: Record<string, CaseStudy> = {
           },
           {
             title: "Developer handoff",
-            text: "Documented screen behavior, component states, and implementation-critical conditions.",
+            text: "Prepared the Figma file for client confirmation, then documented screen behavior, component states, and implementation-critical conditions.",
           },
         ],
         deliverablesTitle: "Deliverables",
         deliverables: [
-          "Voting workflow",
-          "User journey",
-          "Confirmation UI",
+          "Mobile Web App UX/UI",
           "Backoffice UX/UI",
+          "Client-confirmation Figma prototype",
+          "Voting workflow",
           "UI requirement notes",
         ],
         reflectionTitle: "What this case demonstrates",
