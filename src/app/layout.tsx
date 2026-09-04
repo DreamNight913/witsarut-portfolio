@@ -11,11 +11,11 @@ const notoSansThai = Noto_Sans_Thai({
 
 export const metadata: Metadata = {
   title: {
-    default: "วิศรุต ปะวันนา | UX/UI & Digital Product Designer",
+    default: "วิศรุต ปะวันนา | UX/UI Designer",
     template: "%s | Witsarut Pawanna",
   },
   description:
-    "พอร์ต UX/UI และ Digital Product ของวิศรุต ปะวันนา ครอบคลุม workflow, screen flow, system UI และ developer handoff",
+    "พอร์ต UX/UI ของวิศรุต ปะวันนา เปลี่ยนความต้องการทางธุรกิจและลำดับหน้าจอ ให้เป็นประสบการณ์ดิจิทัลที่ผู้ใช้เข้าใจและทีมพัฒนานำไปสร้างต่อได้",
 };
 
 export const viewport: Viewport = {

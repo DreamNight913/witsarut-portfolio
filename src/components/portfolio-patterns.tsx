@@ -39,14 +39,14 @@ export function EditorialHeader({
   const aboutLabel = locale === "th" ? "เกี่ยวกับ" : "About";
 
   return (
-    <header className="relative z-40 flex min-h-header items-center justify-between border-b border-line-dark px-page text-portfolio-white">
+    <header className="relative z-40 flex min-h-header items-center justify-between border-b border-border bg-background px-page text-foreground">
       <NavigationLink asChild variant="brand">
         <Link href={homeHref}>WITSARUT PAWANNA</Link>
       </NavigationLink>
 
       <Navigation
-        className="hidden items-center gap-8 text-label font-normal md:flex"
-        aria-label="Primary navigation"
+        className="hidden items-center gap-group text-label font-normal md:flex"
+        aria-label={locale === "th" ? "เมนูหลัก" : "Primary navigation"}
       >
         <NavigationLink asChild>
           <Link href={workHref}>{workLabel}</Link>
@@ -60,22 +60,22 @@ export function EditorialHeader({
           size="sm"
           onClick={onToggleLocale}
           aria-label={locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}
-          className="min-w-12 border-white/35 px-3 hover:border-paper hover:bg-paper hover:text-ink"
+          className="min-w-20 px-inline"
         >
-          {locale === "th" ? "EN" : "TH"}
+          TH / EN
         </Button>
       </Navigation>
 
-      <div className="flex items-center gap-2 md:hidden">
+      <div className="flex items-center gap-control md:hidden">
         <Button
           type="button"
           variant="outline"
           size="sm"
           onClick={onToggleLocale}
           aria-label={locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}
-          className="min-w-12 border-white/35 px-3 hover:border-paper hover:bg-paper hover:text-ink"
+          className="min-w-20 px-inline"
         >
-          {locale === "th" ? "EN" : "TH"}
+          TH / EN
         </Button>
         <Sheet>
           <SheetTrigger asChild>
@@ -83,10 +83,10 @@ export function EditorialHeader({
               type="button"
               variant="outline"
               size="icon"
-              className="border-white/35 hover:border-paper hover:bg-paper hover:text-ink"
+              className="border-primary hover:bg-primary hover:text-primary-foreground"
               aria-label={locale === "th" ? "เปิดเมนู" : "Open menu"}
             >
-              <Menu className="size-5" aria-hidden="true" />
+              <Menu className="size-icon" aria-hidden="true" />
             </Button>
           </SheetTrigger>
           <SheetContent>
@@ -94,7 +94,7 @@ export function EditorialHeader({
               <SheetTitle>WITSARUT PAWANNA</SheetTitle>
             </SheetHeader>
             <Navigation
-              className="mt-16 flex flex-col border-t border-white/15"
+              className="mt-region flex flex-col border-t border-primary-foreground/15"
               aria-label="Mobile navigation"
             >
               <SheetClose asChild>
@@ -141,7 +141,7 @@ export function ProjectMedia({
     <Card className={cn("group relative min-h-72 overflow-hidden border-0 bg-media-neutral", className)}>
       <figure className="absolute inset-0">
         {label ? (
-          <Badge className="absolute left-4 top-4 z-10" variant="default">
+          <Badge className="absolute left-content top-content z-10" variant="default">
             {label}
           </Badge>
         ) : null}
@@ -182,7 +182,7 @@ export function ArrowLink({
     >
       <Link href={href}>
         <span>{children}</span>
-        <ArrowRight aria-hidden="true" className="size-5" strokeWidth={1.8} />
+        <ArrowRight aria-hidden="true" className="size-icon" strokeWidth={1.8} />
       </Link>
     </Button>
   );
@@ -204,7 +204,7 @@ export function ContactLink({
       className={className}
     >
       <Link href="mailto:de.witsarut@gmail.com?subject=Portfolio%20conversation">
-        <Mail aria-hidden="true" className="size-5" strokeWidth={1.8} />
+        <Mail aria-hidden="true" className="size-icon" strokeWidth={1.8} />
         <span>{children}</span>
       </Link>
     </Button>
@@ -213,11 +213,11 @@ export function ContactLink({
 
 export function EditorialFooter({ locale }: { locale: Locale }) {
   return (
-    <footer className="flex min-h-28 flex-col justify-center gap-content border-t border-line-dark bg-ink px-page py-component text-label text-muted-dark sm:flex-row sm:items-center sm:justify-between">
+    <footer className="flex min-h-28 flex-col justify-center gap-content border-t border-border-inverse bg-primary px-page py-component text-label text-primary-muted sm:flex-row sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} Witsarut Pawanna</p>
-      <Navigation className="flex flex-wrap gap-x-6 gap-y-2" aria-label="Footer navigation">
+      <Navigation className="flex flex-wrap gap-x-component gap-y-control" aria-label={locale === "th" ? "เมนูส่วนท้าย" : "Footer navigation"}>
         <NavigationLink variant="footer" href="mailto:de.witsarut@gmail.com">
-          Email
+          {locale === "th" ? "อีเมล" : "Email"}
         </NavigationLink>
         <NavigationLink
           variant="footer"

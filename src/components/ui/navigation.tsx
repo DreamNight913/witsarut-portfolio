@@ -3,14 +3,14 @@ import { Slot } from "@radix-ui/react-slot";
 import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
-const navigationLinkVariants = cva("outline-none focus-visible:ring-3 focus-visible:ring-accent/45", {
+const navigationLinkVariants = cva("outline-none focus-visible:ring-3 focus-visible:ring-ring", {
   variants: {
     variant: {
       brand: "text-caption font-semibold tracking-brand sm:text-label",
-      primary: "text-label font-normal transition-colors hover:text-accent",
+      primary: "text-label font-semibold transition-opacity hover:opacity-55",
       mobile:
-        "border-b border-white/15 py-5 text-title-sm font-medium transition-colors hover:text-accent",
-      footer: "text-label transition-colors hover:text-white",
+        "border-b border-primary-foreground/15 py-element text-title-sm font-medium transition-opacity hover:opacity-55",
+      footer: "text-label transition-colors hover:text-primary-foreground",
     },
   },
   defaultVariants: {
