@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader } from "@/components/portfolio-patterns";
+import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader, ProjectMedia } from "@/components/portfolio-patterns";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { usePortfolioLocale } from "@/hooks/use-portfolio-locale";
@@ -27,8 +27,15 @@ const homeCopy = {
     ],
     principle: "ทำให้รูปแบบการโหวตเข้าใจได้ ก่อนขอให้ผู้ใช้ตัดสินใจ",
     mediaKicker: "พื้นที่ภาพหลัก 01",
-    mediaTitle: "ภาพรวมระบบ MeVote ที่อนุญาตให้เผยแพร่",
-    mediaNote: "แนะนำภาพหน้าหลักที่เห็นบริบทของระบบ โดยไม่เปิดเผยข้อมูลภายใน",
+    mediaTitle: "MeVote บนเว็บแอปพลิเคชัน",
+    mediaNote: "หน้ารายการโหวตและผลคะแนนที่คัดเลือกมาเพื่อแสดงภาพรวมของผลิตภัณฑ์",
+    secondaryEyebrow: "กรณีศึกษา 02",
+    secondaryType: "แพลตฟอร์มกิจกรรมและการท่องเที่ยวชุมชน",
+    secondaryTitle: "บ้านโปร่ง Walk Run Bike",
+    secondaryIntro: "ออกแบบเว็บไซต์มือถือที่ชวนคนในพื้นที่และนักท่องเที่ยวสำรวจบ้านโปร่งผ่านการเดิน วิ่ง และปั่นจักรยาน พร้อมเช็กอินสะสมเหรียญและเชื่อมรางวัลจากธุรกิจท้องถิ่น",
+    secondaryFacts: [["บทบาท", "นักออกแบบ UX/UI · ค้นคว้าสถานที่ · สร้างภาพประกอบ"], ["ระยะเวลา", "ออกแบบ 3 เดือน · ปรับต่อเนื่องประมาณ 4 เดือน"], ["สถานะ", "พัฒนาเสร็จแล้ว · ยังไม่มีข้อมูลหลังเปิดใช้งาน"]],
+    secondaryMediaKicker: "ภาพหลัก 02",
+    secondaryMediaNote: "หน้าจอเปิดประสบการณ์และระบบแต่งตัวละครที่เชื่อมกิจกรรมในพื้นที่เข้ากับรางวัลดิจิทัล",
     processEyebrow: "วิธีทำงาน",
     processTitle: "ออกแบบไปพร้อมกับการทำให้โจทย์ชัดขึ้น",
     processIntro: "งาน MeVote เริ่มจากช่วงออกแบบประมาณ 2 เดือน และปรับต่อเนื่องอีกราว 2 เดือนตามความต้องการและข้อเสนอแนะที่เพิ่มเข้ามา",
@@ -68,8 +75,15 @@ const homeCopy = {
     ],
     principle: "Make the voting model clear before asking people to decide.",
     mediaKicker: "Primary image space 01",
-    mediaTitle: "Approved overview of the MeVote system",
-    mediaNote: "Use a key screen that establishes the system without exposing internal information.",
+    mediaTitle: "MeVote web application",
+    mediaNote: "Selected voting-list and result screens that establish the product experience.",
+    secondaryEyebrow: "Case study 02",
+    secondaryType: "Community activity and tourism platform",
+    secondaryTitle: "Baan Prong Walk Run Bike",
+    secondaryIntro: "A mobile website that encourages locals and visitors to explore Baan Prong through walking, running, and cycling, with check-ins, collectible coins, and rewards from local businesses.",
+    secondaryFacts: [["Role", "UX/UI Designer · Place research · Illustration"], ["Timeline", "3 months of design · Around 4 months of iteration"], ["Status", "Development complete · Post-launch data unavailable"]],
+    secondaryMediaKicker: "Primary image 02",
+    secondaryMediaNote: "Experience entry and character-customization screens connecting local activities with digital rewards.",
     processEyebrow: "How I work",
     processTitle: "Designing while the brief becomes clearer",
     processIntro: "MeVote began with roughly two months of design, followed by around two more months of iterative revisions as requirements and feedback evolved.",
@@ -94,12 +108,33 @@ const homeCopy = {
 
 function MediaSlot({ kicker, title, note }: { kicker: string; title: string; note: string }) {
   return (
-    <div className="flex min-h-[30rem] flex-col justify-between border border-border bg-muted p-component" role="img" aria-label={`${title}. ${note}`}>
-      <span className="text-caption font-bold">{kicker}</span>
-      <div className="max-w-md">
+    <div>
+      <ProjectMedia
+        alt={title}
+        className="aspect-[4/5] bg-background sm:min-h-[30rem]"
+        imageClassName="object-contain object-[center_58%] p-content"
+        label={kicker}
+        src="/image/projects/mevote-mobile-webapp.png"
+      />
+      <div className="border-x border-b border-border bg-card p-component">
         <p className="text-title-sm font-semibold">{title}</p>
         <p className="mt-content text-body-sm text-muted-foreground">{note}</p>
       </div>
+    </div>
+  );
+}
+
+function BanProngMediaSlot({ kicker, note }: { kicker: string; note: string }) {
+  return (
+    <div>
+      <ProjectMedia
+        alt={note}
+        className="aspect-[8/5] bg-background sm:min-h-[24rem]"
+        imageClassName="object-contain p-content sm:p-cluster"
+        label={kicker}
+        src="/image/projects/ban-prong-mobile-webapp.png"
+      />
+      <p className="border-x border-b border-border bg-card p-component text-body-sm text-muted-foreground">{note}</p>
     </div>
   );
 }
@@ -116,7 +151,7 @@ export default function Home() {
           <div className="editorial-reveal flex min-h-[34rem] flex-col justify-between xl:pr-group">
             <div>
               <Badge variant="eyebrow">{t.role}</Badge>
-              <h1 className="mt-component max-w-[13ch] text-display font-semibold">{t.headline}</h1>
+              <h1 className="mt-component max-w-[13ch] text-display font-semibold xl:max-w-none">{t.headline}</h1>
               <p className="mt-group max-w-2xl text-body-lg text-secondary-foreground">{t.lead}</p>
             </div>
             <div className="mt-cluster flex flex-col gap-content sm:flex-row sm:flex-wrap">
@@ -124,7 +159,7 @@ export default function Home() {
               <ContactLink variant="secondary">{t.talk}</ContactLink>
             </div>
           </div>
-          <div className="editorial-reveal-delay group relative aspect-[4/5] min-h-[28rem] overflow-hidden bg-media-warm">
+          <div className="editorial-reveal-delay group relative aspect-[4/5] overflow-hidden bg-media-warm sm:min-h-[28rem]">
             <Image className="object-cover object-[center_28%] transition-transform duration-500 group-hover:scale-[1.018]" src="/image/profile-portrait.png" alt={locale === "th" ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna"} fill priority sizes="(max-width: 1279px) 100vw, 32vw" />
           </div>
           <dl className="border-l border-border pl-component">
@@ -169,12 +204,40 @@ export default function Home() {
         </div>
       </section>
 
+      <section className="border-t border-border px-page py-section" aria-labelledby="ban-prong-title">
+        <div className="mx-auto max-w-portfolio">
+          <div className="mb-block flex items-end justify-between gap-content border-b border-border pb-content">
+            <Badge variant="eyebrow">{t.secondaryEyebrow}</Badge>
+            <span className="text-caption font-bold tracking-eyebrow">02 / BAAN PRONG</span>
+          </div>
+          <div className="grid gap-cluster xl:grid-cols-[minmax(24rem,1.15fr)_minmax(20rem,0.85fr)] xl:items-start">
+            <BanProngMediaSlot kicker={t.secondaryMediaKicker} note={t.secondaryMediaNote} />
+            <div className="flex flex-col justify-between xl:min-h-[30rem]">
+              <div>
+                <p className="text-caption font-bold">{t.secondaryType}</p>
+                <h2 id="ban-prong-title" className="mt-content text-heading font-semibold">{t.secondaryTitle}</h2>
+                <p className="mt-component max-w-2xl text-body-lg text-secondary-foreground">{t.secondaryIntro}</p>
+                <dl className="mt-cluster border-t border-border">
+                  {t.secondaryFacts.map(([label, value]) => (
+                    <div className="grid gap-control border-b border-border py-element sm:grid-cols-[8rem_1fr]" key={label}>
+                      <dt className="text-caption font-bold">{label}</dt>
+                      <dd className="text-body-sm text-secondary-foreground">{value}</dd>
+                    </div>
+                  ))}
+                </dl>
+              </div>
+              <ArrowLink className="mt-cluster w-fit" href="/ban-prong" variant="text">{t.viewCase}</ArrowLink>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <section className="border-t border-border px-page py-section-sm" aria-labelledby="process-title">
         <div className="mx-auto max-w-portfolio">
-          <div className="grid gap-component md:grid-cols-[0.7fr_1.3fr]">
+          <div className="grid gap-component md:grid-cols-[0.7fr_1.3fr] xl:grid-cols-[10rem_1fr]">
             <Badge variant="eyebrow">{t.processEyebrow}</Badge>
             <div>
-              <h2 id="process-title" className="max-w-[18ch] text-heading font-semibold">{t.processTitle}</h2>
+              <h2 id="process-title" className="max-w-[18ch] text-heading font-semibold xl:max-w-none">{t.processTitle}</h2>
               <p className="mt-component max-w-3xl text-body-lg text-secondary-foreground">{t.processIntro}</p>
             </div>
           </div>
@@ -192,9 +255,9 @@ export default function Home() {
 
       <section className="border-t border-border px-page py-section-sm" id="about" aria-labelledby="about-title">
         <div className="mx-auto max-w-portfolio">
-          <div className="grid gap-component md:grid-cols-[0.7fr_1.3fr]">
+          <div className="grid gap-component md:grid-cols-[0.7fr_1.3fr] xl:grid-cols-[10rem_1fr]">
             <Badge variant="eyebrow">{t.aboutEyebrow}</Badge>
-            <h2 id="about-title" className="max-w-[19ch] text-heading font-semibold">{t.aboutTitle}</h2>
+            <h2 id="about-title" className="max-w-[19ch] text-heading font-semibold xl:max-w-none">{t.aboutTitle}</h2>
           </div>
           <div className="mt-block grid border-t border-border sm:grid-cols-2">
             {t.capabilities.map(([title, description], index) => (
@@ -209,7 +272,7 @@ export default function Home() {
 
       <section className="flex min-h-[30rem] flex-col items-center justify-center bg-primary px-page py-section text-center text-primary-foreground" id="contact">
         <Badge variant="eyebrow">{t.contactEyebrow}</Badge>
-        <h2 className="mt-content max-w-[22ch] text-heading font-semibold">{t.contactTitle}</h2>
+        <h2 className="mt-content max-w-[22ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2>
         <div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row">
           <ContactLink variant="secondary">{t.talk}</ContactLink>
           <Button asChild variant="outline"><Link href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn</Link></Button>

@@ -138,7 +138,7 @@ export function ProjectMedia({
   imageClassName,
 }: ProjectMediaProps) {
   return (
-    <Card className={cn("group relative min-h-72 overflow-hidden border-0 bg-media-neutral", className)}>
+    <Card className={cn("group relative overflow-hidden bg-media-neutral sm:min-h-72", className)}>
       <figure className="absolute inset-0">
         {label ? (
           <Badge className="absolute left-content top-content z-10" variant="default">

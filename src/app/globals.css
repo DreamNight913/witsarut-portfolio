@@ -100,14 +100,12 @@
 }
 
 /*
- * 1920 px and wider use a restrained editorial scale. Content should gain
- * breathing room at large widths rather than continuing to feel magnified.
+ * Desktop layouts use a restrained editorial scale. Without this breakpoint,
+ * the fluid type tokens become larger around 1440 px than they are at 1920 px,
+ * creating avoidable headline wraps even when the layout has room.
  */
-@media (min-width: 120rem) {
+@media (min-width: 80rem) {
   :root {
-    --spacing-page: 5rem;
-    --spacing-section-sm: 4rem;
-    --spacing-section: 6rem;
     --text-title: 1.75rem;
     --text-heading: 3.5rem;
     --text-display: 3.75rem;
@@ -133,6 +131,15 @@
 
   .text-project-number {
     font-size: var(--text-project-number);
+  }
+}
+
+/* Ultra-wide screens gain additional whitespace without enlarging the type. */
+@media (min-width: 120rem) {
+  :root {
+    --spacing-page: 5rem;
+    --spacing-section-sm: 4rem;
+    --spacing-section: 6rem;
   }
 
   .px-page,
