@@ -39,7 +39,7 @@ export function EditorialHeader({
   const aboutLabel = locale === "th" ? "เกี่ยวกับ" : "About";
 
   return (
-    <header className="relative z-40 flex min-h-header items-center justify-between border-b border-border bg-background px-page text-foreground">
+    <header className="editorial-header z-40 flex min-h-header items-center justify-between border-b px-page">
       <NavigationLink asChild variant="brand">
         <Link href={homeHref}>WITSARUT PAWANNA</Link>
       </NavigationLink>
