@@ -69,10 +69,10 @@ export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
   ];
 
   return (
-    <main className="min-w-0 overflow-x-clip bg-background" data-project={study.slug}>
+    <main className="editorial-case min-w-0 bg-background" data-project={study.slug}>
       <EditorialHeader locale={locale} onToggleLocale={toggleLocale} workHref="/#work" aboutHref="/#about" />
 
-      <section className="px-page py-section-sm">
+      <section className="editorial-dark editorial-case-hero px-page py-section">
         <div className="mx-auto max-w-portfolio">
           <div className="border-b border-border pb-content">
             <Badge variant="eyebrow">02 / {t.eyebrow}</Badge>
@@ -96,7 +96,7 @@ export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
 
       <section className="border-t border-border px-page py-section-sm">
         <div className="mx-auto max-w-portfolio">
-          <Card className="overflow-hidden bg-card">
+          <Card className="editorial-evidence overflow-hidden bg-card">
             <figure>
               <div className="relative aspect-square min-h-[20rem] bg-background sm:aspect-[8/5]">
                 <Image
@@ -202,7 +202,7 @@ export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
         </div>
       </section>
 
-      <section className="flex min-h-[30rem] flex-col items-center justify-center bg-primary px-page py-section text-center text-primary-foreground">
+      <section className="editorial-dark editorial-case-contact flex min-h-[30rem] flex-col items-center justify-center px-page py-section text-center">
         <Badge variant="eyebrow">{labels.contact}</Badge>
         <h2 className="mt-content max-w-[24ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2>
         <div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row">

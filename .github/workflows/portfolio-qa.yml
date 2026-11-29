@@ -1,0 +1,47 @@
+name: Portfolio QA
+on:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020
+        with:
+          node-version: 22
+      - name: Install dependencies
+        run: |
+          npm install --global pnpm@10.17.1
+          pnpm install --frozen-lockfile
+      - name: Lint and UI policy
+        run: pnpm lint
+      - name: Build
+        run: pnpm build
+      - name: Install Chromium
+        run: |
+          npm install --prefix "$RUNNER_TEMP/portfolio-browser" playwright@1.58.2
+          "$RUNNER_TEMP/portfolio-browser/node_modules/.bin/playwright" install --with-deps chromium
+      - name: Browser QA
+        env:
+          QA_BROWSER_DIR: ${{ runner.temp }}/portfolio-browser
+        run: |
+          pnpm start --hostname 127.0.0.1 > /tmp/portfolio.log 2>&1 &
+          SERVER_PID=$!
+          trap 'kill "$SERVER_PID" 2>/dev/null || true' EXIT
+          for i in $(seq 1 60); do
+            if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
+            sleep 2
+          done
+          node scripts/portfolio-browser-qa.mjs
+      - name: Upload visual evidence
+        if: always()
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: portfolio-qa-screenshots
+          path: qa-screenshots/
+          if-no-files-found: ignore

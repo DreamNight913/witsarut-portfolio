@@ -91,7 +91,7 @@ function EvidenceSlot({ index, title, description, src, locale }: { index: numbe
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <Card className="overflow-hidden bg-card md:last:col-span-2">
+    <Card className="editorial-evidence overflow-hidden bg-card md:last:col-span-2">
       <figure>
         <div className="relative aspect-video overflow-hidden bg-primary">
           <Image
@@ -119,10 +119,10 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const { locale, toggleLocale } = usePortfolioLocale();
   const t = mevoteCopy[locale];
 
-  return <main className="min-w-0 overflow-x-clip bg-background" data-project={study.slug}>
+  return <main className="editorial-case min-w-0 bg-background" data-project={study.slug}>
     <EditorialHeader locale={locale} onToggleLocale={toggleLocale} workHref="/#work" aboutHref="/#about" />
 
-    <section className="px-page py-section-sm">
+    <section className="editorial-dark editorial-case-hero px-page py-section">
       <div className="mx-auto max-w-portfolio">
         <div className="border-b border-border pb-content"><Badge variant="eyebrow">01 / {t.eyebrow}</Badge></div>
         <div className="grid gap-block pt-cluster xl:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
@@ -177,7 +177,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       </div>
     </section>
 
-    <section className="bg-primary px-page py-section-sm text-primary-foreground">
+    <section className="editorial-dark editorial-case-decision px-page py-section">
       <div className="mx-auto grid max-w-portfolio gap-cluster md:grid-cols-[0.65fr_1.35fr] xl:grid-cols-[10rem_1fr]"><Badge variant="eyebrow">{t.decisionEyebrow}</Badge><div><h2 className="max-w-[18ch] text-heading font-semibold xl:max-w-none">{t.decisionTitle}</h2><p className="mt-component max-w-3xl text-body-lg text-primary-muted">{t.decisionText}</p></div></div>
     </section>
 
@@ -224,7 +224,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       </div>
     </section>
 
-    <section className="flex min-h-[30rem] flex-col items-center justify-center bg-primary px-page py-section text-center text-primary-foreground"><Badge variant="eyebrow">{locale === "th" ? "ติดต่อ" : "Contact"}</Badge><h2 className="mt-content max-w-[24ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2><div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row"><ContactLink variant="secondary">{t.talk}</ContactLink><ArrowLink href="/" variant="secondary">{t.backHome}</ArrowLink><Button asChild variant="outline"><Link href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn</Link></Button></div></section>
+    <section className="editorial-dark editorial-case-contact flex min-h-[30rem] flex-col items-center justify-center px-page py-section text-center"><Badge variant="eyebrow">{locale === "th" ? "ติดต่อ" : "Contact"}</Badge><h2 className="mt-content max-w-[24ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2><div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row"><ContactLink variant="secondary">{t.talk}</ContactLink><ArrowLink href="/" variant="secondary">{t.backHome}</ArrowLink><Button asChild variant="outline"><Link href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn</Link></Button></div></section>
     <EditorialFooter locale={locale} />
   </main>;
 }
