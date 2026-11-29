@@ -1,13 +1,11 @@
 name: Portfolio QA
 on:
   pull_request:
-  push:
-    branches: [redesign/bold-editorial]
 permissions:
   contents: read
 jobs:
   verify:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
