@@ -119,10 +119,10 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
   const { locale, toggleLocale } = usePortfolioLocale();
   const t = mevoteCopy[locale];
 
-  return <main className="min-w-0 overflow-x-clip bg-background" data-project={study.slug}>
+  return <main className="editorial-case min-w-0 bg-background" data-project={study.slug}>
     <EditorialHeader locale={locale} onToggleLocale={toggleLocale} workHref="/#work" aboutHref="/#about" />
 
-    <section className="px-page py-section-sm">
+    <section className="editorial-dark px-page py-section">
       <div className="mx-auto max-w-portfolio">
         <div className="border-b border-border pb-content"><Badge variant="eyebrow">01 / {t.eyebrow}</Badge></div>
         <div className="grid gap-block pt-cluster xl:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
