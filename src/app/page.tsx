@@ -144,23 +144,23 @@ export default function Home() {
         <div className="mx-auto max-w-portfolio">
           <div className="flex items-center justify-between gap-content border-b border-border pb-content">
             <Badge variant="eyebrow">01 / {th ? "ผลงานที่คัดเลือก" : "Selected projects"}</Badge>
-            <span className="text-caption">2026 / 02</span>
+            <span className="text-caption">02 / PROJECTS</span>
           </div>
           <h2 id="work-title" className="editorial-section-heading mt-component" lang="en">SELECTED WORKS.</h2>
-          <div className="mt-block grid gap-cluster md:grid-cols-2">
+          <div className="mt-block grid items-start gap-cluster md:grid-cols-2">
             {projects.map((project) => (
               <article className="editorial-project" key={project.href}>
                 <NavigationLink asChild className="block">
                   <Link href={project.href} aria-label={`${t.viewCase}: ${project.title}`}>
                     <div className="editorial-project-visual relative aspect-[4/5] bg-media-neutral">
                       <Image src={project.image} alt={project.alt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-contain p-component" />
-                      <div className="editorial-view" aria-hidden="true"><span>VIEW</span></div>
+                      <div className="editorial-view" aria-hidden="true"><span>{th ? "ดูผลงาน" : "VIEW"}</span></div>
                     </div>
                   </Link>
                 </NavigationLink>
                 <div className="border-b border-border py-component">
                   <p className="text-caption text-muted-foreground">{project.number} / {project.type}</p>
-                  <h3 className="mt-content text-heading font-semibold">{project.title}</h3>
+                  <h3 className="mt-content editorial-project-title">{project.title}</h3>
                   <p className="mt-content max-w-2xl text-body text-secondary-foreground">{project.intro}</p>
                   <ArrowLink className="mt-component w-fit" href={project.href} variant="text">{t.viewCase}</ArrowLink>
                 </div>
@@ -206,7 +206,7 @@ export default function Home() {
       <section className="bg-charcoal px-page py-section text-primary-foreground" aria-labelledby="principle-title">
         <div className="mx-auto max-w-portfolio">
           <p className="text-caption text-sage">04 / {th ? "หลักคิดจากงานจริง" : "Design principle"}</p>
-          <h2 id="principle-title" className="editorial-local-heading mt-cluster max-w-5xl">“{t.principle}”</h2>
+          <h2 id="principle-title" className="editorial-quote editorial-local-heading mt-cluster max-w-5xl">“{t.principle}”</h2>
           <p className="mt-component text-body text-sage">MeVote / {th ? "การตัดสินใจด้านการออกแบบ" : "Design decision"}</p>
           <dl className="mt-block border-t border-border-inverse">
             {t.evidence.map(([label,value]) => <div key={label} className="grid gap-content border-b border-border-inverse py-element md:grid-cols-[1fr_2fr]"><dt className="text-caption text-sage">{label}</dt><dd className="text-body text-primary-foreground">{value}</dd></div>)}
@@ -216,7 +216,7 @@ export default function Home() {
       <section id="contact" className="editorial-dark px-page py-section" aria-labelledby="contact-title">
         <div className="mx-auto max-w-portfolio">
           <p className="text-caption text-sage">05 / {t.contactEyebrow}</p>
-          <h2 id="contact-title" className="editorial-section-heading mt-component" lang="en">LET'S BUILD<br />WHAT'S NEXT.</h2>
+          <h2 id="contact-title" className="editorial-section-heading mt-component" lang="en">LET&apos;S BUILD<br />WHAT&apos;S NEXT.</h2>
           <p className="mt-cluster max-w-3xl text-body-lg text-primary-muted">{t.contactTitle}</p>
           <div className="mt-component flex flex-wrap gap-content"><ContactLink variant="secondary">{t.talk}</ContactLink><NavigationLink variant="footer" href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn ↗</NavigationLink></div>
         </div>
