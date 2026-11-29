@@ -2,9 +2,9 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader, ProjectMedia } from "@/components/portfolio-patterns";
+import { NavigationLink } from "@/components/ui/navigation";
+import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader } from "@/components/portfolio-patterns";
 import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
 import { usePortfolioLocale } from "@/hooks/use-portfolio-locale";
 
 const homeCopy = {
@@ -106,176 +106,119 @@ const homeCopy = {
   },
 };
 
-function MediaSlot({ kicker, title, note }: { kicker: string; title: string; note: string }) {
-  return (
-    <div>
-      <ProjectMedia
-        alt={title}
-        className="aspect-[4/5] bg-background sm:min-h-[30rem]"
-        imageClassName="object-contain object-[center_58%] p-content"
-        label={kicker}
-        src="/image/projects/mevote-mobile-webapp.png"
-      />
-      <div className="border-x border-b border-border bg-card p-component">
-        <p className="text-title-sm font-semibold">{title}</p>
-        <p className="mt-content text-body-sm text-muted-foreground">{note}</p>
-      </div>
-    </div>
-  );
-}
-
-function BanProngMediaSlot({ kicker, note }: { kicker: string; note: string }) {
-  return (
-    <div>
-      <ProjectMedia
-        alt={note}
-        className="aspect-[8/5] bg-background sm:min-h-[24rem]"
-        imageClassName="object-contain p-content sm:p-cluster"
-        label={kicker}
-        src="/image/projects/ban-prong-mobile-webapp.png"
-      />
-      <p className="border-x border-b border-border bg-card p-component text-body-sm text-muted-foreground">{note}</p>
-    </div>
-  );
-}
-
 export default function Home() {
   const { locale, toggleLocale } = usePortfolioLocale();
   const t = homeCopy[locale];
-
+  const th = locale === "th";
+  const projects = [
+    { title: "MeVote", type: t.featuredType, intro: t.featuredIntro, image: "/image/projects/mevote-mobile-webapp.png", href: "/mevote", alt: t.mediaTitle, number: "01" },
+    { title: t.secondaryTitle, type: t.secondaryType, intro: t.secondaryIntro, image: "/image/projects/ban-prong-mobile-webapp.png", href: "/ban-prong", alt: t.secondaryMediaNote, number: "02" },
+  ];
   return (
-    <main className="min-w-0 overflow-x-clip bg-background">
-      <section id="home">
-        <EditorialHeader locale={locale} onToggleLocale={toggleLocale} />
-        <div className="mx-auto grid max-w-portfolio gap-cluster px-page py-section-sm xl:grid-cols-[minmax(0,1.15fr)_minmax(18rem,0.62fr)_minmax(10rem,0.28fr)] xl:items-start">
-          <div className="editorial-reveal flex min-h-[34rem] flex-col justify-between xl:pr-group">
+    <main className="min-w-0 bg-background" id="home">
+      <EditorialHeader locale={locale} onToggleLocale={toggleLocale} />
+      <section className="editorial-hero flex flex-col justify-between px-page py-section-sm" aria-labelledby="hero-title">
+        <div className="editorial-orb editorial-orb-sage" aria-hidden="true" />
+        <div className="editorial-orb editorial-orb-blue" aria-hidden="true" />
+        <div className="mx-auto flex w-full max-w-portfolio flex-col gap-block">
+          <div className="flex flex-wrap items-center justify-between gap-content border-b border-border-inverse pb-content text-caption text-sage">
+            <span>{t.role} / {th ? "กรุงเทพฯ ประเทศไทย" : "Bangkok, Thailand"}</span>
+            <span>PORTFOLIO / 2026</span>
+          </div>
+          <h1 id="hero-title" className="editorial-display editorial-reveal" lang="en">
+            <span className="block">DESIGN</span>
+            <span className="editorial-outline block">BEYOND.</span>
+          </h1>
+          <div className="grid items-end gap-cluster md:grid-cols-[1fr_auto]">
             <div>
-              <Badge variant="eyebrow">{t.role}</Badge>
-              <h1 className="mt-component max-w-[13ch] text-display font-semibold xl:max-w-none">{t.headline}</h1>
-              <p className="mt-group max-w-2xl text-body-lg text-secondary-foreground">{t.lead}</p>
+              <p className="max-w-2xl text-title font-semibold text-sage">{t.headline}</p>
+              <p className="mt-content max-w-2xl text-body text-primary-muted">{t.lead}</p>
             </div>
-            <div className="mt-cluster flex flex-col gap-content sm:flex-row sm:flex-wrap">
-              <ArrowLink href="/mevote">{t.viewCase}</ArrowLink>
-              <ContactLink variant="secondary">{t.talk}</ContactLink>
-            </div>
+            <NavigationLink asChild variant="footer" className="w-fit border border-sage px-component py-content">
+              <Link href="/#work">{th ? "ดูผลงาน ↓" : "Selected work ↓"}</Link>
+            </NavigationLink>
           </div>
-          <div className="editorial-reveal-delay group relative aspect-[4/5] overflow-hidden bg-media-warm sm:min-h-[28rem]">
-            <Image className="object-cover object-[center_28%] transition-transform duration-500 group-hover:scale-[1.018]" src="/image/profile-portrait.png" alt={locale === "th" ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna"} fill priority sizes="(max-width: 1279px) 100vw, 32vw" />
+        </div>
+      </section>
+      <section className="px-page py-section" id="work" aria-labelledby="work-title">
+        <div className="mx-auto max-w-portfolio">
+          <div className="flex items-center justify-between gap-content border-b border-border pb-content">
+            <Badge variant="eyebrow">01 / {th ? "ผลงานที่คัดเลือก" : "Selected projects"}</Badge>
+            <span className="text-caption">2026 / 02</span>
           </div>
-          <dl className="border-l border-border pl-component">
-            {t.profile.map(([label, value]) => (
-              <div className="border-t border-border py-element first:border-t-0 first:pt-0" key={label}>
-                <dt className="text-caption font-bold">{label}</dt>
-                <dd className="mt-control text-body-sm text-secondary-foreground">{value}</dd>
-              </div>
+          <h2 id="work-title" className="editorial-section-heading mt-component" lang="en">SELECTED WORKS.</h2>
+          <div className="mt-block grid gap-cluster md:grid-cols-2">
+            {projects.map((project) => (
+              <article className="editorial-project" key={project.href}>
+                <NavigationLink asChild className="block">
+                  <Link href={project.href} aria-label={`${t.viewCase}: ${project.title}`}>
+                    <div className="editorial-project-visual relative aspect-[4/5] bg-media-neutral">
+                      <Image src={project.image} alt={project.alt} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-contain p-component" />
+                      <div className="editorial-view" aria-hidden="true"><span>VIEW</span></div>
+                    </div>
+                  </Link>
+                </NavigationLink>
+                <div className="border-b border-border py-component">
+                  <p className="text-caption text-muted-foreground">{project.number} / {project.type}</p>
+                  <h3 className="mt-content text-heading font-semibold">{project.title}</h3>
+                  <p className="mt-content max-w-2xl text-body text-secondary-foreground">{project.intro}</p>
+                  <ArrowLink className="mt-component w-fit" href={project.href} variant="text">{t.viewCase}</ArrowLink>
+                </div>
+              </article>
             ))}
+          </div>
+        </div>
+      </section>
+      <section className="editorial-dark px-page py-section" aria-labelledby="feature-title">
+        <div className="mx-auto grid max-w-portfolio items-center gap-block lg:grid-cols-[0.8fr_1.2fr]">
+          <div className="editorial-portrait-offset">
+            <div className="relative aspect-[4/5] overflow-hidden bg-media-warm">
+              <Image src="/image/profile-portrait.png" alt={th ? "ภาพโปรไฟล์" : "Portfolio portrait"} fill sizes="(max-width: 1023px) 100vw, 40vw" className="object-cover object-[center_28%] grayscale" />
+            </div>
+          </div>
+          <div>
+            <p className="text-caption text-sage">02 / {t.aboutEyebrow}</p>
+            <h2 id="feature-title" lang="en" className="editorial-section-heading mt-component text-sage">MAKING COMPLEXITY SIMPLE.</h2>
+            <p className="mt-component text-body-lg text-primary-muted">{t.aboutTitle}</p>
+            <dl className="mt-cluster border-t border-border-inverse">
+              {t.profile.map(([label,value]) => <div key={label} className="grid gap-control border-b border-border-inverse py-element sm:grid-cols-[9rem_1fr]"><dt className="text-caption">{label}</dt><dd className="text-body text-primary-muted">{value}</dd></div>)}
+            </dl>
+          </div>
+        </div>
+      </section>
+      <section id="about" className="bg-secondary px-page py-section" aria-labelledby="capabilities-title">
+        <div className="mx-auto grid max-w-portfolio gap-block lg:grid-cols-[0.8fr_1.2fr]">
+          <div>
+            <p className="text-caption font-semibold text-taupe-readable">03 / {t.aboutEyebrow}</p>
+            <div className="mt-component border-t border-border">
+              {t.capabilities.map(([title, description]) => <div key={title} className="border-b border-border py-component"><h3 className="editorial-capability flex items-center gap-content text-title-sm font-semibold">{title}</h3><p className="mt-content text-body-sm text-muted-foreground">{description}</p></div>)}
+            </div>
+          </div>
+          <div>
+            <h2 id="capabilities-title" className="editorial-local-heading">{t.aboutTitle}</h2>
+            <p className="mt-cluster text-body-lg text-secondary-foreground">{t.processIntro}</p>
+            <div className="mt-cluster border-t border-border">
+              {t.process.map(([title,description],index) => <div key={title} className="grid gap-content border-b border-border py-component sm:grid-cols-[3rem_1fr]"><span className="text-caption text-taupe-readable">0{index+1}</span><div><h3 className="text-title-sm font-semibold">{title}</h3><p className="mt-control text-body text-muted-foreground">{description}</p></div></div>)}
+            </div>
+          </div>
+        </div>
+      </section>
+      <section className="bg-charcoal px-page py-section text-primary-foreground" aria-labelledby="principle-title">
+        <div className="mx-auto max-w-portfolio">
+          <p className="text-caption text-sage">04 / {th ? "หลักคิดจากงานจริง" : "Design principle"}</p>
+          <h2 id="principle-title" className="editorial-local-heading mt-cluster max-w-5xl">“{t.principle}”</h2>
+          <p className="mt-component text-body text-sage">MeVote / {th ? "การตัดสินใจด้านการออกแบบ" : "Design decision"}</p>
+          <dl className="mt-block border-t border-border-inverse">
+            {t.evidence.map(([label,value]) => <div key={label} className="grid gap-content border-b border-border-inverse py-element md:grid-cols-[1fr_2fr]"><dt className="text-caption text-sage">{label}</dt><dd className="text-body text-primary-foreground">{value}</dd></div>)}
           </dl>
         </div>
       </section>
-
-      <section className="border-t border-border px-page py-section" id="work" aria-labelledby="mevote-title">
+      <section id="contact" className="editorial-dark px-page py-section" aria-labelledby="contact-title">
         <div className="mx-auto max-w-portfolio">
-          <div className="mb-block flex items-end justify-between gap-content border-b border-border pb-content">
-            <Badge variant="eyebrow">{t.featuredEyebrow}</Badge>
-            <span className="text-caption font-bold tracking-eyebrow">01 / MEVOTE</span>
-          </div>
-          <div className="grid gap-cluster xl:grid-cols-[minmax(16rem,0.58fr)_minmax(24rem,0.92fr)_minmax(20rem,0.75fr)]">
-            <div className="flex flex-col justify-between">
-              <div>
-                <p className="text-caption font-bold">{t.featuredType}</p>
-                <h2 id="mevote-title" className="mt-content text-heading font-semibold">MeVote</h2>
-                <p className="mt-component text-body-lg text-secondary-foreground">{t.featuredIntro}</p>
-              </div>
-              <div className="mt-cluster border-t border-border pt-component">
-                <p className="max-w-[24ch] text-title-sm font-medium">“{t.principle}”</p>
-                <ArrowLink className="mt-group w-fit" href="/mevote" variant="text">{t.viewCase}</ArrowLink>
-              </div>
-            </div>
-            <dl className="border-t border-border">
-              {t.evidence.map(([label, value]) => (
-                <div className="grid gap-control border-b border-border py-element sm:grid-cols-[9rem_1fr]" key={label}>
-                  <dt className="text-caption font-bold">{label}</dt>
-                  <dd className="text-body-sm text-secondary-foreground">{value}</dd>
-                </div>
-              ))}
-            </dl>
-            <MediaSlot kicker={t.mediaKicker} title={t.mediaTitle} note={t.mediaNote} />
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border px-page py-section" aria-labelledby="ban-prong-title">
-        <div className="mx-auto max-w-portfolio">
-          <div className="mb-block flex items-end justify-between gap-content border-b border-border pb-content">
-            <Badge variant="eyebrow">{t.secondaryEyebrow}</Badge>
-            <span className="text-caption font-bold tracking-eyebrow">02 / BAAN PRONG</span>
-          </div>
-          <div className="grid gap-cluster xl:grid-cols-[minmax(24rem,1.15fr)_minmax(20rem,0.85fr)] xl:items-start">
-            <BanProngMediaSlot kicker={t.secondaryMediaKicker} note={t.secondaryMediaNote} />
-            <div className="flex flex-col justify-between xl:min-h-[30rem]">
-              <div>
-                <p className="text-caption font-bold">{t.secondaryType}</p>
-                <h2 id="ban-prong-title" className="mt-content text-heading font-semibold">{t.secondaryTitle}</h2>
-                <p className="mt-component max-w-2xl text-body-lg text-secondary-foreground">{t.secondaryIntro}</p>
-                <dl className="mt-cluster border-t border-border">
-                  {t.secondaryFacts.map(([label, value]) => (
-                    <div className="grid gap-control border-b border-border py-element sm:grid-cols-[8rem_1fr]" key={label}>
-                      <dt className="text-caption font-bold">{label}</dt>
-                      <dd className="text-body-sm text-secondary-foreground">{value}</dd>
-                    </div>
-                  ))}
-                </dl>
-              </div>
-              <ArrowLink className="mt-cluster w-fit" href="/ban-prong" variant="text">{t.viewCase}</ArrowLink>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border px-page py-section-sm" aria-labelledby="process-title">
-        <div className="mx-auto max-w-portfolio">
-          <div className="grid gap-component md:grid-cols-[0.7fr_1.3fr] xl:grid-cols-[10rem_1fr]">
-            <Badge variant="eyebrow">{t.processEyebrow}</Badge>
-            <div>
-              <h2 id="process-title" className="max-w-[18ch] text-heading font-semibold xl:max-w-none">{t.processTitle}</h2>
-              <p className="mt-component max-w-3xl text-body-lg text-secondary-foreground">{t.processIntro}</p>
-            </div>
-          </div>
-          <div className="mt-block grid border-t border-border md:grid-cols-2 xl:grid-cols-4">
-            {t.process.map(([title, description], index) => (
-              <div className="min-h-64 border-b border-border p-component md:border-l md:odd:border-l-0 xl:odd:border-l xl:first:border-l-0" key={title}>
-                <span className="text-caption font-bold">{String(index + 1).padStart(2, "0")}</span>
-                <h3 className="mt-cluster text-title-sm font-semibold">{title}</h3>
-                <p className="mt-content text-body-sm text-muted-foreground">{description}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="border-t border-border px-page py-section-sm" id="about" aria-labelledby="about-title">
-        <div className="mx-auto max-w-portfolio">
-          <div className="grid gap-component md:grid-cols-[0.7fr_1.3fr] xl:grid-cols-[10rem_1fr]">
-            <Badge variant="eyebrow">{t.aboutEyebrow}</Badge>
-            <h2 id="about-title" className="max-w-[19ch] text-heading font-semibold xl:max-w-none">{t.aboutTitle}</h2>
-          </div>
-          <div className="mt-block grid border-t border-border sm:grid-cols-2">
-            {t.capabilities.map(([title, description], index) => (
-              <div className="grid min-h-40 grid-cols-[3rem_1fr] gap-content border-b border-border py-component sm:odd:border-r sm:odd:pr-component sm:even:pl-component" key={title}>
-                <span className="text-caption font-bold">{String(index + 1).padStart(2, "0")}</span>
-                <div><h3 className="text-title-sm font-semibold">{title}</h3><p className="mt-content text-body text-muted-foreground">{description}</p></div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      <section className="flex min-h-[30rem] flex-col items-center justify-center bg-primary px-page py-section text-center text-primary-foreground" id="contact">
-        <Badge variant="eyebrow">{t.contactEyebrow}</Badge>
-        <h2 className="mt-content max-w-[22ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2>
-        <div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row">
-          <ContactLink variant="secondary">{t.talk}</ContactLink>
-          <Button asChild variant="outline"><Link href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn</Link></Button>
+          <p className="text-caption text-sage">05 / {t.contactEyebrow}</p>
+          <h2 id="contact-title" className="editorial-section-heading mt-component" lang="en">LET'S BUILD<br />WHAT'S NEXT.</h2>
+          <p className="mt-cluster max-w-3xl text-body-lg text-primary-muted">{t.contactTitle}</p>
+          <div className="mt-component flex flex-wrap gap-content"><ContactLink variant="secondary">{t.talk}</ContactLink><NavigationLink variant="footer" href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn ↗</NavigationLink></div>
         </div>
       </section>
       <EditorialFooter locale={locale} />
