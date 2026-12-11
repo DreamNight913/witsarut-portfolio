@@ -60,6 +60,7 @@ export function pageMetadata(path: SeoPath, locale: Locale): Metadata {
     title,
     description,
     robots: previewNoIndex ? { index: false, follow: false } : { index: true, follow: true },
+    ...(path === "/" && locale === "th" ? { verification: { google: "RnKCsr2QEt2kEcJ40K0LeuB2i4Jkm1se6qgN8wxUYH4" } } : {}),
     alternates: { canonical: languages[locale], languages },
     openGraph: {
       title, description, siteName, url: languages[locale], type: "website",
