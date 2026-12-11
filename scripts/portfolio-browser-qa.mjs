@@ -6,24 +6,27 @@ import { join } from "node:path";
 const require = createRequire(join(process.env.QA_BROWSER_DIR, "package.json"));
 const { chromium } = require("playwright");
 const base = process.env.QA_BASE_URL || "http://127.0.0.1:3000";
-const routes = ["/", "/mevote", "/ban-prong", "/hospital", "/singer-crm", "/others", "/qa-missing-page"];
+const routes = ["/", "/work", "/mevote", "/ban-prong", "/qa-missing-page"];
 const redirects = { "/hospital": "/ban-prong", "/singer-crm": "/#work", "/others": "/#work" };
 const sizes = [[320, 700], [390, 844], [768, 1024], [1440, 1000]];
-await mkdir("qa-screenshots", { recursive: true });
-const browser = await chromium.launch({ headless: true });
+const screenshotDir = process.env.QA_SCREENSHOT_DIR || "qa-screenshots";
+await mkdir(screenshotDir, { recursive: true });
+const executablePath = process.env.QA_BROWSER_EXECUTABLE;
+const browser = await chromium.launch({ headless: true, ...(executablePath ? { executablePath, args: ["--no-sandbox"] } : {}) });
 const failures = [];
 try {
   for (const locale of ["th", "en"]) {
     for (const [width, height] of sizes) {
       const context = await browser.newContext({ viewport: { width, height }, locale: locale === "th" ? "th-TH" : "en-US", reducedMotion: "reduce" });
-      await context.addInitScript(lang => localStorage.setItem("portfolio-locale", lang), locale);
-      for (const route of routes) {
+      for (const route of locale === "th" ? [...routes, ...Object.keys(redirects)] : routes) {
         const page = await context.newPage();
+        page.setDefaultTimeout(10000);
         const errors = [];
         page.on("pageerror", error => errors.push(error.message));
         const label = locale + "-" + width + "-" + (route.slice(1) || "home");
         try {
-          const response = await page.goto(base + route, { waitUntil: "networkidle" });
+          const localized = locale === "en" ? "/en" + (route === "/" ? "" : route) : route;
+          const response = await page.goto(base + localized, { waitUntil: "load" });
           assert.ok(response);
           assert.equal(response.status(), route === "/qa-missing-page" ? 404 : 200);
           await page.waitForFunction(lang => document.documentElement.lang === lang, locale);
@@ -41,17 +44,18 @@ try {
           assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1), "Horizontal overflow");
           assert.deepEqual(errors, []);
           if (route === "/" || route === "/mevote" || route === "/ban-prong" || route === "/qa-missing-page") {
-            await page.screenshot({ path: "qa-screenshots/" + label + ".png", fullPage: true, animations: "disabled" });
+            await page.screenshot({ path: join(screenshotDir, label) + ".png", fullPage: true, animations: "disabled" });
           }
           if (route === "/") {
-            const switchButton = page.getByRole("button", { name: locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย" }).filter({ visible: true });
+            const switchButton = page.getByRole("link", { name: locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย" }).filter({ visible: true });
             await switchButton.click();
             await page.waitForFunction(lang => document.documentElement.lang === lang, locale === "th" ? "en" : "th");
-            await page.reload({ waitUntil: "networkidle" });
-            // init script resets locale per page; verify toggle again before testing navigation.
-            await page.waitForFunction(lang => document.documentElement.lang === lang, locale);
+            const otherHome = locale === "th" ? "/en" : "/";
+            await page.waitForURL(base + otherHome);
+            await page.reload({ waitUntil: "load" });
+            await page.waitForFunction(lang => document.documentElement.lang !== lang, locale);
             if (width < 768) {
-              await page.getByRole("button", { name: locale === "th" ? "เปิดเมนู" : "Open menu" }).click();
+              await page.getByRole("button", { name: locale === "th" ? "Open menu" : "เปิดเมนู" }).click();
               await page.getByRole("dialog").waitFor({ state: "visible" });
               await page.keyboard.press("Escape");
               await page.getByRole("dialog").waitFor({ state: "hidden" });
@@ -60,7 +64,7 @@ try {
           console.log("PASS", label);
         } catch (error) {
           failures.push(label + ": " + error.message);
-          await page.screenshot({ path: "qa-screenshots/" + label + "-failed.png", fullPage: true }).catch(() => {});
+          await page.screenshot({ path: join(screenshotDir, label) + "-failed.png", fullPage: true }).catch(() => {});
           console.error("FAIL", label, error.message);
         } finally { await page.close(); }
       }

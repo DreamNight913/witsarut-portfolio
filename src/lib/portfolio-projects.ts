@@ -1,0 +1,98 @@
+import "server-only";
+
+import { portfolioLocales, type Locale } from "./portfolio-locale";
+
+type Localized = Record<Locale, string>;
+export type PortfolioProject = {
+  slug: string;
+  title: Localized;
+  category: Localized;
+  summary: Localized;
+  role: Localized;
+  deliverable?: Localized;
+  outcome?: Localized;
+  searchFocus?: Localized;
+  image: string;
+  imageAlt: Localized;
+  updatedAt?: string;
+  socialImage?: `/${string}`;
+  featuredOrder?: number;
+  published: boolean;
+};
+
+const projects: readonly PortfolioProject[] = [
+  {
+    slug: "mevote", title: { th: "MeVote", en: "MeVote" },
+    category: { th: "UX/UI · ระบบองค์กร", en: "UX/UI · enterprise systems" },
+    searchFocus: { th: "ออกแบบ UX/UI ระบบโหวตหลายรูปแบบ", en: "UX/UI design for a multi-format voting system" },
+    summary: { th: "หน่วยงานต้องจัดโหวตแบบเลือกหนึ่งข้อ เลือกหลายข้อ หรือจัดอันดับได้ในระบบเดียว โดยผู้ลงคะแนนเข้าใจกติกาก่อนเลือก", en: "Organizations needed one platform for single-choice, multiple-choice, and ranked voting, with clear rules before voters made a selection." },
+    role: { th: "ผมวางลำดับหน้าจอ ทำโครงร่าง และออกแบบหน้าจอ โดยแยกขั้นเลือก ตรวจคำตอบ และยืนยันการลงคะแนน", en: "I mapped the screen flows, built wireframes, and designed the interface, separating vote selection, review, and confirmation." },
+    outcome: { th: "ตามสถานะที่บันทึกไว้ ทีมพัฒนาเสร็จแล้วและกำลังทดสอบก่อนเปิดใช้งาน ยังไม่มีตัวชี้วัดหลังเปิดใช้", en: "At the last documented update, the development team had completed implementation and was testing before launch. No post-launch metrics were available." },
+    deliverable: { th: "Wireframe และหน้าจอเลือก ยืนยัน และดูผลโหวต", en: "Wireframes and the vote selection, confirmation, and results screens" },
+    image: "/image/projects/mevote-mobile-webapp.png",
+    imageAlt: { th: "หน้าจอรายการโหวตและผลคะแนน MeVote", en: "MeVote ballot list and results screens" },
+    socialImage: "/social/mevote.jpg", featuredOrder: 1, published: true,
+  },
+  {
+    slug: "ban-prong", title: { th: "บ้านโปร่ง Walk Run Bike", en: "Baan Prong Walk Run Bike" },
+    category: { th: "UX/UI · กิจกรรมชุมชน", en: "UX/UI · community experience" },
+    searchFocus: { th: "ออกแบบเว็บกิจกรรมที่มีเช็กอินและสะสมรางวัล", en: "Activity website design with check-ins and rewards" },
+    summary: { th: "เชื่อมการเดิน วิ่ง และปั่นจักรยานในบ้านโปร่งกับเส้นทางสำรวจชุมชน จุดเช็กอิน และรางวัลดิจิทัล", en: "The brief was to connect walking, running, and cycling in Baan Prong with local routes, check-ins, and digital rewards." },
+    role: { th: "ผมค้นคว้าสถานที่ วางขั้นตอนตั้งแต่เลือกกิจกรรมถึงแลกรางวัล และออกแบบหน้าจอมือถือกับการ์ดเช็กอิน", en: "I researched local landmarks, mapped the journey from activity selection to redeeming rewards, and designed the mobile screens and check-in cards." },
+    outcome: { th: "ส่งมอบลำดับการใช้งานและแบบหน้าจอ ทีมพัฒนาเสร็จแล้วตามสถานะที่บันทึกไว้ แต่ยังไม่มีข้อมูลหลังเปิดใช้ที่ยืนยันได้", en: "I delivered the user flows and mobile designs. Development was complete at the last documented update, but post-launch results were not verified." },
+    deliverable: { th: "แผนผังลำดับหน้าจอและภาพสำหรับประสบการณ์กิจกรรม", en: "Screen-flow maps and visuals for the activity experience" },
+    image: "/image/projects/ban-prong-mobile-webapp.png",
+    imageAlt: { th: "หน้าจอเริ่มกิจกรรมและแต่งตัวละครบ้านโปร่ง", en: "Baan Prong activity entry and avatar customization screens" },
+    socialImage: "/social/ban-prong.jpg", featuredOrder: 2, published: true,
+  },
+];
+
+export const MAX_FEATURED_PROJECTS = 4;
+
+const reservedSlugs = new Set(["en", "th", "work", "others", "singer-crm", "hospital"]);
+export const bespokeProjectSlugs = ["mevote", "ban-prong"] as const;
+
+function validateProjects() {
+  const seen = new Set<string>();
+  for (const project of projects) {
+    const { slug, updatedAt } = project;
+    if (!/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(slug) || reservedSlugs.has(slug) || seen.has(slug)) {
+      throw new Error(`Invalid, reserved or duplicate portfolio slug: ${slug}`);
+    }
+    seen.add(slug);
+    if (updatedAt && (!/^\d{4}-\d{2}-\d{2}$/.test(updatedAt) ||
+        Number.isNaN(Date.parse(updatedAt)) || new Date(updatedAt).toISOString().slice(0, 10) !== updatedAt)) {
+      throw new Error(`Portfolio project ${slug} has an invalid updatedAt date`);
+    }
+    if (project.published) {
+      for (const locale of portfolioLocales) {
+        for (const field of ["title", "category", "summary", "role", "imageAlt"] as const) {
+          if (!project[field][locale].trim()) throw new Error(`Portfolio project ${slug} is missing ${locale} ${field}`);
+        }
+        for (const field of ["deliverable", "outcome", "searchFocus"] as const) {
+          if (project[field] && !project[field][locale].trim()) throw new Error(`Portfolio project ${slug} is missing ${locale} ${field}`);
+        }
+      }
+    }
+  }
+}
+validateProjects();
+
+export function publishedProjects() {
+  return projects.filter((project) => project.published);
+}
+
+export function getPublishedProject(slug: string) {
+  return publishedProjects().find((project) => project.slug === slug);
+}
+
+export function projectPath(slug: string): `/${string}` {
+  return `/${slug}`;
+}
+
+export function featuredProjects() {
+  return publishedProjects()
+    .filter((project) => project.featuredOrder !== undefined)
+    .sort((a, b) => (a.featuredOrder ?? 0) - (b.featuredOrder ?? 0))
+    .slice(0, MAX_FEATURED_PROJECTS);
+}

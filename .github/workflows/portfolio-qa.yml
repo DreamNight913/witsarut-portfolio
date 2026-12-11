@@ -37,6 +37,7 @@ jobs:
             if curl --fail --silent http://127.0.0.1:3000/ >/dev/null; then break; fi
             sleep 2
           done
+          node scripts/portfolio-seo-qa.mjs
           node scripts/portfolio-browser-qa.mjs
       - name: Upload visual evidence
         if: always()

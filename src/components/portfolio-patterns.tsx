@@ -2,6 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import type { ReactNode } from "react";
 import { ArrowRight, Mail, Menu } from "lucide-react";
 import { Badge } from "@/components/ui/badge";
@@ -17,31 +18,26 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet";
 import { cn } from "@/lib/utils";
+import { alternateLocalePath, localizedPath, type Locale } from "@/lib/portfolio-locale";
 
-export type Locale = "th" | "en";
+export type { Locale } from "@/lib/portfolio-locale";
+export const PORTFOLIO_EMAIL = "de.witsarut@gmail.com";
 
-type HeaderProps = {
-  locale: Locale;
-  onToggleLocale: () => void;
-  homeHref?: string;
-  workHref?: string;
-  aboutHref?: string;
-};
-
-export function EditorialHeader({
-  locale,
-  onToggleLocale,
-  homeHref = "/",
-  workHref = "/#work",
-  aboutHref = "/#about",
-}: HeaderProps) {
-  const workLabel = locale === "th" ? "ผลงาน" : "Work";
+export function EditorialHeader({ locale }: { locale: Locale }) {
+  const pathname = usePathname();
+  const homeHref = localizedPath(locale, "/");
+  const aboutHref = localizedPath(locale, "/#about");
+  const workHref = localizedPath(locale, "/work");
+  const alternate = alternateLocalePath(locale, pathname);
+  const targetLanguage = locale === "th" ? "en" : "th";
+  const workCurrent = pathname === workHref ? "page" : undefined;
+  const workLabel = locale === "th" ? "ผลงานทั้งหมด" : "All projects";
   const aboutLabel = locale === "th" ? "เกี่ยวกับ" : "About";
 
   return (
     <header className="editorial-header z-40 flex min-h-header items-center justify-between border-b px-page">
       <NavigationLink asChild variant="brand" className="editorial-brand">
-        <Link href={homeHref}>WITSARUT PAWANNA</Link>
+        <Link href={homeHref} aria-current={pathname === homeHref ? "page" : undefined}>WITSARUT PAWANNA</Link>
       </NavigationLink>
 
       <Navigation
@@ -49,36 +45,26 @@ export function EditorialHeader({
         aria-label={locale === "th" ? "เมนูหลัก" : "Primary navigation"}
       >
         <NavigationLink asChild>
-          <Link href={workHref}>{workLabel}</Link>
+          <Link href={workHref} aria-current={workCurrent}>{workLabel}</Link>
         </NavigationLink>
         <NavigationLink asChild>
           <Link href={aboutHref}>{aboutLabel}</Link>
         </NavigationLink>
         <NavigationLink asChild>
-          <Link href="/#contact">{locale === "th" ? "ติดต่อ" : "Contact"}</Link>
+          <Link href={localizedPath(locale, "/#contact")}>{locale === "th" ? "ติดต่อ" : "Contact"}</Link>
         </NavigationLink>
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onToggleLocale}
-          aria-label={locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}
-          className="min-w-20 px-inline"
-        >
-          TH / EN
+        <Button asChild variant="outline" size="sm" className="min-w-20 px-inline">
+          <Link href={alternate} hrefLang={targetLanguage} aria-label={locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}>
+            TH / EN
+          </Link>
         </Button>
       </Navigation>
 
       <div className="flex items-center gap-control md:hidden">
-        <Button
-          type="button"
-          variant="outline"
-          size="sm"
-          onClick={onToggleLocale}
-          aria-label={locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}
-          className="min-w-20 px-inline"
-        >
-          TH / EN
+        <Button asChild variant="outline" size="sm" className="min-w-20 px-inline">
+          <Link href={alternate} hrefLang={targetLanguage} aria-label={locale === "th" ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}>
+            TH / EN
+          </Link>
         </Button>
         <Sheet>
           <SheetTrigger asChild>
@@ -102,7 +88,7 @@ export function EditorialHeader({
             >
               <SheetClose asChild>
                 <NavigationLink asChild variant="mobile">
-                  <Link href={workHref}>{workLabel}</Link>
+                  <Link href={workHref} aria-current={workCurrent}>{workLabel}</Link>
                 </NavigationLink>
               </SheetClose>
               <SheetClose asChild>
@@ -112,7 +98,7 @@ export function EditorialHeader({
               </SheetClose>
               <SheetClose asChild>
                 <NavigationLink asChild variant="mobile">
-                  <Link href="/#contact">{locale === "th" ? "ติดต่อ" : "Contact"}</Link>
+                  <Link href={localizedPath(locale, "/#contact")}>{locale === "th" ? "ติดต่อ" : "Contact"}</Link>
                 </NavigationLink>
               </SheetClose>
             </Navigation>
@@ -206,7 +192,7 @@ export function ContactLink({
       variant={variant === "primary" ? "default" : "outline"}
       className={className}
     >
-      <Link href="mailto:de.witsarut@gmail.com?subject=Portfolio%20conversation">
+      <Link href={`mailto:${PORTFOLIO_EMAIL}?subject=Portfolio%20conversation`}>
         <Mail aria-hidden="true" className="size-icon" strokeWidth={1.8} />
         <span>{children}</span>
       </Link>
@@ -219,7 +205,7 @@ export function EditorialFooter({ locale }: { locale: Locale }) {
     <footer className="flex min-h-28 flex-col justify-center gap-content border-t border-border-inverse bg-primary px-page py-component text-label text-primary-muted sm:flex-row sm:items-center sm:justify-between">
       <p>© {new Date().getFullYear()} Witsarut Pawanna</p>
       <Navigation className="flex flex-wrap gap-x-component gap-y-control" aria-label={locale === "th" ? "เมนูส่วนท้าย" : "Footer navigation"}>
-        <NavigationLink variant="footer" href="mailto:de.witsarut@gmail.com">
+        <NavigationLink variant="footer" href={`mailto:${PORTFOLIO_EMAIL}`}>
           {locale === "th" ? "อีเมล" : "Email"}
         </NavigationLink>
         <NavigationLink
@@ -231,7 +217,7 @@ export function EditorialFooter({ locale }: { locale: Locale }) {
           LinkedIn
         </NavigationLink>
         <NavigationLink asChild variant="footer">
-          <Link href="/#home">{locale === "th" ? "กลับด้านบน" : "Back to top"}</Link>
+          <Link href={localizedPath(locale, "/#home")}>{locale === "th" ? "กลับด้านบน" : "Back to top"}</Link>
         </NavigationLink>
       </Navigation>
     </footer>
