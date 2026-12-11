@@ -1,0 +1,83 @@
+import Image from "next/image";
+import Link from "next/link";
+import type { ReactNode } from "react";
+import { ArrowDown, ArrowUpRight, Menu } from "lucide-react";
+import { Navigation, NavigationLink } from "@/components/ui/navigation";
+import { alternateLocalePath, localizedPath, type Locale } from "@/lib/portfolio-locale";
+
+type Media = { src: string; alt: string; label: string; caption?: string };
+type CTA = { href: string; label: string };
+
+export function OrvanteHeroFrame({
+  locale, route = "/", current = "home", media, title, searchFocus, titleLines, edition, plate,
+  location, kicker, intro, cta, disciplines, children, colorMedia = false,
+}: {
+  locale: Locale;
+  route?: string;
+  current?: "home" | "work";
+  media: Media;
+  title: string;
+  searchFocus?: string;
+  titleLines: readonly string[];
+  edition?: string;
+  plate: string;
+  location?: string;
+  kicker: string;
+  intro: string;
+  cta: CTA;
+  disciplines: readonly string[];
+  children?: ReactNode;
+  colorMedia?: boolean;
+}) {
+  const th = locale === "th";
+  const path = (value: string) => localizedPath(locale, value);
+  const here = path(route);
+  const work = th ? "ผลงาน" : "Work";
+  const contact = th ? "ติดต่อ" : "Contact";
+  return (
+    <section className="orvante-hero" aria-labelledby="hero-title">
+      <div className="orvante-board">
+        <header className="orvante-top" data-enter>
+          <Navigation className="orvante-nav" aria-label={th ? "เมนูหลัก" : "Primary navigation"}>
+            <Link href={path("/")} aria-current={current === "home" ? "page" : undefined}>{th ? "หน้าแรก" : "Home"}</Link>
+            <Link href={current === "home" ? "#about" : path("/#about")}>{th ? "เกี่ยวกับ" : "About"}</Link>
+            <Link href={path("/work")} aria-current={current === "work" ? (route === "/work" ? "page" : "location") : undefined}>{work}</Link>
+            <Link href={alternateLocalePath(locale, here)} hrefLang={th ? "en" : "th"} aria-label={th ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}>{th ? "EN" : "TH"}</Link>
+          </Navigation>
+          <p className="orvante-location">{location ?? (th ? "กรุงเทพฯ / ประเทศไทย" : "Bangkok / Thailand")}<br />PORTFOLIO / 2026</p>
+          <NavigationLink asChild className="orvante-button orvante-top-contact"><Link href={current === "home" ? "#contact" : path("/#contact")} aria-label={contact}><span>{contact}</span><ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
+        </header>
+        <figure className={colorMedia ? "orvante-photo orvante-photo-color" : "orvante-photo"} data-enter>
+          <Image src={media.src} alt={media.alt} fill priority sizes="(max-width: 760px) 100vw, 55vw" />
+        </figure>
+        <div className="orvante-portrait-caption" data-enter><span>{media.label}</span>{media.caption ? <span>{media.caption}</span> : null}</div>
+        <div className="orvante-hero-title">
+          <h1 id="hero-title"><span className="sr-only">{title}{searchFocus ? <> <span className="studio-project-focus">{searchFocus}</span></> : null}</span>{titleLines.map((line) => <span key={line} aria-hidden="true" className="orvante-title-line"><span>{line}</span></span>)}</h1>
+          {edition ? <span className="orvante-edition" aria-hidden="true">{edition}</span> : null}
+        </div>
+        <div className="orvante-bio" data-enter>
+          <p className="orvante-kicker">● &nbsp; ({kicker})</p>
+          <p>{intro}</p>
+          <NavigationLink asChild className="orvante-button"><Link href={cta.href}>{cta.label}<ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
+        </div>
+        <div className="orvante-plate" data-enter>
+          <svg viewBox="0 0 40 33" aria-hidden="true"><path fill="currentColor" d="M0 30 12 3l8 16-5 11zM19 30 30 4l10 26z" /></svg>
+          <span>{plate}</span>
+          <Link href={path("/work")} aria-label={th ? "ไปหน้าผลงานทั้งหมด" : "Browse all projects"}><Menu aria-hidden="true" /></Link>
+        </div>
+        <p className="orvante-disciplines">{disciplines.map((label) => <span key={label}>{label}</span>)}</p>
+        {children}
+      </div>
+    </section>
+  );
+}
+
+export function OrvanteScrollBar({ locale, mark, target = "#statement" }: { locale: Locale; mark?: string; target?: string }) {
+  const th = locale === "th";
+  return <div className="orvante-scroll-bar"><span>{mark ?? (th ? "วิศรุต ปะวันนา" : "Witsarut Pawanna")} <i>2026</i></span><Link href={target}>{th ? "เลื่อนลง" : "Scroll down"}<span><ArrowDown aria-hidden="true" /></span></Link><i>LIVE IN DETAILS</i></div>;
+}
+
+export function OrvanteManifestoText({ locale, statement }: { locale: Locale; statement: string }) {
+  const words = Array.from(new Intl.Segmenter(locale, { granularity: "word" }).segment(statement));
+  return <p className="orvante-statement-text"><span className="sr-only">{statement}</span><span aria-hidden="true">{words.map(({segment, isWordLike}, index) => isWordLike ? <span key={index} className="orvante-word">{segment}</span> : segment)}</span></p>;
+}

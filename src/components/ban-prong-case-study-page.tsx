@@ -1,10 +1,11 @@
-import { PortfolioProjectHeading } from "@/components/portfolio-project-heading";
+import { OrvanteInnerHero } from "@/components/orvante-inner-hero";
+import { OrvanteBreadcrumb, OrvanteCaseJumps, OrvanteNextCase } from "@/components/orvante-page-navigation";
 import { PortfolioAnswerSummary } from "@/components/portfolio-answer-summary";
 import type { PortfolioProject } from "@/lib/portfolio-projects";
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/case-studies";
-import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader } from "@/components/portfolio-patterns";
+import { ArrowLink, ContactLink, EditorialFooter } from "@/components/portfolio-patterns";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -61,6 +62,7 @@ const pageLabels = {
 
 export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseStudy; locale: Locale; project: PortfolioProject }) {
   const t = study.copy[locale];
+  const th = locale === "th";
   const labels = pageLabels[locale];
   const facts = [
     [labels.role, labels.roleValue],
@@ -69,17 +71,18 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
   ];
 
   return (
-    <main className="editorial-case min-w-0 bg-background" data-project={study.slug}>
-      <EditorialHeader locale={locale} />
+    <main id="home" data-locale={locale} className="orvante orvante-inner editorial-case min-w-0 bg-background" data-project={study.slug}>
+      <OrvanteInnerHero locale={locale} project={project} />
 
-      <section className="editorial-dark editorial-case-hero px-page py-section">
+      <section className="orvante-content-block px-page py-section-sm">
         <div className="mx-auto max-w-portfolio">
+        <OrvanteBreadcrumb locale={locale} current={project.title[locale]} />
           <div className="border-b border-border pb-content">
             <Badge variant="eyebrow">02 / {t.eyebrow}</Badge>
           </div>
           <div className="grid gap-block pt-cluster xl:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
             <div className="editorial-reveal">
-              <PortfolioProjectHeading project={project} locale={locale} className="text-case-display font-semibold" />
+              <h2 className="text-heading font-semibold">{th ? "มองภาพรวม" : "Project overview"}</h2>{project.searchFocus ? <p className="studio-project-focus mt-control">{project.searchFocus[locale]}</p> : null}
               <p className="mt-component max-w-4xl text-body-lg text-secondary-foreground">{t.subtitle}</p>
             </div>
             <dl className="border-t border-border">
@@ -92,6 +95,7 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
             </dl>
           </div>
           <PortfolioAnswerSummary project={project} locale={locale} />
+        <OrvanteCaseJumps locale={locale} links={[["case-summary-title", th ? "สรุป" : "Summary"], ["activity-flow", th ? "ลำดับการใช้งาน" : "Activity flow"], ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"]]} />
         </div>
       </section>
 
@@ -189,7 +193,7 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
         <div className="mx-auto grid max-w-portfolio gap-block xl:grid-cols-[0.9fr_1.1fr]">
           <div>
             <Badge variant="eyebrow">{labels.outcome}</Badge>
-            <h2 className="mt-content max-w-[18ch] text-heading font-semibold xl:max-w-none">{t.reflectionTitle}</h2>
+            <h2 id="case-outcome" className="mt-content max-w-[18ch] text-heading font-semibold xl:max-w-none">{t.reflectionTitle}</h2>
             <p className="mt-component max-w-3xl text-body-lg text-secondary-foreground">{t.reflection}</p>
           </div>
           <div>
@@ -214,6 +218,7 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
           </Button>
         </div>
       </section>
+      <OrvanteNextCase locale={locale} slug={project.slug} />
       <EditorialFooter locale={locale} />
     </main>
   );

@@ -168,9 +168,8 @@ try {
       await live.locator('header a[hreflang="en"]:visible').click();
       await live.waitForURL(base+"/en/mevote");
       assert.equal(await live.locator('html').getAttribute('lang'),'en');
-      if(width===390) await live.getByRole("button",{name:"Open menu",exact:true}).click();
-      const nav=width===390?live.getByRole("dialog"):live.locator("header nav");
-      await nav.getByRole("link",{name:"All projects",exact:true}).click();
+      const nav=live.locator("header .orvante-nav");
+      await nav.getByRole("link",{name:"Work",exact:true}).click();
       await live.waitForURL(base+"/en/work");
       await live.locator('[data-project-card="ban-prong"] a').first().click();
       await live.waitForURL(base+"/en/ban-prong");
