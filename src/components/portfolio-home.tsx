@@ -1,122 +1,142 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
-import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader } from "@/components/portfolio-patterns";
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
+import { ArrowUpRight, Asterisk, Check, Grid2X2, Plus } from "lucide-react";
+import { NavigationLink } from "@/components/ui/navigation";
+import { OrvanteHeroFrame, OrvanteManifestoText, OrvanteScrollBar } from "@/components/orvante-hero-frame";
+import { OrvanteMotion } from "@/components/orvante-motion";
 import { PortfolioContact } from "@/components/portfolio-contact";
-import { PortfolioProjectCard } from "@/components/portfolio-project-card";
+import { EditorialFooter } from "@/components/portfolio-patterns";
 import { localizedPath, type Locale } from "@/lib/portfolio-locale";
-import { featuredProjects, MAX_FEATURED_PROJECTS } from "@/lib/portfolio-projects";
+import { featuredProjects } from "@/lib/portfolio-projects";
 
-const homeCopy = {
+const copy = {
   th: {
-    headline: ["เปลี่ยนโจทย์ที่ซับซ้อน", "ให้เป็นระบบที่ใช้งานได้จริง"],
-    lead: "ผมทำงานร่วมกับทีมธุรกิจและทีมพัฒนา ตั้งแต่ทำความเข้าใจโจทย์ วางขั้นตอนการทำงาน ไปจนถึงทดสอบว่าสิ่งที่ทำตอบโจทย์จริง",
-    profile: [["ที่อยู่", "กรุงเทพฯ ประเทศไทย"], ["เปิดรับ", "งานประจำ / ฟรีแลนซ์"], ["ความถนัด", "วิเคราะห์โจทย์ · วางกระบวนการ · ทดสอบระบบ"]],
-    process: [
-      ["เข้าใจโจทย์", "ใน MeVote ผมทำงานร่วมกับ BA และ PM เพื่อแยกกติกาของการโหวตแต่ละแบบและเงื่อนไขการเผยแพร่"],
-      ["วางขั้นตอน", "ผมแปลงกติกาเป็นลำดับหน้าจอและ Wireframe แยกจังหวะเลือกออกจากจังหวะยืนยัน"],
-      ["ตรวจร่วมกับทีม", "ผมทบทวนแบบกับผู้เชี่ยวชาญ UX ที่ผู้ว่าจ้างแต่งตั้ง แล้วปรับหน้าจอตามข้อเสนอแนะและเงื่อนไขใหม่"],
-    ],
-    principle: "ทำให้รูปแบบการโหวตเข้าใจได้ ก่อนขอให้ผู้ใช้ตัดสินใจ",
-    evidence: [
-      ["ปัญหา", "MeVote ต้องรองรับการเลือกหนึ่งตัวเลือก หลายตัวเลือก และจัดอันดับในระบบเดียว"],
-      ["การตัดสินใจ", "ผมแยกขั้นตอนการเลือกและยืนยัน เพื่อให้ผู้ใช้เห็นกติกาและตรวจคำตอบก่อนลงคะแนน"],
-      ["สถานะที่ยืนยันได้", "ทีมพัฒนาเสร็จแล้วและอยู่ระหว่างทดสอบก่อนเปิดใช้งาน"],
-    ],
-    contactTitle: "มีโจทย์ที่อยากทำให้ชัด หรือระบบที่อยากให้ใช้งานง่ายขึ้น มาคุยกันครับ",
+    home: "หน้าแรก", about: "เกี่ยวกับ", works: "ผลงาน", contact: "ติดต่อ", localeLabel: "Switch to English",
+    where: "กรุงเทพฯ / ประเทศไทย", title: ["คิดให้ชัด", "ทำให้จริง"], semanticTitle: "เปลี่ยนโจทย์ที่ซับซ้อน ให้เป็นระบบที่ใช้งานได้จริง",
+    name: "วิศรุต ปะวันนา", intro: "ผมทำงานร่วมกับทีมธุรกิจและทีมพัฒนา ตั้งแต่ทำความเข้าใจโจทย์ วางขั้นตอน ไปจนถึงทดสอบระบบ",
+    reach: "คุยกับผม", shown: "ผลงานที่คัดเลือก", all: "ผลงานทั้งหมด", featured: "กรณีศึกษาเด่น", available: "พร้อมคุยเรื่องงาน", availableAside: ["เปิดรับโอกาสใหม่", "คุยกันได้ครับ"],
+    statement: "ผมเชื่อว่าระบบที่ใช้งานได้จริง เริ่มจากการเข้าใจว่าคนทำงานอย่างไร ไม่ใช่เริ่มจากหน้าตาของระบบ ผมช่วยทีมแปลงโจทย์ที่ซับซ้อน ให้เป็นขั้นตอนที่ชัดและตรวจสอบได้",
+    sub: "ตั้งแต่ทำความเข้าใจโจทย์ไปจนถึงทดสอบผล", subMuted: "ทำให้ทีมเห็นตรงกันก่อนลงมือ",
+    workTitle: ["ผลงานที่", "คัดเลือก", "มาเล่าให้ฟัง"], workBody: "ดูโจทย์ สิ่งที่ผมรับผิดชอบ และสิ่งที่ส่งมอบจากงานจริง",
+    disciplines: ["วิเคราะห์โจทย์", "วางกระบวนการ", "ทดสอบระบบ"], details: "สิ่งที่ผมทำ",
+    invitation: "มีโจทย์ที่อยากทำให้ชัด หรือระบบที่อยากให้ใช้งานง่ายขึ้น มาคุยกันครับ",
+    scroll: "เลื่อนลง", story: "อ่านกรณีศึกษา", select: "เลือกดูผลงาน",
+    selectedNote: "เปิดแต่ละงานเพื่อดูโจทย์ บทบาท และสิ่งที่ส่งมอบ",
+    detailLabels: ["โจทย์", "สิ่งที่ผมทำ", "สิ่งที่ส่งมอบ"]
   },
   en: {
-    headline: "Turning complex requirements into systems people can use",
-    lead: "I work with business and development teams to clarify the problem, map how the work should flow, and test whether the solution meets the need.",
-    profile: [["Based in", "Bangkok, Thailand"], ["Available for", "Full-time / Freelance"], ["Focus", "Requirements · Workflows · Testing"]],
-    process: [
-      ["Understand the problem", "On MeVote, I worked with the BA and PM to clarify the rules for each voting model and how ballots could be published."],
-      ["Map the workflow", "I turned the rules into screen flows and wireframes, separating selection from confirmation."],
-      ["Review with the team", "I reviewed designs with the client-appointed UX specialist and revised screens as feedback and requirements evolved."],
-    ],
-    principle: "Make the voting model clear before asking people to decide.",
-    evidence: [
-      ["Problem", "MeVote had to support single-choice, multiple-choice, and ranked voting in one system."],
-      ["Decision", "I separated selection from confirmation so voters could understand the rules and review their choices."],
-      ["Verified status", "Development is complete and the product is being tested before launch."],
-    ],
-    contactTitle: "Have a problem to clarify or a system that could work better? Let’s talk.",
-  },
-};
+    home: "Home", about: "About", works: "Work", contact: "Contact", localeLabel: "เปลี่ยนเป็นภาษาไทย",
+    where: "Bangkok / Thailand", title: ["THINK CLEAR.", "BUILD REAL."], semanticTitle: "Turning complex requirements into systems people can use",
+    name: "Witsarut Pawanna", intro: "I work with business and development teams to clarify the problem, map the workflow, and test whether the solution meets the need.",
+    reach: "Get in touch", shown: "Selected case studies", all: "All projects", featured: "Featured case study", available: "Open to work", availableAside: ["Open to new", "opportunities"],
+    statement: "I believe useful systems start with understanding how people work, not how a screen looks. I help teams turn complex requirements into workflows they can explain, build, and test.",
+    sub: "From clarifying requirements to testing outcomes.", subMuted: "Get the team aligned before building.",
+    workTitle: ["Selected", "work", "in practice"], workBody: "The problem, what I was responsible for, and what I delivered in each project.",
+    disciplines: ["Requirements", "Workflows", "Testing"], details: "What I do",
+    invitation: "Have a problem to clarify or a system that could work better? Let’s talk.",
+    scroll: "Scroll down", story: "Read the case study", select: "Explore the work",
+    selectedNote: "Expand each project to see the brief, my role, and the deliverables.",
+    detailLabels: ["The brief", "My contribution", "What I delivered"]
+  }
+} as const;
 
-export function PortfolioHome({ locale, showLayoutPreview = false }: { locale: Locale; showLayoutPreview?: boolean }) {
-  const t = homeCopy[locale];
-  const th = locale === "th";
+export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: boolean }) {
+  const t = copy[locale];
+  const thai = locale === "th";
   const projects = featuredProjects();
-  const emptySlots = showLayoutPreview ? MAX_FEATURED_PROJECTS - projects.length : 0;
+  const featured = projects[0];
+  const path = (route: string) => localizedPath(locale, route);
+  const displayCount = String(projects.length).padStart(2, "0");
   return (
-    <main className="min-w-0 bg-background" id="home">
-      <EditorialHeader locale={locale} />
-      <section className="studio-hero px-page" aria-labelledby="hero-title">
-        <div className="studio-wrap studio-intro-grid mx-auto">
-          <div className="min-w-0">
-            <p className="studio-byline text-label font-semibold"><span className="studio-monogram" aria-hidden="true">WP</span>{th ? "วิศรุต ปะวันนา" : "Witsarut Pawanna"}</p>
-            <h1 id="hero-title" className="studio-intro-title mt-component">{typeof t.headline === "string" ? t.headline : t.headline.map((phrase) => <span key={phrase} className="studio-title-phrase">{phrase}{phrase === t.headline[0] ? " " : null}</span>)}</h1>
-            <p className="mt-content max-w-xl text-body-lg text-secondary-foreground">{t.lead}</p>
-            <div className="mt-component flex flex-wrap items-center gap-content">
-              <Button asChild className="studio-cta"><Link href={localizedPath(locale, "/#work")}>{th ? "ดูผลงานที่คัดเลือก" : "View selected work"}<ArrowUpRight className="size-icon" aria-hidden="true" /></Link></Button>
-              <ContactLink variant="secondary">{th ? "ส่งอีเมล" : "Send an email"}</ContactLink>
+    <main className="orvante" data-locale={locale} id="home">
+      <OrvanteMotion />
+      <OrvanteHeroFrame locale={locale}
+        media={{ src: "/image/profile-portrait.png", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: "WP / 01", caption: t.name }}
+        title={t.semanticTitle} titleLines={t.title} edition="(’26)" plate="WITSARUT"
+        location={t.where} kicker={t.about} intro={t.intro} cta={{ href: "#contact", label: t.reach }} disciplines={t.disciplines}
+      >
+          <div className="orvante-status" data-enter><span><Check aria-hidden="true" /></span>{t.available}</div>
+          <p className="orvante-aside" data-enter>{t.availableAside[0]}<br />● {t.availableAside[1]}</p>
+          <div className="orvante-preview" data-enter>
+            <div className="orvante-preview-index">
+              <strong aria-hidden="true" data-count={projects.length}>{displayCount}</strong>
+              <span className="sr-only">{projects.length} </span><span>{t.shown}</span>
+              <Link href={path("/work")}>{t.all}<ArrowUpRight aria-hidden="true" /></Link>
             </div>
+            {projects[1] && <NavigationLink asChild className="orvante-preview-feed"><Link href={path("/" + projects[1].slug)} aria-label={projects[1].title[locale]}>
+              <Image src={projects[1].image} alt={projects[1].imageAlt[locale]} fill sizes="200px" />
+              <span>CASE STUDY · 02</span><strong>{projects[1].title[locale]}</strong>
+            </Link></NavigationLink>}
           </div>
-          <figure className="studio-portrait">
-            <div className="studio-portrait-media relative overflow-hidden bg-media-neutral">
-              <Image src="/image/profile-portrait.png" alt={th ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna"} fill sizes="(max-width: 767px) 70vw, 300px" className="object-cover object-[center_28%]" priority />
-            </div>
-            <figcaption className="mt-content flex flex-wrap justify-between gap-control text-caption text-muted-foreground"><span>{th ? "กรุงเทพฯ ประเทศไทย" : "Bangkok, Thailand"}</span><span>PORTFOLIO / 2026</span></figcaption>
-          </figure>
+          {featured && <aside className="orvante-spotlight" data-enter>
+            <p className="orvante-spotlight-caption"><span aria-hidden="true">01 / {displayCount}</span><span>{t.featured}</span></p><h2>{featured.title[locale]}</h2>
+            <NavigationLink asChild className="orvante-spotlight-image"><Link href={path("/" + featured.slug)} aria-label={t.story + ": " + featured.title[locale]}>
+              <Image src={featured.image} alt={featured.imageAlt[locale]} fill sizes="(max-width: 760px) 90vw, 320px" />
+              <span className="orvante-arrow"><ArrowUpRight aria-hidden="true" /></span>
+              <span className="orvante-progress" aria-hidden="true"><i /></span>
+            </Link></NavigationLink>
+          </aside>}
+      </OrvanteHeroFrame>
+      <section className="orvante-manifesto" id="about" aria-label={t.about}>
+        <OrvanteScrollBar locale={locale} />
+        <div className="orvante-statement" id="statement">
+          <OrvanteManifestoText locale={locale} statement={t.statement} />
+          <p className="orvante-sub">{t.sub}<br /><span>{t.subMuted}</span></p>
         </div>
       </section>
-      <section className="studio-work px-page py-section-sm" id="work" aria-labelledby="work-title">
-        <div className="studio-wrap mx-auto">
-          <div className="flex flex-wrap items-end justify-between gap-content">
-            <div><Badge variant="eyebrow">01 / {th ? "แฟ้มผลงาน" : "Portfolio"}</Badge><h2 id="work-title" className="mt-control text-heading font-semibold">{th ? "ผลงานที่คัดเลือก" : "Selected work"}</h2></div>
-            <ArrowLink href={localizedPath(locale, "/work")} variant="text">{th ? "ผลงานทั้งหมด" : "All projects"}</ArrowLink>
+      <section className="orvante-work" id="work" aria-labelledby="work-title">
+        <div className="orvante-panel">
+          <div className="orvante-panel-intro">
+            <h2 id="work-title">{t.workTitle.map(line => <span key={line}>{line}</span>)}</h2>
+            <p>{t.workBody}</p>
+            <Link href={path("/work")}>{t.all}<ArrowUpRight aria-hidden="true" /></Link>
+            <span className="orvante-frost orvante-frost-star"><Asterisk aria-hidden="true" /></span>
+            <span className="orvante-frost orvante-frost-grid"><Grid2X2 aria-hidden="true" /></span>
           </div>
-          <div className="portfolio-featured-grid mt-component">
-            {projects.map((project, index) => <PortfolioProjectCard key={project.slug} project={project} locale={locale} lead={index === 0} number={index + 1} />)}
-            {Array.from({ length: emptySlots }, (_, index) => (
-              <div key={index} className="portfolio-empty-slot text-secondary-foreground" data-preview-slot>
-                <span className="text-caption font-bold">{String(projects.length + index + 1).padStart(2, "0")} / {th ? "พรีวิวเลย์เอาต์" : "Layout preview"}</span>
-                <p className="mt-control text-body">{th ? "พื้นที่สำหรับผลงานถัดไป" : "Space for your next project"}</p>
+          <div className="orvante-card orvante-card-count">
+            <div className="orvante-icons" aria-hidden="true">{["✱", "⌘", "↗", "◉", "∴", "✚︎", "◇", "▧"].map(icon => <span key={icon}>{icon}</span>)}</div>
+            <strong aria-hidden="true" data-count={projects.length}>{displayCount}</strong>
+            <span className="sr-only">{projects.length} </span><p>{t.shown}</p>
+          </div>
+          <div className="orvante-card orvante-card-detail">
+            <p className="orvante-kicker">{t.details}</p>
+            <ol>{t.disciplines.map(item => <li key={item}>{item}</li>)}</ol>
+            <Asterisk aria-hidden="true" />
+          </div>
+          <div className="orvante-card orvante-card-portrait" aria-hidden="true"><Image src="/image/profile-portrait.png" alt="" fill sizes="220px" /></div>
+        </div>
+        <div className="orvante-more">
+          <div className="orvante-more-heading">
+            <div><h2>{t.select}</h2><p>{t.selectedNote}</p></div>
+            <span aria-hidden="true">INDEX / {displayCount}</span>
+          </div>
+          {projects.map((project, index) => (
+            <details className="orvante-case" key={project.slug}>
+              <summary className="orvante-case-trigger">
+                <span className="orvante-case-number">{String(index + 1).padStart(2, "0")}</span>
+                <span className="orvante-case-title"><strong>{project.title[locale]}</strong><small>{project.category[locale]}</small></span>
+                <span className="orvante-case-toggle"><Plus aria-hidden="true" /></span>
+              </summary>
+              <div className="orvante-case-body">
+                <div className="orvante-case-image">
+                  <Image src={project.image} alt={project.imageAlt[locale]} fill sizes="(max-width: 760px) 88vw, 36vw" />
+                </div>
+                <div>
+                  <dl>
+                    {[project.summary[locale], project.role[locale], project.deliverable?.[locale]].map((value, field) => value && (
+                      <div key={t.detailLabels[field]}>
+                        <dt>{t.detailLabels[field]}</dt><dd>{value}</dd>
+                      </div>
+                    ))}
+                  </dl>
+                  <NavigationLink asChild className="orvante-case-link"><Link href={path("/" + project.slug)}>{t.story}<ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
+                </div>
               </div>
-            ))}
-          </div>
+            </details>
+          ))}
         </div>
       </section>
-      <section id="about" className="px-page py-section-sm" aria-labelledby="capabilities-title">
-        <div className="studio-wrap mx-auto">
-          <Badge variant="eyebrow">02 / {th ? "เกี่ยวกับ" : "About"}</Badge>
-          <h2 id="capabilities-title" className="mt-control text-heading font-semibold">{th ? "ผมทำงานอย่างไร" : "How I work"}</h2>
-          <ol className="mt-component grid gap-content md:grid-cols-3" data-process-steps>
-            {t.process.map(([title,description],index) => <li key={title} className="studio-process-step">
-              <span className="text-caption font-bold text-muted-foreground">{String(index + 1).padStart(2, "0")}</span>
-              <h3 className="mt-control text-title-sm font-semibold">{title}</h3>
-              <p className="mt-control text-body text-secondary-foreground">{description}</p>
-            </li>)}
-          </ol>
-          <dl className="mt-cluster grid gap-content border-t border-border pt-component sm:grid-cols-3">
-            {t.profile.map(([label,value]) => <div key={label}><dt className="text-caption font-bold text-muted-foreground">{label}</dt><dd className="mt-control text-body">{value}</dd></div>)}
-          </dl>
-        </div>
-      </section>
-      <section className="studio-principle px-page py-section-sm" aria-labelledby="principle-title">
-        <div className="studio-wrap mx-auto">
-          <Badge variant="eyebrow">03 / {th ? "การตัดสินใจจากงานจริง" : "Design decision"}</Badge>
-          <h2 id="principle-title" className="mt-control max-w-3xl text-heading font-semibold">“{t.principle}”</h2>
-          <dl className="mt-component border-t border-border" data-evidence-summary>
-            {t.evidence.map(([label,value]) => <div key={label} className="grid gap-control border-b border-border py-element md:grid-cols-[0.7fr_2fr]"><dt className="text-label font-semibold">{label}</dt><dd className="text-body text-secondary-foreground">{value}</dd></div>)}
-          </dl>
-          <ArrowLink href={localizedPath(locale, "/mevote#mevote-moment")} variant="text" className="mt-content">{th ? "ดูหน้าจอจริงใน MeVote" : "See the MeVote screens"}</ArrowLink>
-        </div>
-      </section>
-      <PortfolioContact locale={locale} invitation={t.contactTitle} />
+      <PortfolioContact locale={locale} invitation={t.invitation} />
       <EditorialFooter locale={locale} />
     </main>
   );

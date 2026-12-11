@@ -31,7 +31,7 @@ export function MeVoteEvidenceMoment({ locale }: { locale: Locale }) {
       <p className="portfolio-accent-text text-caption font-bold">MEVOTE / DESIGN IN PRACTICE</p>
       <h2 id="mevote-moment" className="mt-content text-heading font-semibold">{locale === "th" ? "จากรายการโหวตถึงผลคะแนน" : "From ballot list to results"}</h2>
       <div className="mt-component flex flex-wrap gap-control" role="group" aria-label={locale === "th" ? "เลือกขั้นตอนของ MeVote" : "Choose a MeVote design stage"}>
-        {stages.map((item, index) => <Button key={item.image} type="button" variant="outline" className="portfolio-evidence-choice" aria-pressed={active === index} aria-controls="mevote-evidence-panel" onClick={() => setActive(index)}>{item.label[locale]}</Button>)}
+        {stages.map((item, index) => <Button key={item.image} type="button" variant="outline" className="portfolio-evidence-choice" aria-pressed={active === index} data-evidence-src={item.image} data-evidence-caption={item.caption[locale]} aria-controls="mevote-evidence-panel" onClick={() => setActive(index)}>{item.label[locale]}</Button>)}
       </div>
       <figure id="mevote-evidence-panel" className="mt-component border border-border bg-card">
         <div key={stage.image} className="portfolio-evidence-panel relative aspect-video overflow-hidden bg-primary">

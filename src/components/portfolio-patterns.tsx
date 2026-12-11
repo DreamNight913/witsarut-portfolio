@@ -23,7 +23,7 @@ import { alternateLocalePath, localizedPath, type Locale } from "@/lib/portfolio
 export type { Locale } from "@/lib/portfolio-locale";
 export const PORTFOLIO_EMAIL = "de.witsarut@gmail.com";
 
-export function EditorialHeader({ locale }: { locale: Locale }) {
+export function EditorialHeader({ locale, section }: { locale: Locale; section?: "work" }) {
   const pathname = usePathname();
   const homeHref = localizedPath(locale, "/");
   const aboutHref = localizedPath(locale, "/#about");
@@ -31,11 +31,12 @@ export function EditorialHeader({ locale }: { locale: Locale }) {
   const alternate = alternateLocalePath(locale, pathname);
   const targetLanguage = locale === "th" ? "en" : "th";
   const workCurrent = pathname === workHref ? "page" : undefined;
+  const workSection = pathname === workHref || section === "work";
   const workLabel = locale === "th" ? "ผลงานทั้งหมด" : "All projects";
   const aboutLabel = locale === "th" ? "เกี่ยวกับ" : "About";
 
   return (
-    <header className="editorial-header z-40 flex min-h-header items-center justify-between border-b px-page">
+    <header data-work-section={workSection || undefined} className="editorial-header z-40 flex min-h-header items-center justify-between border-b px-page">
       <NavigationLink asChild variant="brand" className="editorial-brand">
         <Link href={homeHref} aria-current={pathname === homeHref ? "page" : undefined}>WITSARUT PAWANNA</Link>
       </NavigationLink>
@@ -78,7 +79,7 @@ export function EditorialHeader({ locale }: { locale: Locale }) {
               <Menu className="size-icon" aria-hidden="true" />
             </Button>
           </SheetTrigger>
-          <SheetContent>
+          <SheetContent className="orvante-mobile-sheet">
             <SheetHeader>
               <SheetTitle>WITSARUT PAWANNA</SheetTitle>
             </SheetHeader>
@@ -217,7 +218,7 @@ export function EditorialFooter({ locale }: { locale: Locale }) {
           LinkedIn
         </NavigationLink>
         <NavigationLink asChild variant="footer">
-          <Link href={localizedPath(locale, "/#home")}>{locale === "th" ? "กลับด้านบน" : "Back to top"}</Link>
+          <Link href="#home">{locale === "th" ? "กลับด้านบน" : "Back to top"}</Link>
         </NavigationLink>
       </Navigation>
     </footer>
