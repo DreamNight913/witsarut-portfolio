@@ -232,6 +232,10 @@ const requiredLargeScreenTokens = [
   "--text-project-number: 9rem;",
 ];
 
+if (/\b(?:Anton|Plus_Jakarta_Sans)\b/.test(documentSource) || /--font-(?:anton|jakarta)\b/.test(globalsSource)) {
+  failures.push("Portfolio typography must use Noto Sans Thai for both locales.");
+}
+
 if (!documentSource.includes("Noto_Sans_Thai")) {
   failures.push("src/components/portfolio-document.tsx [font policy] Load Noto_Sans_Thai with next/font/google.");
 }

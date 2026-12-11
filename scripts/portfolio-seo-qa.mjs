@@ -64,6 +64,16 @@ try {
           prefix + "/mevote#mevote-moment",
         ]);
       }
+      const families = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const family = (el) => getComputedStyle(el).fontFamily.split(",")[0].replace(/[\"']/g, "").trim();
+        return {
+          text: [...new Set([...document.querySelectorAll("header a, main h1, main h2, main p, main dt, main dd, footer, button")].filter(el => el.getClientRects().length && el.textContent.trim()).map(family))],
+          loaded: [...new Set([...document.fonts].filter(f => f.status === "loaded").map(f => f.family.replace(/[\"']/g, "")))],
+        };
+      });
+      assert.deepEqual(families.text, ["Noto Sans Thai"], path);
+      assert.ok(families.loaded.length && families.loaded.every(name => name === "Noto Sans Thai"), path);
       const title=await page.title();
       assert.match(title,locale==="th"?/วิศรุต ปะวันนา/:/Witsarut Pawanna/);
       assert.doesNotMatch(title,/UX\/UI Designer/i);
