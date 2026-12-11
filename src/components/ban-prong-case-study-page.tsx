@@ -1,5 +1,6 @@
-"use client";
-
+import { PortfolioProjectHeading } from "@/components/portfolio-project-heading";
+import { PortfolioAnswerSummary } from "@/components/portfolio-answer-summary";
+import type { PortfolioProject } from "@/lib/portfolio-projects";
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/case-studies";
@@ -7,7 +8,7 @@ import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader } from "@/comp
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { usePortfolioLocale } from "@/hooks/use-portfolio-locale";
+import { localizedPath, type Locale } from "@/lib/portfolio-locale";
 
 const pageLabels = {
   th: {
@@ -58,8 +59,7 @@ const pageLabels = {
   },
 } as const;
 
-export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
-  const { locale, toggleLocale } = usePortfolioLocale();
+export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseStudy; locale: Locale; project: PortfolioProject }) {
   const t = study.copy[locale];
   const labels = pageLabels[locale];
   const facts = [
@@ -69,17 +69,17 @@ export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
   ];
 
   return (
-    <main className="min-w-0 overflow-x-clip bg-background" data-project={study.slug}>
-      <EditorialHeader locale={locale} onToggleLocale={toggleLocale} workHref="/#work" aboutHref="/#about" />
+    <main className="editorial-case min-w-0 bg-background" data-project={study.slug}>
+      <EditorialHeader locale={locale} />
 
-      <section className="px-page py-section-sm">
+      <section className="editorial-dark editorial-case-hero px-page py-section">
         <div className="mx-auto max-w-portfolio">
           <div className="border-b border-border pb-content">
             <Badge variant="eyebrow">02 / {t.eyebrow}</Badge>
           </div>
           <div className="grid gap-block pt-cluster xl:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
             <div className="editorial-reveal">
-              <h1 className="max-w-[16ch] text-case-display font-semibold xl:max-w-none">{t.title}</h1>
+              <PortfolioProjectHeading project={project} locale={locale} className="text-case-display font-semibold" />
               <p className="mt-component max-w-4xl text-body-lg text-secondary-foreground">{t.subtitle}</p>
             </div>
             <dl className="border-t border-border">
@@ -91,12 +91,13 @@ export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
               ))}
             </dl>
           </div>
+          <PortfolioAnswerSummary project={project} locale={locale} />
         </div>
       </section>
 
       <section className="border-t border-border px-page py-section-sm">
         <div className="mx-auto max-w-portfolio">
-          <Card className="overflow-hidden bg-card">
+          <Card className="editorial-evidence overflow-hidden bg-card">
             <figure>
               <div className="relative aspect-square min-h-[20rem] bg-background sm:aspect-[8/5]">
                 <Image
@@ -154,7 +155,7 @@ export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
           <div className="grid gap-component md:grid-cols-[0.65fr_1.35fr] xl:grid-cols-[10rem_1fr]">
             <Badge variant="eyebrow">{labels.flowEyebrow}</Badge>
             <div>
-              <h2 className="max-w-[22ch] text-heading font-semibold xl:max-w-none">{labels.flowTitle}</h2>
+              <h2 id="activity-flow" className="max-w-[22ch] text-heading font-semibold xl:max-w-none">{labels.flowTitle}</h2>
               <p className="mt-component max-w-3xl text-body-lg text-secondary-foreground">{labels.flowIntro}</p>
             </div>
           </div>
@@ -202,12 +203,12 @@ export function BanProngCaseStudyPage({ study }: { study: CaseStudy }) {
         </div>
       </section>
 
-      <section className="flex min-h-[30rem] flex-col items-center justify-center bg-primary px-page py-section text-center text-primary-foreground">
+      <section className="editorial-dark editorial-case-contact flex min-h-[30rem] flex-col items-center justify-center px-page py-section text-center">
         <Badge variant="eyebrow">{labels.contact}</Badge>
         <h2 className="mt-content max-w-[24ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2>
         <div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row">
           <ContactLink variant="secondary">{labels.talk}</ContactLink>
-          <ArrowLink href="/" variant="secondary">{labels.backHome}</ArrowLink>
+          <ArrowLink href={localizedPath(locale, "/")} variant="secondary">{labels.backHome}</ArrowLink>
           <Button asChild variant="outline">
             <Link href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn</Link>
           </Button>

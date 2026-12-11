@@ -1,5 +1,7 @@
-"use client";
-
+import { PortfolioProjectHeading } from "@/components/portfolio-project-heading";
+import { PortfolioAnswerSummary } from "@/components/portfolio-answer-summary";
+import type { PortfolioProject } from "@/lib/portfolio-projects";
+import { MeVoteEvidenceMoment } from "@/components/mevote-evidence-moment";
 import Image from "next/image";
 import Link from "next/link";
 import type { CaseStudy } from "@/lib/case-studies";
@@ -7,7 +9,7 @@ import { ArrowLink, ContactLink, EditorialFooter, EditorialHeader } from "@/comp
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { usePortfolioLocale } from "@/hooks/use-portfolio-locale";
+import { localizedPath, type Locale } from "@/lib/portfolio-locale";
 
 const mevoteCopy = {
   th: {
@@ -91,7 +93,7 @@ function EvidenceSlot({ index, title, description, src, locale }: { index: numbe
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <Card className="overflow-hidden bg-card md:last:col-span-2">
+    <Card className="editorial-evidence overflow-hidden bg-card md:last:col-span-2">
       <figure>
         <div className="relative aspect-video overflow-hidden bg-primary">
           <Image
@@ -115,22 +117,22 @@ function EvidenceSlot({ index, title, description, src, locale }: { index: numbe
   );
 }
 
-export function CaseStudyPage({ study }: { study: CaseStudy }) {
-  const { locale, toggleLocale } = usePortfolioLocale();
+export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; locale: Locale; project: PortfolioProject }) {
   const t = mevoteCopy[locale];
 
-  return <main className="min-w-0 overflow-x-clip bg-background" data-project={study.slug}>
-    <EditorialHeader locale={locale} onToggleLocale={toggleLocale} workHref="/#work" aboutHref="/#about" />
+  return <main className="editorial-case min-w-0 bg-background" data-project={study.slug}>
+    <EditorialHeader locale={locale} />
 
-    <section className="px-page py-section-sm">
+    <section className="editorial-dark editorial-case-hero px-page py-section">
       <div className="mx-auto max-w-portfolio">
         <div className="border-b border-border pb-content"><Badge variant="eyebrow">01 / {t.eyebrow}</Badge></div>
         <div className="grid gap-block pt-cluster xl:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
-          <div className="editorial-reveal"><h1 className="text-case-display font-semibold">{t.title}</h1><p className="mt-component max-w-4xl text-body-lg text-secondary-foreground">{t.subtitle}</p></div>
+          <div className="editorial-reveal"><PortfolioProjectHeading project={project} locale={locale} className="text-case-display font-semibold" /><p className="mt-component max-w-4xl text-body-lg text-secondary-foreground">{t.subtitle}</p></div>
           <dl className="border-t border-border">
             {t.facts.map(([label, value]) => <div className="grid gap-control border-b border-border py-element sm:grid-cols-[9rem_1fr]" key={label}><dt className="text-caption font-bold">{label}</dt><dd className="text-body-sm text-secondary-foreground">{value}</dd></div>)}
           </dl>
         </div>
+        <PortfolioAnswerSummary project={project} locale={locale} />
       </div>
     </section>
 
@@ -177,9 +179,11 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       </div>
     </section>
 
-    <section className="bg-primary px-page py-section-sm text-primary-foreground">
-      <div className="mx-auto grid max-w-portfolio gap-cluster md:grid-cols-[0.65fr_1.35fr] xl:grid-cols-[10rem_1fr]"><Badge variant="eyebrow">{t.decisionEyebrow}</Badge><div><h2 className="max-w-[18ch] text-heading font-semibold xl:max-w-none">{t.decisionTitle}</h2><p className="mt-component max-w-3xl text-body-lg text-primary-muted">{t.decisionText}</p></div></div>
+    <section className="editorial-dark editorial-case-decision px-page py-section">
+      <div className="mx-auto grid max-w-portfolio gap-cluster md:grid-cols-[0.65fr_1.35fr] xl:grid-cols-[10rem_1fr]"><Badge variant="eyebrow">{t.decisionEyebrow}</Badge><div><h2 id="voting-design-decision" className="max-w-[18ch] text-heading font-semibold xl:max-w-none">{t.decisionTitle}</h2><p className="mt-component max-w-3xl text-body-lg text-primary-muted">{t.decisionText}</p></div></div>
     </section>
+
+    <MeVoteEvidenceMoment locale={locale} />
 
     <section className="px-page py-section-sm">
       <div className="mx-auto max-w-portfolio">
@@ -224,7 +228,7 @@ export function CaseStudyPage({ study }: { study: CaseStudy }) {
       </div>
     </section>
 
-    <section className="flex min-h-[30rem] flex-col items-center justify-center bg-primary px-page py-section text-center text-primary-foreground"><Badge variant="eyebrow">{locale === "th" ? "ติดต่อ" : "Contact"}</Badge><h2 className="mt-content max-w-[24ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2><div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row"><ContactLink variant="secondary">{t.talk}</ContactLink><ArrowLink href="/" variant="secondary">{t.backHome}</ArrowLink><Button asChild variant="outline"><Link href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn</Link></Button></div></section>
+    <section className="editorial-dark editorial-case-contact flex min-h-[30rem] flex-col items-center justify-center px-page py-section text-center"><Badge variant="eyebrow">{locale === "th" ? "ติดต่อ" : "Contact"}</Badge><h2 className="mt-content max-w-[24ch] text-heading font-semibold xl:max-w-none">{t.contactTitle}</h2><div className="mt-cluster flex w-full max-w-xl flex-col justify-center gap-content sm:w-auto sm:max-w-none sm:flex-row"><ContactLink variant="secondary">{t.talk}</ContactLink><ArrowLink href={localizedPath(locale, "/")} variant="secondary">{t.backHome}</ArrowLink><Button asChild variant="outline"><Link href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer">LinkedIn</Link></Button></div></section>
     <EditorialFooter locale={locale} />
   </main>;
 }

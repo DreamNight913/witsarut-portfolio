@@ -159,9 +159,15 @@ for (const file of files) {
   }
 }
 
-const layoutPath = path.join(sourceRoot, "app", "layout.tsx");
+const documentPath = path.join(sourceRoot, "components", "portfolio-document.tsx");
 const globalsPath = path.join(sourceRoot, "app", "globals.css");
-const layoutSource = await readFile(layoutPath, "utf8");
+const documentSource = await readFile(documentPath, "utf8");
+for (const [locale, parts] of [["th", ["(thai)"]], ["en", ["(english)", "en"]]]) {
+  const localeLayout = await readFile(path.join(sourceRoot, "app", ...parts, "layout.tsx"), "utf8");
+  if (!localeLayout.includes(`<PortfolioDocument locale="${locale}">`)) {
+    failures.push(`Locale layout ${locale} must use the shared PortfolioDocument.`);
+  }
+}
 const globalsSource = await readFile(globalsPath, "utf8");
 const componentsSource = await readFile(componentsConfig, "utf8");
 
@@ -226,8 +232,12 @@ const requiredLargeScreenTokens = [
   "--text-project-number: 9rem;",
 ];
 
-if (!layoutSource.includes("Noto_Sans_Thai")) {
-  failures.push("src/app/layout.tsx [font policy] Load Noto_Sans_Thai with next/font/google.");
+if (/\b(?:Anton|Plus_Jakarta_Sans)\b/.test(documentSource) || /--font-(?:anton|jakarta)\b/.test(globalsSource)) {
+  failures.push("Portfolio typography must use Noto Sans Thai for both locales.");
+}
+
+if (!documentSource.includes("Noto_Sans_Thai")) {
+  failures.push("src/components/portfolio-document.tsx [font policy] Load Noto_Sans_Thai with next/font/google.");
 }
 
 if (
