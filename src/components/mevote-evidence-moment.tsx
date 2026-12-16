@@ -7,19 +7,19 @@ import type { Locale } from "@/components/portfolio-patterns";
 
 const stages = [
   {
-    image: "/image/projects/mevote-mobile-screens.png",
+    image: "/image/projects/mevote-figma-discover.webp",
     label: { th: "ภาพรวม", en: "Overview" },
-    caption: { th: "เชื่อมหน้าแรก รายการโหวต และรายละเอียด เพื่อให้ผู้ใช้รู้ว่ากำลังเข้าร่วมการโหวตอะไร", en: "Connect the home, ballot list and details so participants know which vote they are joining." },
+    caption: { th: "เชื่อมรายการโหวตกับหน้ารายละเอียด เพื่อให้ผู้ใช้รู้ว่ากำลังจะลงคะแนนเรื่องอะไร", en: "Connect the ballot list and details so participants know what they are voting on." },
   },
   {
-    image: "/image/projects/mevote-voting-flow.png",
+    image: "/image/projects/mevote-figma-vote.webp",
     label: { th: "เลือกและยืนยัน", en: "Select and confirm" },
     caption: { th: "แยกการเลือกออกจากการยืนยัน เพื่อให้ผู้ใช้เห็นวิธีเลือกและตรวจคำตอบของตัวเองก่อนส่ง", en: "Separate selection from confirmation so participants can understand the rules and review their choices before submitting." },
   },
   {
-    image: "/image/projects/mevote-backoffice-results.png",
+    image: "/image/projects/mevote-figma-results.webp",
     label: { th: "ดูผล", en: "Review results" },
-    caption: { th: "จัดคะแนน การมีส่วนร่วม และอันดับไว้ในมุมมองของผู้ดูแล เพื่อให้เปรียบเทียบผลได้", en: "Group scores, participation, and rankings in the administrator view for easier comparison." },
+    caption: { th: "แสดงสัดส่วนและอันดับในหน้าผลคะแนน ตัวเลขที่เห็นเป็นข้อมูลตัวอย่างจาก Figma", en: "Show vote shares and rankings. The figures shown here are design examples from Figma." },
   },
 ] as const;
 
@@ -35,7 +35,7 @@ export function MeVoteEvidenceMoment({ locale }: { locale: Locale }) {
       </div>
       <figure id="mevote-evidence-panel" className="mt-component border border-border bg-card">
         <div key={stage.image} className="portfolio-evidence-panel relative aspect-video overflow-hidden bg-primary">
-          <Image src={stage.image} alt={stage.label[locale]} fill sizes="(max-width: 767px) 100vw, 85vw" className="object-contain p-content" />
+          <Image src={stage.image} alt={stage.label[locale]} fill sizes="(max-width: 767px) 100vw, 85vw" className="object-contain" />
         </div>
         <figcaption aria-live="polite" className="border-t border-border p-component text-body">{stage.caption[locale]}</figcaption>
       </figure>

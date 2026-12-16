@@ -29,9 +29,20 @@ const mevoteCopy = {
     decisionTitle: "อธิบายรูปแบบการโหวตก่อนเข้าสู่การเลือก",
     decisionText: "แทนที่จะใช้หน้าตาเดียวกันแล้วปล่อยให้ผู้ใช้ตีความ ระบบต้องบอกประเภทการโหวต จำนวนที่เลือกได้ และวิธียืนยันให้ชัดตั้งแต่ต้น จากนั้นจึงใช้สถานะของตัวเลือกช่วยย้ำกติกาในแต่ละขั้นตอน",
     evidenceEyebrow: "ผลงานและหลักฐาน",
-    evidenceTitle: "หน้าจอที่แสดงระบบตั้งแต่การโหวตถึงการจัดการ",
-    evidenceIntro: "ภาพที่คัดเลือกครอบคลุมประสบการณ์ผู้ลงคะแนน ลำดับยืนยันผล และมุมมองของผู้ดูแลระบบ โดยใช้ข้อมูลตัวอย่างในแบบ",
-    evidence: [["ประสบการณ์บนมือถือ", "หน้าหลัก รายการโหวต รายละเอียดโครงการ และผลคะแนนในเส้นทางเดียวกัน"], ["ลำดับยืนยันการลงคะแนน", "เลือกคำตอบ แล้วดูหน้าจอตรวจคำตอบและยืนยันการลงคะแนน"], ["ภาพรวมระบบจัดการ", "แดชบอร์ดสรุปโครงการสาธารณะ โครงการส่วนตัว หน่วยงาน และผู้เข้าร่วม"], ["แดชบอร์ดผลคะแนน", "เปรียบเทียบคะแนน ผู้เข้าร่วม และอันดับของแต่ละตัวเลือกในมุมมองผู้ดูแล"], ["รายละเอียดโครงการ", "รวมเงื่อนไข รูปแบบการลงคะแนน ระยะเวลา และข้อมูลประกอบไว้ในหน้าที่ตรวจสอบได้"]],
+    evidenceTitle: "ตัวอย่างหน้าจอฝั่งผู้ลงคะแนนและผู้ดูแล",
+    evidenceIntro: "ดูหน้าจอจากไฟล์ Figma ตามลำดับงาน ภาพถูกคัดเฉพาะส่วนที่จำเป็นต่อการอธิบาย และไม่ใช่ภาพหรือผลโหวตจากระบบจริง",
+    evidence: [["ประสบการณ์บนมือถือ", "จากรายการโหวตไปยังรายละเอียด เพื่ออ่านเงื่อนไขก่อนตัดสินใจ"], ["ลำดับยืนยันการลงคะแนน", "เลือกคำตอบ แล้วดูหน้าจอตรวจคำตอบและยืนยันการลงคะแนน"], ["หน้าเว็บและมือถือ", "ตัวอย่างหน้าแนะนำบนเดสก์ท็อปและรายการโหวตบนมือถือ"], ["ตัวอย่างหน้าผลคะแนน", "แสดงสัดส่วนและอันดับให้เปรียบเทียบง่าย ตัวเลขเป็นตัวอย่างในไฟล์ออกแบบ ไม่ใช่ผลจริง"], ["รายละเอียดโครงการ", "แสดงรายละเอียดโหวตและสถานะของปุ่มก่อนและหลังลงคะแนน"]],
+    adminTitle: "Backoffice: หาโหวตเจอและเห็นภาพรวม",
+    adminIntro: "แสดงเฉพาะสองหน้าหลักจาก Figma โดยปิดชื่อรายการและตัดส่วนบัญชีออก ตัวเลขเป็นข้อมูลตัวอย่าง",
+    admin: [["รายการจัดการโหวต", "ตัวกรองและสถานะช่วยผู้ดูแลหาโหวตที่ต้องติดตาม โดยไม่ต้องเปิดทีละรายการ"], ["แดชบอร์ดภาพรวม", "ตัวเลขสรุปและกราฟช่วยเห็นภาพรวมและแนวโน้มก่อนลงรายละเอียด ไม่แสดงข้อมูลระดับรายคน"]],
+    reviewTitle: "ประเมินการออกแบบจากหน้าจอ",
+    reviewIntro: "นี่คือการประเมินจากแบบ Figma ไม่ใช่ผลทดสอบกับผู้ใช้จริง แต่ละจุดด้านล่างบอกว่าออกแบบเพื่อแก้ปัญหาอะไร และยังควรทดสอบอะไรต่อ",
+    reviewLabels: ["สิ่งที่ออกแบบ", "ข้อแลกเปลี่ยนและสิ่งที่ควรทดสอบ"],
+    review: [
+      ["รู้ว่าเลือกได้เท่าไร ก่อนเลือก", "ใช้ข้อความกำกับร่วมกับสถานะของตัวเลือก ไม่ให้ผู้ใช้ต้องเดากติกาจากหน้าตาปุ่มอย่างเดียว ภาพชุดนี้แสดงตัวอย่างแบบเลือกหนึ่งข้อ", "ข้อความช่วยลดการเดา แต่เพิ่มสิ่งที่ต้องอ่าน ควรให้คนที่ไม่เคยใช้ลองบอกจำนวนที่เลือกได้ก่อนแตะ และทดสอบแยกกับแบบเลือกหลายข้อและจัดอันดับ"],
+      ["ตรวจคำตอบได้ก่อนส่ง รู้เมื่อส่งสำเร็จ", "แยกสถานะเลือกแล้ว ยืนยัน กำลังประมวลผล และสำเร็จ เพื่อให้ผู้ใช้เห็นว่าการเลือกยังไม่เท่ากับการส่งคะแนน", "การยืนยันเพิ่มอีกหนึ่งขั้น ควรทดสอบทั้งการกลับไปเปลี่ยนคำตอบและกรณีเครือข่ายช้า ว่าผู้ใช้รู้หรือไม่ว่าระบบรับคะแนนแล้ว ก่อนจะกดซ้ำ"],
+      ["ผู้ดูแลเห็นภาพรวมก่อนเปิดรายละเอียด", "รายการโหวตใช้ตัวกรองและสถานะช่วยหางาน ส่วนแดชบอร์ดตอบคำถามอีกแบบ: ตอนนี้ภาพรวมการโหวตเป็นอย่างไร", "หน้าผลมีหลายตัวเลข ควรทดสอบว่าผู้ดูแลแยกยอดผู้เข้าร่วม สัดส่วนคะแนน และอันดับได้โดยไม่ต้องให้คนอธิบาย"],
+    ],
     processEyebrow: "กระบวนการ",
     processTitle: "ออกแบบควบคู่กับความต้องการที่พัฒนาขึ้นระหว่างทาง",
     process: [["รับความต้องการและลำดับการใช้งาน", "ทำความเข้าใจเงื่อนไขจากนักวิเคราะห์ธุรกิจและผู้จัดการโครงการ แยกสิ่งที่กระทบหน้าจอและการตัดสินใจของผู้ใช้"], ["สร้างลำดับหน้าจอ", "จัดลำดับหน้าจอ เส้นทางหลัก และจุดที่ต้องอธิบายกติกาเพิ่มเติม"], ["ทำโครงร่างหน้าจอ", "ทดลองลำดับข้อมูลและรูปแบบการโต้ตอบก่อนลงรายละเอียดภาพ"], ["ออกแบบภาพหน้าจอ", "สร้างหน้าจอจริงให้แต่ละประเภทการโหวตอ่านง่ายและใช้ภาษาภาพร่วมกัน"], ["รีวิวและปรับต่อเนื่อง", "รีวิวกับผู้เชี่ยวชาญด้าน UX ที่ผู้ว่าจ้างแต่งตั้ง ใช้ปัญญาประดิษฐ์ช่วยค้นคว้าเบื้องต้น และปรับตามความต้องการกับข้อเสนอแนะที่เพิ่มเข้ามา"]],
@@ -60,9 +71,20 @@ const mevoteCopy = {
     decisionTitle: "Explain the voting model before selection begins",
     decisionText: "Instead of making every model look the same and leaving people to infer the rules, the product states the voting type, selection limit, and confirmation behavior up front. Selection states then reinforce those rules through each step.",
     evidenceEyebrow: "Selected evidence",
-    evidenceTitle: "Screens spanning voting through administration",
-    evidenceIntro: "The selected work covers the voter experience, confirmation states, and administrator views using sample content from the design.",
-    evidence: [["Mobile experience", "Home, voting list, project detail, and result screens connected in one journey."], ["Vote confirmation flow", "The screens show selection, ballot review, and confirmation."], ["Administration overview", "A dashboard summarizing public and private projects, organizations, and participation."], ["Results dashboard", "Compare scores, participation, and option rankings in the administrator view."], ["Project detail", "Bring voting rules, timing, configuration, and supporting content into one reviewable page."]],
+    evidenceTitle: "Selected voter and admin screens",
+    evidenceIntro: "Selected Figma screens in workflow order. Crops focus on what matters to the design; they are not production screenshots or live voting results.",
+    evidence: [["Mobile experience", "Go from the ballot list to the details and read the rules before voting."], ["Vote confirmation flow", "The screens show selection, ballot review, and confirmation."], ["Desktop and mobile", "The desktop landing page alongside the mobile ballot list."], ["Example results", "Compare the share and rank of each option. Figures are design examples, not live results."], ["Project detail", "Show the ballot details and action states before and after voting."]],
+    adminTitle: "Backoffice: find a vote and see the big picture",
+    adminIntro: "Only two core Figma screens are shown. Campaign titles and account areas are withheld. Figures are illustrative.",
+    admin: [["Campaign list", "Filters and statuses help administrators find a campaign that needs attention without opening each one."], ["Overview dashboard", "Summary cards and charts surface broad patterns before drill-down. Individual-level data is not shown."]],
+    reviewTitle: "UX review of the design",
+    reviewIntro: "This is a review of the Figma designs, not a usability study. Each decision shows the problem it addresses and what I would test next.",
+    reviewLabels: ["Design choice", "Trade-off and what to test"],
+    review: [
+      ["Show the selection limit before the first tap", "Pair written rules with selection states so voters need not infer the limit from controls alone. The screens here show the single-choice example.", "More guidance adds reading. Ask first-time voters to explain the selection limit before tapping, then test multiple-choice and ranked ballots separately."],
+      ["Let voters review the choice and recognize success", "Selection, confirmation, processing, and success are visibly distinct so choosing an option does not look like submitting a vote.", "Confirmation adds a step. Test whether people can change their choice and tell whether a vote was accepted on a slow connection without trying to submit again."],
+      ["Give administrators an overview before details", "The campaign list uses filters and statuses to help admins find work; the dashboard answers a different question: how is voting going overall?", "Results contain several figures. Check that admins can distinguish participation, vote share, and ranking without an explanation."],
+    ],
     processEyebrow: "Process",
     processTitle: "Designing alongside requirements that evolved over time",
     process: [["Receive requirements and flows", "Work with the BA and PM to identify conditions that affect screens and user decisions."], ["Create screen flows", "Structure primary paths and moments where the rules need more explanation."], ["Build wireframes", "Test information order and interactions before visual detail."], ["Design visual UI", "Create clear screens for each voting model with one shared visual language."], ["Review and iterate", "Review with the client-appointed UX specialist, use AI-assisted desk research, and refine the work as requirements and feedback evolve."]],
@@ -78,23 +100,28 @@ const mevoteCopy = {
 };
 
 const mevoteEvidenceImages = [
-  "/image/projects/mevote-mobile-screens.png",
-  "/image/projects/mevote-voting-flow.png",
-  "/image/projects/mevote-backoffice-overview.png",
-  "/image/projects/mevote-backoffice-results.png",
-  "/image/projects/mevote-backoffice-detail.png",
+  "/image/projects/mevote-figma-discover.webp",
+  "/image/projects/mevote-figma-vote.webp",
+  "/image/projects/mevote-figma-responsive.webp",
+  "/image/projects/mevote-figma-results.webp",
+  "/image/projects/mevote-figma-detail.webp",
+] as const;
+
+const mevoteAdminImages = [
+  "/image/projects/mevote-figma-admin-list.webp",
+  "/image/projects/mevote-figma-admin-overview.webp",
 ] as const;
 
 const mevoteProcessImages = [
-  "/image/projects/mevote-user-flow-overview.png",
-  "/image/projects/mevote-user-flow-detail.png",
+  "/image/projects/mevote-figma-journey.webp",
+  "/image/projects/mevote-figma-states.webp",
 ] as const;
 
 function EvidenceSlot({ index, title, description, src, locale }: { index: number; title: string; description: string; src: string; locale: "th" | "en" }) {
   const number = String(index + 1).padStart(2, "0");
 
   return (
-    <Card className="editorial-evidence overflow-hidden bg-card md:last:col-span-2">
+    <Card className="editorial-evidence overflow-hidden bg-card">
       <figure>
         <div className="relative aspect-video overflow-hidden bg-primary">
           <Image
@@ -110,7 +137,9 @@ function EvidenceSlot({ index, title, description, src, locale }: { index: numbe
           <div>
             <h3 className="text-title-sm font-semibold">{title}</h3>
             <p className="mt-content max-w-xl text-body-sm text-muted-foreground">{description}</p>
-            <p className="mt-content text-caption text-muted-foreground">{locale === "th" ? "ภาพจากงานออกแบบ MeVote" : "MeVote design evidence"}</p>
+            <Button asChild variant="link" className="mt-control h-auto px-0">
+              <Link href={src} target="_blank" rel="noreferrer">{locale === "th" ? "เปิดภาพขนาดเต็ม" : "Open full-size image"}<span className="sr-only">: {title}</span></Link>
+            </Button>
           </div>
         </figcaption>
       </figure>
@@ -136,7 +165,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
           </dl>
         </div>
         <PortfolioAnswerSummary project={project} locale={locale} />
-        <OrvanteCaseJumps locale={locale} links={[["case-summary-title", th ? "สรุป" : "Summary"], ["voting-design-decision", th ? "เหตุผลที่ออกแบบแบบนี้" : "Design decision"], ["mevote-moment", th ? "ตัวอย่างหน้าจอ" : "Screens in practice"], ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"]]} />
+        <OrvanteCaseJumps locale={locale} links={[["case-summary-title", th ? "สรุป" : "Summary"], ["voting-design-decision", th ? "เหตุผลที่ออกแบบแบบนี้" : "Design decision"], ["mevote-moment", th ? "ตัวอย่างหน้าจอ" : "Screens in practice"], ["mevote-ux-review", th ? "ประเมิน UX" : "UX review"], ["mevote-backoffice", "Backoffice"], ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"]]} />
       </div>
     </section>
 
@@ -144,14 +173,14 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
       <div className="mx-auto max-w-portfolio">
         <Card className="overflow-hidden bg-primary text-primary-foreground">
           <figure>
-            <div className="relative aspect-[8/5] overflow-hidden sm:min-h-[20rem]">
+            <div className="relative aspect-video overflow-hidden">
               <Image
-                alt={locale === "th" ? "ภาพจำลองเว็บแอปพลิเคชัน MeVote บนอุปกรณ์พกพา" : "MeVote web application shown on mobile devices"}
-                className="object-contain object-center p-content"
+                alt={locale === "th" ? "แบนเนอร์ MeVote และตัวอย่างหน้าจอมือถือจาก Figma" : "MeVote banner and mobile interface examples from Figma"}
+                className="object-contain object-center"
                 fill
                 priority
                 sizes="(max-width: 1535px) 100vw, 1536px"
-                src="/image/projects/mevote-mobile-webapp.png"
+                src="/image/projects/mevote-figma-cover.webp"
               />
             </div>
             <figcaption className="grid gap-content border-t border-border-inverse p-component md:grid-cols-[0.65fr_1.35fr]">
@@ -189,10 +218,42 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
 
     <MeVoteEvidenceMoment locale={locale} />
 
+    <section className="border-t border-border px-page py-section-sm" aria-labelledby="mevote-ux-review">
+      <div className="mx-auto max-w-portfolio">
+        <Badge variant="eyebrow">{th ? "เหตุผลเบื้องหลังหน้าจอ" : "Design rationale"}</Badge>
+        <h2 id="mevote-ux-review" className="mt-content text-heading font-semibold">{t.reviewTitle}</h2>
+        <p className="mt-content max-w-3xl text-body text-muted-foreground">{t.reviewIntro}</p>
+        <div className="mt-cluster grid gap-content lg:grid-cols-3">
+          {t.review.map(([title, choice, tradeoff], index) => (
+            <Card className="h-full p-component" key={title}>
+              <p className="text-caption font-bold">{String(index + 1).padStart(2, "0")}</p>
+              <h3 className="mt-control text-title-sm font-semibold">{title}</h3>
+              <dl className="mt-content grid gap-content">
+                <div><dt className="text-caption font-semibold">{t.reviewLabels[0]}</dt><dd className="mt-control text-body-sm text-muted-foreground">{choice}</dd></div>
+                <div><dt className="text-caption font-semibold">{t.reviewLabels[1]}</dt><dd className="mt-control text-body-sm text-muted-foreground">{tradeoff}</dd></div>
+              </dl>
+            </Card>
+          ))}
+        </div>
+      </div>
+    </section>
+
     <section className="px-page py-section-sm">
       <div className="mx-auto max-w-portfolio">
         <div className="grid gap-component md:grid-cols-[0.65fr_1.35fr] xl:grid-cols-[10rem_1fr]"><Badge variant="eyebrow">{t.evidenceEyebrow}</Badge><div><h2 className="max-w-[20ch] text-heading font-semibold xl:max-w-none">{t.evidenceTitle}</h2><p className="mt-component max-w-3xl text-body-lg text-secondary-foreground">{t.evidenceIntro}</p></div></div>
-        <div className="mt-block grid gap-content md:grid-cols-2">{t.evidence.map(([title, description], index) => <EvidenceSlot key={title} index={index} title={title} description={description} src={mevoteEvidenceImages[index]} locale={locale} />)}</div>
+        <div className="mt-block grid gap-content md:grid-cols-2 md:[&>div:last-child]:col-span-2">{t.evidence.map(([title, description], index) => <EvidenceSlot key={title} index={index} title={title} description={description} src={mevoteEvidenceImages[index]} locale={locale} />)}</div>
+      </div>
+    </section>
+
+    <section className="border-t border-border px-page py-section-sm" aria-labelledby="mevote-backoffice">
+      <div className="mx-auto max-w-portfolio">
+        <h2 id="mevote-backoffice" className="text-heading font-semibold">{t.adminTitle}</h2>
+        <p className="mt-content max-w-3xl text-body text-muted-foreground">{t.adminIntro}</p>
+        <div className="mt-cluster grid gap-content md:grid-cols-2">
+          {t.admin.map(([title, description], index) => (
+            <EvidenceSlot key={title} index={index} title={title} description={description} src={mevoteAdminImages[index]} locale={locale} />
+          ))}
+        </div>
       </div>
     </section>
 
@@ -206,7 +267,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
               <figure>
                 <div className="relative aspect-video">
                   <Image
-                    alt={locale === "th" ? `แผนผังลำดับการใช้งาน MeVote ${index + 1}` : `MeVote screen-flow map ${index + 1}`}
+                    alt={locale === "th" ? `ตัวอย่างลำดับหน้าจอ MeVote ${index + 1}` : `MeVote screen sequence ${index + 1}`}
                     className="object-contain"
                     fill
                     sizes="(max-width: 1023px) 100vw, 50vw"
@@ -215,8 +276,8 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
                 </div>
                 <figcaption className="border-t border-border-inverse p-component text-body-sm text-primary-muted">
                   {index === 0
-                    ? locale === "th" ? "ภาพรวมเส้นทางหลักและจุดเชื่อมระหว่างหน้าจอ" : "Overview of the primary journeys and screen connections"
-                    : locale === "th" ? "รายละเอียดสถานะ การสร้างรหัส การรอผล และการลงคะแนน" : "Detailed states for key creation, waiting, voting, and results"}
+                    ? locale === "th" ? "ตัวอย่างเส้นทางหลัก: เปิดรายการ เลือกคำตอบ และเห็นสถานะสำเร็จ" : "The main journey: open the ballot list, choose an option, and see a success state"
+                    : locale === "th" ? "ตัวอย่างสถานะ: ยืนยันการเลือก กำลังประมวลผล และส่งคะแนนสำเร็จ" : "Confirmation, processing, and successful submission states"}
                 </figcaption>
               </figure>
             </Card>

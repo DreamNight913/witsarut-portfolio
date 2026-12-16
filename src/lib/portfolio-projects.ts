@@ -31,9 +31,9 @@ const projects: readonly PortfolioProject[] = [
     role: { th: "ผมวางลำดับหน้าจอ ทำโครงร่าง และออกแบบหน้าจอ โดยแยกขั้นเลือก ตรวจคำตอบ และยืนยันการลงคะแนน", en: "I mapped the screen flows, built wireframes, and designed the interface, separating vote selection, review, and confirmation." },
     outcome: { th: "ตามสถานะที่บันทึกไว้ ทีมพัฒนาเสร็จแล้วและกำลังทดสอบก่อนเปิดใช้งาน ยังไม่มีตัวชี้วัดหลังเปิดใช้", en: "At the last documented update, the development team had completed implementation and was testing before launch. No post-launch metrics were available." },
     deliverable: { th: "Wireframe และหน้าจอเลือก ยืนยัน และดูผลโหวต", en: "Wireframes and the vote selection, confirmation, and results screens" },
-    image: "/image/projects/mevote-mobile-webapp.png",
-    imageAlt: { th: "หน้าจอรายการโหวตและผลคะแนน MeVote", en: "MeVote ballot list and results screens" },
-    socialImage: "/social/mevote.jpg", featuredOrder: 1, published: true,
+    image: "/image/projects/mevote-figma-cover.webp",
+    imageAlt: { th: "แบนเนอร์ MeVote พร้อมหน้ารายการโหวตและหน้าเลือกคำตอบบนมือถือ", en: "MeVote banner, ballot list and choice selection screens" },
+    socialImage: "/social/mevote-figma.jpg", featuredOrder: 1, published: true,
   },
   {
     slug: "ban-prong", title: { th: "บ้านโปร่ง Walk Run Bike", en: "Baan Prong Walk Run Bike" },
