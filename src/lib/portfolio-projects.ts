@@ -66,12 +66,42 @@ const projects: readonly PortfolioProject[] = [
     imageAlt: { th: "ม็อกอัปหน้ารายการคูปองและยืนยันแลกคะแนน SINGER Membership CRM", en: "SINGER Membership CRM mockup showing coupon browsing and redemption confirmation" },
     updatedAt: "2026-12-16", socialImage: "/social/singer-crm.jpg", featuredOrder: 3, published: true,
   },
+  {
+    slug: "ubon-zoo",
+    title: {"th": "สวนสัตว์อุบลราชธานี", "en": "Ubon Zoo"},
+    category: {"th": "กิจกรรมและรางวัลดิจิทัล", "en": "Digital activities and rewards"},
+    summary: {"th": "ออกแบบให้ผู้เข้าชมเดินตามแผนที่ สแกนสะสมแสตมป์ และรู้ว่าจะไปรับรางวัลที่ไหน", "en": "A visitor experience that connects a route map, stamp scanning, and reward pickup."},
+    role: {"th": "กรณีศึกษานี้นำเสนอหน้าจอฝั่งผู้เข้าชม ตั้งแต่เข้ากิจกรรมผ่าน LINE จนถึงแลกรางวัล", "en": "This case study covers visitor-facing designs, from entering through LINE to redeeming a reward."},
+    deliverable: {"th": "แบบหน้าจอแผนที่ สแกนแสตมป์ แลกรางวัล และหน้าช่วยเหลือผู้เข้าชม", "en": "Screen designs for the route map, stamp scanning, redemption, and visitor guidance."},
+    outcome: {"th": "ภาพจาก Figma แสดงงานออกแบบ ไม่ใช่ผลวัดหลังเปิดใช้", "en": "Figma screens show design work, not post-launch results."},
+    image: "/image/projects/ubon-zoo/hero.webp",
+    imageAlt: {"th": "ม็อกอัปแผนที่สะสมแสตมป์และหน้ารับรางวัลสวนสัตว์อุบลราชธานี", "en": "Ubon Zoo map and reward pickup screens"},
+    socialImage: "/social/ubon-zoo.jpg",
+    updatedAt: "2026-12-16",
+    published: true,
+    featuredOrder: 4,
+  },
+  {
+    slug: "olympus",
+    title: {"th": "OLYMPUS", "en": "OLYMPUS"},
+    category: {"th": "การยืนยันตัวตนดิจิทัล", "en": "Digital identity verification"},
+    summary: {"th": "ช่วยให้ผู้ใช้รู้ว่าต้องเตรียมอะไรและทำอะไรต่อเมื่อสแกนไม่ผ่าน พร้อมให้เจ้าหน้าที่เห็นสถานะคำขอ", "en": "Help people prepare for identity verification and recover when a scan fails, while giving staff a view of request status."},
+    role: {"th": "ผมออกแบบหน้าจอและลำดับการใช้งานของ OLYMPUS เวอร์ชันเดิม ไม่รวมหน้า New! ใน Figma", "en": "I designed screens and interactions for the original OLYMPUS version, excluding pages labeled New! in Figma."},
+    deliverable: {"th": "แบบหน้าจอยืนยันตัวตนฝั่งผู้ใช้และหน้าหลักสำหรับเจ้าหน้าที่ โดยปิดข้อมูลบัญชีและข้อมูลส่วนบุคคลในภาพ", "en": "User-facing identity verification and key staff screens, with account and personal details removed from the images."},
+    outcome: {"th": "กรณีศึกษานี้แสดงขอบเขตงานออกแบบ ไม่ได้อ้างผลหลังเปิดใช้งาน", "en": "This case study shows the design scope and does not claim post-launch outcomes."},
+    image: "/image/projects/olympus/hero.webp",
+    imageAlt: {"th": "ม็อกอัป OLYMPUS แนะนำการยืนยันตัวตนและการเตรียมบัตร", "en": "Original OLYMPUS introduction and ID card scan guide mockup"},
+    socialImage: "/social/olympus.jpg",
+    updatedAt: "2026-12-16",
+    published: true,
+    contributionRole: {"th": "ออกแบบ UX/UI", "en": "UX/UI design"},
+  },
 ];
 
 export const MAX_FEATURED_PROJECTS = 4;
 
 const reservedSlugs = new Set(["en", "th", "work", "others", "hospital"]);
-export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm"] as const;
+export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm", "ubon-zoo", "olympus"] as const;
 
 function validateProjects() {
   const seen = new Set<string>();
