@@ -1179,3 +1179,29 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
   .orvante .orvante-hero-compact .orvante-board{padding-top:24px;padding-bottom:26px}
   .orvante .orvante-hero-compact .orvante-location{display:none}
 }
+
+/* Readable Thai/English typography at narrow widths: natural language breaks, no clipped copy. */
+.orvante :is(.orvante-hero-title h1,.orvante-compact-content h1,.orvante-panel-intro h2,.portfolio-work-heading,.orvante-case-title strong,#contact-title){
+  text-wrap:balance;word-break:normal;overflow-wrap:break-word;hyphens:none
+}
+.orvante :is(.orvante-hero-title,.orvante-hero-title h1,.orvante-hero-title>div,.orvante-compact-content,.orvante-bio,.orvante-preview-feed>span,.orvante-preview-feed>strong){min-width:0}
+.orvante :is(.orvante-title-line,.orvante-title-line>span){white-space:normal;overflow:visible}
+.orvante[data-locale=th] :is(.orvante-hero-title h1,.orvante-compact-content h1,.orvante-panel-intro h2,.portfolio-work-heading){letter-spacing:-.012em;line-height:1.22}
+.orvante :is(.orvante-bio>p,.orvante-statement-text,.orvante-panel-intro p,.orvante-more-heading p,.studio-project-fact dd,[data-case-summary] dd,.orvante-case-body dd,#contact p){
+  white-space:normal;word-break:normal;overflow-wrap:break-word;text-wrap:pretty
+}
+.orvante :is(.studio-project-fact dd,[data-case-summary] dd,.orvante-case-body dd){font-size:clamp(.9375rem,1.2vw,1.0625rem);line-height:1.65}
+.orvante :is([data-case-summary] dt,.studio-project-fact dt,.portfolio-project-role,.orvante-more-heading p){font-size:.9375rem;line-height:1.5}
+.orvante :is(.portfolio-accent-text,.orvante-preview-feed>span,.orvante-portrait-caption,.orvante-more-heading>span,.orvante-case-title small){line-height:1.45}
+.orvante :is(.orvante-preview-feed>span,.orvante-preview-index span,.orvante-portrait-caption){font-size:max(13px,.8125rem)}
+.orvante :is(.orvante-preview,.orvante-nav,.orvante-case-title) a:focus-visible{outline-offset:2px}
+.orvante .studio-email-address{overflow-wrap:anywhere}
+@media(max-width:760px){
+  #home.orvante-home[data-locale=th] .orvante-hero-title h1{font-size:clamp(1.75rem,7.35vw,3rem);line-height:1.23;letter-spacing:-.012em}
+  #home.orvante-home[data-locale=en] .orvante-hero-title h1{font-size:clamp(1.85rem,7.7vw,3rem);line-height:1.12}
+  .orvante-inner[data-project] .orvante-hero-title h1,.orvante-inner[data-project="ban-prong"] .orvante-hero-title h1{font-size:clamp(1.95rem,8vw,3.35rem);line-height:1.17;max-width:100%}
+  .orvante :is(.orvante-top,.orvante-hero-actions,.orvante-disciplines){row-gap:8px}
+  #home.orvante-home .orvante-preview-feed>strong{font-size:14px;line-height:1.35}
+  .orvante .orvante-case-title{min-width:0;row-gap:5px}
+  .orvante .orvante-case-title small{white-space:normal}
+}
