@@ -665,119 +665,119 @@ export const visualCaseCopy = {
   },
   "emr": {
     "purpose": {
-      "th": "หาเอกสารที่ต้องใช้โดยไม่ต้องไล่เปิดทีละหมวด",
-      "en": "Help staff find the right record or form"
+      "th": "เปิดประวัติ ดูภาพรวม และไปยังบันทึกที่ต้องใช้ในเวชระเบียนเดียว",
+      "en": "Find the encounter, see the overview, and open the right note in one workspace"
     },
     "labels": [
       [
         {
-          "th": "การค้นหาเวชระเบียน",
-          "en": "Finding records"
+          "th": "หน้าจอหลักของเวชระเบียน",
+          "en": "Main EMR screens"
         },
         {
-          "th": "จากหมวดเวชระเบียนถึงแบบฟอร์มที่ต้องใช้",
-          "en": "From the record workspace to the right form"
+          "th": "จากประวัติผู้ป่วยถึงบันทึกแพทย์และพยาบาล",
+          "en": "From patient history to clinical and nursing notes"
         }
       ],
       [
         {
-          "th": "งานสนับสนุนของทีม",
-          "en": "Staff workflows"
+          "th": "หน้าจอสนับสนุน",
+          "en": "Supporting screens"
         },
         {
-          "th": "งานเอกสาร สิทธิ์ และการเข้าถึง",
-          "en": "Document workflows and access"
+          "th": "การจำหน่ายผู้ป่วย เอกสาร และการเข้าถึงระบบ",
+          "en": "Discharge, documents, and account access"
         }
       ]
     ],
     "sections": [
       [
         {
-          "image": "services",
+          "image": "work-patient-history",
           "th": [
-            "สลับหมวดข้อมูลในเวชระเบียน",
-            "รวมทางไปสรุป บันทึกแพทย์ บันทึกพยาบาล และเอกสารสแกนไว้ในแนวนำทางเดียว"
+            "ประวัติการเข้ารับบริการ",
+            "ใช้ตัวกรองและตารางเพื่อย้อนดูการเข้ารับบริการแต่ละครั้ง"
           ],
           "en": [
-            "Switch between record sections",
-            "A shared navigation row brings summaries, medical notes, nursing records, and scanned documents together."
+            "Patient history",
+            "Find past encounters using filters and an encounter table."
           ]
         },
         {
-          "image": "document-types",
+          "image": "work-chart-summary",
           "th": [
-            "เลือกประเภทเอกสารก่อน",
-            "แยกหมวดตามหน้าที่ของเอกสาร เพื่อเริ่มค้นจากกลุ่มที่เกี่ยวข้อง"
+            "ภาพรวมเวชระเบียน",
+            "รวมประวัติการตรวจ ยา และผลตรวจไว้ในหน้าสรุปเดียว"
           ],
           "en": [
-            "Start with a document category",
-            "Group document types by purpose so staff can narrow the search first."
+            "Chart Summary",
+            "Review visits, medication, and results from one overview."
           ]
         },
         {
-          "image": "document-search",
+          "image": "work-summary-opd",
           "th": [
-            "ค้นเอกสารจากคำที่จำได้",
-            "วางช่องค้นหาไว้เหนือผล และแสดงหมวดของผลที่พบเพื่อช่วยแยกบริบท"
+            "สรุปผู้ป่วยนอก (OPD)",
+            "แยกเวลารับบริการ สัญญาณชีพ และประวัติผู้ป่วยเป็นส่วน ๆ"
           ],
           "en": [
-            "Search by a remembered term",
-            "Keep search above the results and display the parent category to clarify context."
+            "Outpatient summary (OPD)",
+            "Group visit times, vital signs, and patient history."
           ]
         },
         {
-          "image": "clinical-menu",
+          "image": "work-summary-ipd",
           "th": [
-            "เลือกเอกสารฝั่งแพทย์",
-            "แสดงชื่อแบบฟอร์มตามภาษาในงาน เช่น บันทึกรับเข้า บันทึกความคืบหน้า และใบส่งปรึกษา"
+            "สรุปผู้ป่วยใน (IPD)",
+            "วางข้อมูลรับเข้าและจำหน่ายไว้ก่อนการวินิจฉัยและหัตถการ"
           ],
           "en": [
-            "Find a medical form",
-            "Use familiar names for admission, progress, and consultation records."
+            "Inpatient summary (IPD)",
+            "Show admission and discharge before diagnoses and procedures."
           ]
         },
         {
-          "image": "nursing-menu",
+          "image": "work-vital-signs",
           "th": [
-            "เลือกเอกสารตามงานพยาบาล",
-            "จัดเมนูให้แยกระหว่างแบบประเมิน บันทึกพยาบาล และการติดตามสารน้ำ"
+            "สัญญาณชีพ",
+            "แยกตัวชี้วัดและให้เลือกช่วงเวลาก่อนอ่านกราฟ"
           ],
           "en": [
-            "Find a nursing form",
-            "Distinguish assessments, nursing notes, and fluid-balance records in the menu."
+            "Vital signs",
+            "Separate measurements and let staff select a date range."
           ]
         },
         {
-          "image": "transfer-menu",
+          "image": "work-diagnosis",
           "th": [
-            "แยกแบบฟอร์มส่งต่อในโรงพยาบาล",
-            "ทำให้แบบฟอร์มส่งต่ออยู่ในหมวดของตัวเอง ไม่ปะปนกับบันทึกตรวจ"
+            "การวินิจฉัยและหัตถการ",
+            "แยกการวินิจฉัยเบื้องต้น ผลสรุป และหัตถการให้อ่านเป็นลำดับ"
           ],
           "en": [
-            "Find the internal transfer form",
-            "Give internal transfers a separate document path rather than mixing them with examination notes."
+            "Diagnosis and procedures",
+            "Distinguish provisional diagnoses, final diagnoses, and procedures."
           ]
         },
         {
-          "image": "lab-categories",
+          "image": "work-medical-note",
           "th": [
-            "กรองหมวดแล็บโดยไม่เปิดผลตรวจ",
-            "ใช้สถานะที่เลือกให้เห็นว่ารายการกำลังกรองตามหมวดใด ภาพนี้แสดงเฉพาะตัวกรอง"
+            "บันทึกแพทย์",
+            "วางรายการประเภทบันทึกข้างเนื้อหา เพื่อสลับเอกสารในหน้าเดียว"
           ],
           "en": [
-            "Filter laboratory categories",
-            "Show which category is selected. This excerpt shows the filters only, not patient results."
+            "Medical notes",
+            "Switch note types from a sidebar without leaving the record."
           ]
         },
         {
-          "image": "date-filter",
+          "image": "work-nurse-assessment",
           "th": [
-            "กรองตามวันที่และเวลา",
-            "แยกตัวเลือกวันที่อย่างเดียวออกจากกรณีที่ต้องกำหนดเวลาด้วย"
+            "การประเมินของพยาบาล",
+            "แยกแบบประเมินแรกรับและความเสี่ยงต่อการล้มเป็นคนละส่วน"
           ],
           "en": [
-            "Filter by date and time",
-            "Use a date-only picker where appropriate and add a time control only when needed."
+            "Nursing assessment",
+            "Separate the initial assessment from fall-risk assessment."
           ]
         }
       ],
@@ -785,45 +785,45 @@ export const visualCaseCopy = {
         {
           "image": "team-access",
           "th": [
-            "ทางเข้าจัดการกลุ่มผู้ใช้",
-            "แยกการจัดการกลุ่มผู้ใช้จากงานอ่านเวชระเบียน ภาพแสดงการ์ดทางเข้า ไม่แสดงบัญชี"
+            "จัดการกลุ่มผู้ใช้",
+            "แยกทางเข้าจัดการกลุ่มผู้ใช้ออกจากหน้าที่ใช้ดูเวชระเบียน"
           ],
           "en": [
-            "Open user-group management",
-            "Give group management its own entry point, without showing any accounts."
+            "User groups",
+            "Keep user-group management separate from patient records."
           ]
         },
         {
           "image": "document-log",
           "th": [
-            "ทางเข้าประวัติเอกสาร",
-            "แยกทางเข้า Log Document สำหรับการย้อนดูประวัติ ไม่เปิดข้อมูลในบันทึกจริง"
+            "ประวัติเอกสาร",
+            "มีทางเข้าดูประวัติเอกสารโดยไม่ต้องเปิดเวชระเบียนผู้ป่วย"
           ],
           "en": [
-            "Open the document log",
-            "Give document history its own entry point without showing any actual log entries."
+            "Document log",
+            "Access document history from a separate entry point."
           ]
         },
         {
-          "image": "discharge-workstream",
+          "image": "work-discharge-teaching",
           "th": [
-            "แยกงานเตรียมจำหน่ายผู้ป่วย",
-            "แถบเมนูแยกแผนจำหน่าย การให้คำแนะนำ และสรุปการจำหน่าย ภาพแสดงเฉพาะเมนู"
+            "คำแนะนำก่อนกลับบ้าน",
+            "แยกแผนจำหน่าย การให้คำแนะนำ และสรุปการจำหน่ายเป็นสามแท็บ"
           ],
           "en": [
-            "Separate discharge tasks",
-            "Use separate tabs for discharge planning, teaching, and summary. Only the navigation is shown."
+            "Discharge teaching",
+            "Separate discharge planning, teaching, and summary into tabs."
           ]
         },
         {
           "image": "account-recovery",
           "th": [
-            "กู้การเข้าถึงเมื่อจำรหัสไม่ได้",
-            "ฟอร์มขอรีเซ็ตรหัสผ่านแยกจากงานเวชระเบียนและขอเพียงอีเมล"
+            "กู้การเข้าถึงบัญชี",
+            "ให้ผู้ใช้ขอรีเซ็ตรหัสผ่านได้จากฟอร์มแยก"
           ],
           "en": [
-            "Recover account access",
-            "Use a separate password-reset dialog with a single email field."
+            "Account recovery",
+            "Provide a separate password-reset form."
           ]
         }
       ]
