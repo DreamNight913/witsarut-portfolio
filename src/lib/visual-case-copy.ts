@@ -330,5 +330,171 @@ export const visualCaseCopy = {
         }
       ]
     ]
+  },
+  "gold-shop": {
+    "purpose": {
+      "th": "ดูราคา สั่งซื้อ และจัดการเงินจากแอปเดียว",
+      "en": "Follow prices, place orders, and manage wallet funds"
+    },
+    "labels": [
+      [
+        {
+          "th": "เส้นทางซื้อและชำระ",
+          "en": "Trading and checkout"
+        },
+        {
+          "th": "จากดูราคาถึงรู้ผลชำระเงิน",
+          "en": "From viewing prices to a payment outcome"
+        }
+      ],
+      [
+        {
+          "th": "กระเป๋าเงิน",
+          "en": "Wallet"
+        },
+        {
+          "th": "เริ่มใช้ เติมเงิน และดูประวัติ",
+          "en": "Set up, add funds, and review activity"
+        }
+      ]
+    ],
+    "sections": [
+      [
+        {
+          "image": "home",
+          "th": [
+            "เห็นราคาซื้อและขายจากหน้าหลัก",
+            "แยกฝั่งซื้อกับฝั่งขายในตารางเดียว และวางทางลัดไปยังเครื่องมือที่เกี่ยวข้อง"
+          ],
+          "en": [
+            "See buy and sell prices at a glance",
+            "Separate buy and sell prices in one table and put related actions nearby."
+          ]
+        },
+        {
+          "image": "market",
+          "th": [
+            "ดูกราฟและประเภททอง",
+            "สลับดูความบริสุทธิ์ของทอง แล้วอ่านกราฟกับตัวเลือกซื้อขายจากหน้าเดียว"
+          ],
+          "en": [
+            "Read the chart by gold type",
+            "Switch gold purity while keeping the chart and buy and sell actions in view."
+          ]
+        },
+        {
+          "image": "amount",
+          "th": [
+            "เลือกกรอกเป็นเงินหรือน้ำหนัก",
+            "แยกสองวิธีกรอกเป็นแท็บ และแสดงน้ำหนักทองที่คาดว่าจะได้รับก่อนยืนยัน"
+          ],
+          "en": [
+            "Enter money or weight",
+            "Separate the two input modes and show the estimated gold weight before confirmation."
+          ]
+        },
+        {
+          "image": "review",
+          "th": [
+            "ตรวจยอดก่อนยืนยันคำสั่งซื้อ",
+            "แยกราคาสินค้า ค่าธรรมเนียม ส่วนลด และยอดรวมให้ตรวจทีละบรรทัด"
+          ],
+          "en": [
+            "Review the order total",
+            "List the item price, fees, discounts, and final total separately before confirmation."
+          ]
+        },
+        {
+          "image": "shortfall",
+          "th": [
+            "ไปต่อได้เมื่อยอดเงินไม่พอ",
+            "แจ้งปัญหาที่หน้าตรวจคำสั่งซื้อและให้เลือกวิธีชำระเพิ่ม โดยยังเห็นรายการเดิม"
+          ],
+          "en": [
+            "Recover from insufficient funds",
+            "Explain the issue on the review screen and offer additional payment methods without losing the order context."
+          ]
+        },
+        {
+          "image": "bank",
+          "th": [
+            "เลือกธนาคารก่อนชำระ",
+            "แยกการเลือกธนาคารออกจากการยืนยันคำสั่งซื้อ ให้ผู้ใช้ตรวจช่องทางอีกครั้ง"
+          ],
+          "en": [
+            "Choose a bank",
+            "Give bank selection a distinct step before payment confirmation."
+          ]
+        },
+        {
+          "image": "pin",
+          "th": [
+            "ยืนยันด้วย PIN",
+            "แยกการยืนยันตัวตนออกจากการกรอกคำสั่งซื้อ และวางทางช่วยเหลือเมื่อลืม PIN"
+          ],
+          "en": [
+            "Confirm with a PIN",
+            "Separate identity confirmation from order entry and include help for a forgotten PIN."
+          ]
+        },
+        {
+          "image": "result",
+          "th": [
+            "แยกผลชำระสำเร็จและไม่สำเร็จ",
+            "ใช้ทั้งไอคอนและคำอธิบายสถานะ ให้แยกผลได้แม้ไม่อาศัยสีอย่างเดียว"
+          ],
+          "en": [
+            "Distinguish payment outcomes",
+            "Use both text and icons so success and failure remain distinguishable without color alone."
+          ]
+        }
+      ],
+      [
+        {
+          "image": "wallet-start",
+          "th": [
+            "รู้ว่าต้องเปิดกระเป๋าก่อน",
+            "สถานะว่างอธิบายว่ายังไม่มีกระเป๋าพร้อม และให้ทางเริ่มต้นแทนการปล่อยหน้าโล่ง"
+          ],
+          "en": [
+            "Understand why the wallet is empty",
+            "Explain that the wallet is not set up and give a clear way to get started."
+          ]
+        },
+        {
+          "image": "wallet-method",
+          "th": [
+            "เลือกวิธีเติมเงิน",
+            "ให้เลือก QR Code หรือธนาคารก่อนกรอกยอด ไม่บังคับเดาวิธีจากหน้าชำระเงิน"
+          ],
+          "en": [
+            "Choose a top-up method",
+            "Ask for QR or bank transfer before the amount entry step."
+          ]
+        },
+        {
+          "image": "wallet-amount",
+          "th": [
+            "กรอกยอดเติมเงินด้วยตัวเอง",
+            "วางจำนวนที่เลือกบ่อยใต้ช่องกรอก ช่วยให้เริ่มได้เร็วแต่ยังระบุยอดเองได้"
+          ],
+          "en": [
+            "Enter a top-up amount",
+            "Place preset amounts below the input while still allowing a custom amount."
+          ]
+        },
+        {
+          "image": "wallet-overview",
+          "th": [
+            "กลับมาดูยอดและประวัติ",
+            "วางยอดเงินไว้ด้านบน และแยกรายการประวัติออกจากปุ่มเติมหรือถอน"
+          ],
+          "en": [
+            "Review balance and activity",
+            "Put the balance at the top and keep activity separate from top-up and withdrawal actions."
+          ]
+        }
+      ]
+    ]
   }
 } as const;

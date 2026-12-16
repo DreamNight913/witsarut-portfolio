@@ -12,21 +12,21 @@ import { Card } from "@/components/ui/card";
 import { localizedPath, type Locale } from "@/lib/portfolio-locale";
 
 const journey = [
-  ["entry", "เข้าสู่กิจกรรม", "ผมวางทางเข้าให้ผู้เข้าร่วมเริ่มจากมือถือ ก่อนเข้าสู่ส่วนกิจกรรม", "Enter the experience", "I mapped a mobile entry point before participants reach the activities."],
-  ["hub", "จากหน้าเริ่มไปยังเมนูหลัก", "แผนผังแสดงจุดที่ผู้ใช้เลือกไปต่อระหว่างกิจกรรมกับตัวละคร", "Reach the main menu", "This part of the flow separates the activity and avatar paths."],
-  ["activity-map", "เปิดแผนที่เดิน–วิ่ง", "ผมเชื่อมหน้าเริ่มกิจกรรมกับมุมมองแผนที่ เพื่อให้เห็นตำแหน่งก่อนเลือกทางต่อ", "Open the walk and run map", "I linked the activity entry to a map so participants can see locations before moving on."],
-  ["walk-route", "เดินต่อจากแผนที่", "ภาพแสดงลำดับจากแผนที่ไปยังหน้าระหว่างทำกิจกรรมและหน้าสรุป", "Follow the route from the map", "This excerpt shows the progression from map to activity screens and a summary."],
-  ["alternate-route", "รองรับทางเลือกในกิจกรรม", "ผมแยกจุดตัดสินใจในแผนผัง เพื่อให้เห็นว่าหน้าจอไหนตามมาจากแต่ละเส้นทาง", "Handle alternate activity paths", "I mapped the branches so the team could see which screen follows each choice."],
-  ["check-in-cards", "การ์ดเช็กอินหลายแบบ", "ผมออกแบบการ์ดเช็กอินเป็นชุดเพื่อเปรียบเทียบสถานะต่าง ๆ โดยใช้รูปแบบเดียวกัน", "Check-in card variations", "I designed a set of check-in cards so different states could be compared within one pattern."],
-  ["bike-route", "เช็กอินสำหรับการปั่น", "ผมแยกชุดการ์ดของการปั่นออกจากการเดิน–วิ่ง เพื่อให้ทีมเห็นขั้นตอนของแต่ละกิจกรรม", "Cycling check-ins", "I mapped cycling check-in cards separately from walk/run to make the two activity flows explicit."],
-  ["check-in-followup", "หน้าที่ต่อจากการเช็กอิน", "ภาพนี้แสดงขั้นถัดไปในแผนผัง ตั้งแต่กลับมาเห็นแผนที่ไปจนถึงหน้าสรุป", "After check-in", "This excerpt shows the next screens in the design, including a return to the map and follow-up screens."],
+  ["entry", "เข้าสู่กิจกรรมผ่าน LINE", "หน้าเริ่มบอกว่ากิจกรรมคืออะไร แล้วให้เข้าสู่ระบบผ่าน LINE", "Enter through LINE", "The entry screen explains the activity and gives visitors a LINE sign-in."],
+  ["hub", "เลือกสิ่งที่จะทำจากหน้าหลัก", "เมนูด้านล่างแยกแผนที่ สแกน แต่งตัว และโปรไฟล์ออกจากกัน", "Find the main actions", "The bottom navigation separates the map, scanner, wardrobe, and profile."],
+  ["activity-map", "เห็นเส้นทางและจุดเช็กอิน", "วางตัวเลือกกิจกรรมไว้เหนือแผนที่ เพื่อให้ผู้เข้าร่วมเห็นจุดเช็กอินของเส้นทางที่เลือก", "See routes and check-in stops", "The activity selector sits above the map so participants can see the stops on the selected route."],
+  ["walk-route", "กลับมาดูเส้นทางเดินที่เริ่มแล้ว", "แผนที่แสดงสถานะว่ากำลังทำภารกิจ และคงทางเข้ากล้องสแกนไว้", "Return to an active walking route", "The map shows the active mission and keeps QR scanning available."],
+  ["alternate-route", "ตรวจเงื่อนไขเส้นทางวิ่ง", "หน้ารายละเอียดบอกจุดที่ต้องไปและให้ยืนยันก่อนเริ่มภารกิจ", "Review the running challenge", "Show the required stops and ask for confirmation before the mission starts."],
+  ["check-in-cards", "ดูรายละเอียดสถานที่", "การ์ดแยกภาพ จุดแวะ เวลา และคำอธิบาย ช่วยให้เลือกจุดที่จะไปต่อได้", "Explore stop details", "Separate the landmark image, hours, and description so participants can choose where to go next."],
+  ["bike-route", "เลือกเส้นทางปั่นจักรยาน", "แยกแผนที่และเงื่อนไขของการปั่นออกจากกิจกรรมเดินหรือวิ่ง", "Choose a cycling route", "Show a separate cycling map and mission rules rather than reusing the walking or running flow."],
+  ["check-in-followup", "สแกนและรู้เมื่อได้รับรางวัล", "แยกหน้าสแกน QR Code ออกจากข้อความยืนยันและจำนวนเหรียญที่ได้รับ", "Scan and confirm the reward", "Show QR capture separately from the success state and the points earned."],
 ] as const;
 
 const secondary = [
-  ["character-setup", "เริ่มตั้งค่าตัวละคร", "ผมวางขั้นตอนสร้างตัวละครแยกจากเส้นทางทำกิจกรรม", "Set up a character", "I mapped avatar setup separately from the activity journey."],
-  ["wardrobe", "ลองแต่งตัวละคร", "แผนผังการแต่งตัวแยกหน้าพรีวิวจากตัวเลือกไอเทม เพื่อให้เห็นตัวละครและสิ่งที่เปลี่ยนได้", "Customize the character", "The wardrobe flow separates the avatar preview from the item choices."],
-  ["profile", "กลับมาดูโปรไฟล์", "แผนผังแสดงหน้าโปรไฟล์และหน้าถัดไปเป็นอีกเส้นทางหนึ่งนอกเหนือจากการเช็กอิน", "Return to the profile", "The profile and its follow-up screen sit on a separate path from check-ins."],
-  ["merchant-concept", "แนวคิดร้านค้าในระยะที่สอง", "ส่วนนี้เป็นแนวคิดในแผนผัง Phase 2 ไม่ใช่หลักฐานว่าเปิดบริการจริงแล้ว", "Phase-two merchant concept", "This part of the board is a Phase 2 concept, not evidence of a live feature."],
+  ["character-setup", "เริ่มจากตัวละครและไอเทม", "ให้ผู้เล่นเห็นตัวละครกับไอเทมเริ่มต้นก่อนยืนยัน", "Start with a character and items", "Show the starting character and items before confirmation."],
+  ["wardrobe", "แต่งตัวและดูตัวอย่าง", "ให้ผู้เล่นเห็นตัวละครก่อนและหลังเลือกเครื่องแต่งกาย", "Customize and preview", "Let players compare the character before and after choosing accessories."],
+  ["profile", "กลับมาดูโปรไฟล์", "โปรไฟล์แยกความคืบหน้าออกจากหน้าทำกิจกรรม และปิดข้อมูลระบุบัญชีในภาพนี้", "Return to the profile", "The profile keeps progress separate from activities, and this image hides account details."],
+  ["merchant-concept", "แนวคิดให้คะแนนร้านค้าในระยะที่สอง", "ตัวอย่างหน้าจอให้ดาวหลังทำกิจกรรม เป็นแนวคิดระยะที่สอง ไม่ใช่หลักฐานว่าเปิดให้ใช้แล้ว", "Phase-two merchant rating concept", "This post-activity rating screen is a phase-two concept, not evidence of a live feature."],
 ] as const;
 
 type Screen = (typeof journey)[number] | (typeof secondary)[number];
@@ -41,8 +41,8 @@ function ScreenGrid({ screens, locale }: { screens: readonly Screen[]; locale: L
         return (
           <Card key={image} className="editorial-evidence min-w-0 overflow-hidden bg-card">
             <figure className="flex h-full flex-col">
-              <div className="relative aspect-video bg-[#404040]">
-                <Image src={src} alt={title} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-contain p-control" />
+              <div className="relative aspect-video bg-background">
+                <Image src={src} alt={title} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-contain" />
                 <Button asChild variant="ghost" className="absolute inset-0 z-10 h-full w-full rounded-none p-0 hover:bg-transparent">
                   <Link href={src} target="_blank" rel="noreferrer" aria-label={`${th ? "เปิดภาพขนาดเต็ม" : "Open full-size image"}: ${title}`} />
                 </Button>
@@ -77,10 +77,10 @@ const pageLabels = {
     backHome: "กลับหน้าแรก",
     talk: "ส่งอีเมล",
     contact: "ติดต่อ",
-    imageCaption: "หน้าจอเปิดประสบการณ์และระบบแต่งตัวละครของบ้านโปร่ง Walk Run Bike",
+    imageCaption: "หน้าจอแผนที่เส้นทางและระบบแต่งตัวละครของบ้านโป่ง Walk Run Bike",
     flowEyebrow: "01 / เส้นทางผู้เข้าร่วม",
     flowTitle: "เลือกกิจกรรม ดูแผนที่ และเช็กอิน",
-    flowIntro: "ภาพตัดจากแผนผังงานออกแบบเดิม ไม่ใช่ภาพจากระบบจริง กดรูปเพื่อขยาย",
+    flowIntro: "หน้าจอจาก Figma ต้นฉบับ ไม่ใช่ภาพจากระบบจริง กดรูปเพื่อขยาย",
     secondaryEyebrow: "02 / ตัวละครและโปรไฟล์",
     secondaryTitle: "สิ่งที่ผู้เล่นกลับมาทำได้นอกกิจกรรม",
     secondaryIntro: "ดูส่วนตัวละครและโปรไฟล์ที่ผมออกแบบ พร้อมแนวคิดร้านค้าระยะที่สองที่แยกจากงานหลัก",
@@ -99,10 +99,10 @@ const pageLabels = {
     backHome: "Back home",
     talk: "Send an email",
     contact: "Contact",
-    imageCaption: "Experience entry and character-customization screens for Baan Prong Walk Run Bike.",
+    imageCaption: "Route map and avatar customization screens for Ban Pong Walk Run Bike.",
     flowEyebrow: "01 / Participant journey",
     flowTitle: "Choose an activity, find the route, and check in",
-    flowIntro: "Cropped excerpts from the original design board, not live product screenshots. Select an image to enlarge it.",
+    flowIntro: "Screens from the original Figma design, not live product screenshots. Select an image to enlarge it.",
     secondaryEyebrow: "02 / Characters and profile",
     secondaryTitle: "What participants can return to between activities",
     secondaryIntro: "See the avatar and profile design, plus a separately labeled phase-two merchant concept.",
@@ -159,7 +159,7 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
                   fill
                   priority
                   sizes="(max-width: 1535px) 100vw, 1536px"
-                  src={study.image}
+                  src={project.image}
                 />
               </div>
               <figcaption className="border-t border-border p-component text-body-sm text-muted-foreground">

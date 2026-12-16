@@ -190,8 +190,8 @@ export const caseStudies: Record<string, CaseStudy> = {
   banProng: {
     slug: "ban-prong",
     number: "02",
-    image: "/image/projects/ban-prong-mobile-webapp.png",
-    imageAlt: "Baan Prong Walk Run Bike mobile web application",
+    image: "/image/projects/ban-prong/hero.webp",
+    imageAlt: "Ban Pong Walk Run Bike mobile web application",
     meta: [
       ["Role", "UX/UI Designer"],
       ["Surface", "Mobile Website"],
@@ -200,12 +200,12 @@ export const caseStudies: Record<string, CaseStudy> = {
     copy: {
       th: {
         eyebrow: "แพลตฟอร์มกิจกรรมและการท่องเที่ยวชุมชน",
-        title: "บ้านโปร่ง Walk Run Bike",
+        title: "บ้านโป่ง Walk Run Bike",
         subtitle:
-          "ออกแบบเว็บไซต์มือถือที่ชวนคนในพื้นที่และนักท่องเที่ยวสำรวจบ้านโปร่งผ่านการเดิน วิ่ง และปั่นจักรยาน พร้อมเช็กอินสะสมเหรียญและรับรางวัลจากชุมชน",
+          "ออกแบบเว็บไซต์มือถือที่ชวนคนในพื้นที่และนักท่องเที่ยวสำรวจบ้านโป่งผ่านการเดิน วิ่ง และปั่นจักรยาน พร้อมเช็กอินสะสมเหรียญและรับรางวัลจากชุมชน",
         overviewTitle: "เปลี่ยนเส้นทางในชุมชนให้เป็นประสบการณ์ที่เล่นได้",
         overview:
-          "ผู้ใช้เลือกกิจกรรมเดิน วิ่ง หรือปั่นจักรยานได้ตั้งแต่หน้าแรก แต่ละกิจกรรมมีเส้นทางและจุดเช็กอินตามสถานที่สำคัญของบ้านโปร่ง จังหวัดราชบุรี เมื่อทำกิจกรรมสำเร็จ ระบบจะบันทึกข้อมูลด้วยบล็อกเชนและมอบเหรียญสำหรับแลกเสื้อผ้าให้ตัวละครในเว็บไซต์ ส่วนระยะที่สองเปิดให้ร้านอาหาร คาเฟ่ ร้านขนม และธุรกิจท้องถิ่นร่วมมอบคูปองส่วนลดผ่านกิจกรรมได้",
+          "ผู้ใช้เลือกกิจกรรมเดิน วิ่ง หรือปั่นจักรยานได้ตั้งแต่หน้าแรก แต่ละกิจกรรมมีเส้นทางและจุดเช็กอินตามสถานที่สำคัญของบ้านโป่ง จังหวัดราชบุรี เมื่อทำกิจกรรมสำเร็จ ระบบจะบันทึกข้อมูลด้วยบล็อกเชนและมอบเหรียญสำหรับแลกเสื้อผ้าให้ตัวละครในเว็บไซต์ ส่วนระยะที่สองเปิดให้ร้านอาหาร คาเฟ่ ร้านขนม และธุรกิจท้องถิ่นร่วมมอบคูปองส่วนลดผ่านกิจกรรมได้",
         challengeTitle: "เมื่อข้อมูลตั้งต้นมีเพียงชื่อสถานที่",
         challenge:
           "หลายสถานที่เป็นพื้นที่ที่ไม่เคยไปจริง จึงต้องค้นคว้าจากเว็บไซต์ รีวิว แผนที่ และภาพถ่าย เพื่อหาจุดเด่นของแต่ละแห่งมาสร้างเป็นการ์ดเช็กอิน ขณะเดียวกันภาพประกอบจากศิลปินใช้สีสดและมีรายละเอียดมาก จึงต้องควบคุมลำดับข้อมูลให้อ่านง่าย และทำให้ผู้ใช้เลือกกิจกรรมหลักได้ทันทีโดยไม่ถูกงานภาพรบกวน",
@@ -248,12 +248,12 @@ export const caseStudies: Record<string, CaseStudy> = {
       },
       en: {
         eyebrow: "Community activity and tourism platform",
-        title: "Baan Prong Walk Run Bike",
+        title: "Ban Pong Walk Run Bike",
         subtitle:
-          "A mobile website that encourages locals and visitors to explore Baan Prong through walking, running, and cycling, with check-ins, collectible coins, and community rewards.",
+          "A mobile website that encourages locals and visitors to explore Ban Pong through walking, running, and cycling, with check-ins, collectible coins, and community rewards.",
         overviewTitle: "Turning local routes into a playable experience",
         overview:
-          "People choose walking, running, or cycling from the home screen. Each activity has its own route and check-in points across landmarks in Baan Prong, Ratchaburi. Completed activities are recorded using blockchain and award coins that unlock clothing for the in-product character. Phase two allows restaurants, cafés, dessert shops, and other local businesses to support the program with discount coupons.",
+          "People choose walking, running, or cycling from the home screen. Each activity has its own route and check-in points across landmarks in Ban Pong, Ratchaburi. Completed activities are recorded using blockchain and award coins that unlock clothing for the in-product character. Phase two allows restaurants, cafés, dessert shops, and other local businesses to support the program with discount coupons.",
         challengeTitle: "When the starting point was only a place name",
         challenge:
           "Many locations were unfamiliar and could not be visited during design. Research across local websites, reviews, maps, and photography was needed to identify the character of each place and turn it into a check-in card. At the same time, vivid artist-led visuals required a disciplined information hierarchy so the core activity choices stayed easy to read.",

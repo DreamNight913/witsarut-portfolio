@@ -10,8 +10,8 @@ const capabilities = [
   },
   {
     slug: "ban-prong", section: "#activity-flow",
-    th: { title: "ออกแบบเว็บกิจกรรมที่มีเช็กอินและรางวัล", detail: "ผมช่วยวางประสบการณ์ตั้งแต่เลือกกิจกรรมและดูเส้นทาง ไปจนถึงเช็กอิน สะสมเหรียญ และแลกรางวัล", cta: "ดูขั้นตอนกิจกรรมบ้านโปร่ง" },
-    en: { title: "Activity websites with check-ins and rewards", detail: "I map how people choose activities, find routes, check in, earn coins, and redeem rewards.", cta: "See the Baan Prong activity flow" },
+    th: { title: "ออกแบบเว็บกิจกรรมที่มีเช็กอินและรางวัล", detail: "ผมช่วยวางประสบการณ์ตั้งแต่เลือกกิจกรรมและดูเส้นทาง ไปจนถึงเช็กอิน สะสมเหรียญ และแลกรางวัล", cta: "ดูขั้นตอนกิจกรรมบ้านโป่ง" },
+    en: { title: "Activity websites with check-ins and rewards", detail: "I map how people choose activities, find routes, check in, earn coins, and redeem rewards.", cta: "See the Ban Pong activity flow" },
   },
   {
     slug: "mevote", section: "#mevote-moment",

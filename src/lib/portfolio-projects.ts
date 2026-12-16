@@ -41,17 +41,17 @@ const projects: readonly PortfolioProject[] = [
     socialImage: "/social/mevote-figma.jpg", featuredOrder: 1, published: true,
   },
   {
-    slug: "ban-prong", title: { th: "บ้านโปร่ง Walk Run Bike", en: "Baan Prong Walk Run Bike" },
+    slug: "ban-prong", title: { th: "บ้านโป่ง Walk Run Bike", en: "Ban Pong Walk Run Bike" },
     category: { th: "เช็กอินและรางวัล", en: "Community check-ins and rewards" },
     contributionRole: { th: "ออกแบบ UX/UI", en: "UX/UI design" },
     searchFocus: { th: "ออกแบบเว็บกิจกรรมที่มีเช็กอินและสะสมรางวัล", en: "Activity website design with check-ins and rewards" },
-    summary: { th: "เชื่อมการเดิน วิ่ง และปั่นจักรยานในบ้านโปร่งกับเส้นทางสำรวจชุมชน จุดเช็กอิน และรางวัลดิจิทัล", en: "The brief was to connect walking, running, and cycling in Baan Prong with local routes, check-ins, and digital rewards." },
+    summary: { th: "เชื่อมการเดิน วิ่ง และปั่นจักรยานในบ้านโป่งกับเส้นทางสำรวจชุมชน จุดเช็กอิน และรางวัลดิจิทัล", en: "The brief was to connect walking, running, and cycling in Ban Pong with local routes, check-ins, and digital rewards." },
     role: { th: "ผมค้นคว้าสถานที่ วางขั้นตอนตั้งแต่เลือกกิจกรรมถึงแลกรางวัล และออกแบบหน้าจอมือถือกับการ์ดเช็กอิน", en: "I researched local landmarks, mapped the journey from activity selection to redeeming rewards, and designed the mobile screens and check-in cards." },
     outcome: { th: "ส่งมอบลำดับการใช้งานและแบบหน้าจอ ทีมพัฒนาเสร็จแล้วตามสถานะที่บันทึกไว้ แต่ยังไม่มีข้อมูลหลังเปิดใช้ที่ยืนยันได้", en: "I delivered the user flows and mobile designs. Development was complete at the last documented update, but post-launch results were not verified." },
     deliverable: { th: "แผนผังลำดับหน้าจอและภาพสำหรับประสบการณ์กิจกรรม", en: "Screen-flow maps and visuals for the activity experience" },
-    image: "/image/projects/ban-prong-mobile-webapp.png",
-    imageAlt: { th: "หน้าจอเริ่มกิจกรรมและแต่งตัวละครบ้านโปร่ง", en: "Baan Prong activity entry and avatar customization screens" },
-    socialImage: "/social/ban-prong.jpg", featuredOrder: 2, published: true,
+    image: "/image/projects/ban-prong/hero.webp",
+    imageAlt: { th: "แผนที่เส้นทางกิจกรรมและหน้าแต่งตัวละครบ้านโป่ง", en: "Ban Pong route map and avatar customization screens" },
+    updatedAt: "2026-12-16", socialImage: "/social/ban-prong.jpg", featuredOrder: 2, published: true,
   },
   {
     slug: "singer-crm", title: { th: "SINGER Membership CRM", en: "SINGER Membership CRM" },
@@ -96,12 +96,26 @@ const projects: readonly PortfolioProject[] = [
     published: true,
     contributionRole: {"th": "ออกแบบ UX/UI", "en": "UX/UI design"},
   },
+  {
+    slug: "gold-shop",
+    title: {"th": "Gold Shop", "en": "Gold Shop"},
+    category: {"th": "ซื้อขายทองและกระเป๋าเงิน", "en": "Gold trading and wallet"},
+    summary: {"th": "แนวคิดออกแบบแอปที่เชื่อมการดูราคาทอง การตรวจทานคำสั่งซื้อ การชำระเงิน และการจัดการกระเป๋าไว้ในเส้นทางเดียว", "en": "An app design that connects gold price discovery, order review, payment, and wallet management."},
+    role: {"th": "กรณีศึกษานี้นำเสนอหน้าจอฝั่งผู้ใช้ ตั้งแต่การดูราคาถึงการเติมเงิน และสถานะที่ต้องรับมือเมื่อชำระไม่สำเร็จ", "en": "This case study focuses on user-facing screens, from checking prices to topping up the wallet and handling unsuccessful payments."},
+    deliverable: {"th": "แบบหน้าจอจาก Figma พร้อมตัวอย่างสถานะก่อนและหลังชำระเงิน ปิดข้อมูลบัญชี ที่อยู่ และรหัสอ้างอิงธุรกรรมในภาพ", "en": "Figma screens include pre- and post-payment states; account details, addresses, and transaction references are masked where shown."},
+    outcome: {"th": "ตัวเลขและราคาในภาพเป็นตัวอย่างจากไฟล์ออกแบบ ไม่ใช่ข้อมูลตลาดหรือผลการใช้งานจริง", "en": "Figures and prices are design examples, not live market data or product outcomes."},
+    image: "/image/projects/gold-shop/hero.webp",
+    imageAlt: {"th": "ม็อกอัป Gold Shop แสดงราคาซื้อขายและหน้าระบุยอดออมทอง", "en": "Gold Shop mockup showing prices and a gold savings amount screen"},
+    socialImage: "/social/gold-shop.jpg",
+    updatedAt: "2026-12-16",
+    published: true,
+  },
 ];
 
 export const MAX_FEATURED_PROJECTS = 4;
 
 const reservedSlugs = new Set(["en", "th", "work", "others", "hospital"]);
-export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm", "ubon-zoo", "olympus"] as const;
+export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm", "ubon-zoo", "olympus", "gold-shop"] as const;
 
 function validateProjects() {
   const seen = new Set<string>();
