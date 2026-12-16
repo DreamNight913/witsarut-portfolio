@@ -44,7 +44,6 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
   const t = copy[locale];
   const thai = locale === "th";
   const projects = featuredProjects();
-  const featured = projects[0];
   const path = (route: string) => localizedPath(locale, route);
   const displayCount = String(projects.length).padStart(2, "0");
   return (
@@ -64,7 +63,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
             {projects.slice(0, 2).map((project, index) => (
               <NavigationLink key={project.slug} asChild className="orvante-preview-feed">
                 <Link href={path("/" + project.slug)} aria-label={t.story + ": " + project.title[locale]}>
-                  <Image src={project.image} alt="" width={136} height={124} sizes="(max-width: 760px) 38vw, 68px" />
+                  <Image src={project.homeImage?.src ?? project.image} alt="" width={136} height={124} sizes="(max-width: 760px) 38vw, 68px" />
                   <span>{String(index + 1).padStart(2, "0")} · {project.category[locale]}</span>
                   <strong>{project.title[locale]}</strong>
                 </Link>
@@ -106,7 +105,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
             <span aria-hidden="true">INDEX / {displayCount}</span>
           </div>
           {projects.map((project, index) => (
-            <details className="orvante-case" key={project.slug}>
+            <details className="orvante-case" key={project.slug} open={index === 0 && !!project.homeImage} suppressHydrationWarning={index === 0 && !!project.homeImage}>
               <summary className="orvante-case-trigger">
                 <span className="orvante-case-number">{String(index + 1).padStart(2, "0")}</span>
                 <span className="orvante-case-title"><strong>{project.title[locale]}</strong><small>{project.category[locale]}</small></span>
@@ -114,7 +113,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
               </summary>
               <div className="orvante-case-body">
                 <div className="orvante-case-image">
-                  <Image src={project.image} alt={project.imageAlt[locale]} fill sizes="(max-width: 760px) 88vw, 36vw" />
+                  <Image src={project.homeImage?.src ?? project.image} alt={project.homeImage?.alt[locale] ?? project.imageAlt[locale]} fill sizes="(max-width: 760px) 88vw, 36vw" />
                 </div>
                 <div>
                   <dl>

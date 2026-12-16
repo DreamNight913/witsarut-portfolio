@@ -15,6 +15,7 @@ export type PortfolioProject = {
   searchFocus?: Localized;
   image: string;
   imageAlt: Localized;
+  homeImage?: { src: string; alt: Localized };
   updatedAt?: string;
   socialImage?: `/${string}`;
   featuredOrder?: number;
@@ -33,6 +34,10 @@ const projects: readonly PortfolioProject[] = [
     deliverable: { th: "Wireframe และหน้าจอเลือก ยืนยัน และดูผลโหวต", en: "Wireframes and the vote selection, confirmation, and results screens" },
     image: "/image/projects/mevote-figma-cover.webp",
     imageAlt: { th: "แบนเนอร์ MeVote พร้อมหน้ารายการโหวตและหน้าเลือกคำตอบบนมือถือ", en: "MeVote banner, ballot list and choice selection screens" },
+    homeImage: {
+      src: "/image/projects/mevote-figma-home.webp",
+      alt: { th: "ม็อกอัปมือถือ MeVote: รายการโหวตและหน้าจอเลือกคำตอบ", en: "MeVote phone mockup showing a ballot list and a selected choice" },
+    },
     socialImage: "/social/mevote-figma.jpg", featuredOrder: 1, published: true,
   },
   {
