@@ -19,7 +19,7 @@ const mevoteCopy = {
     subtitle: "ออกแบบประสบการณ์การโหวตหลายรูปแบบ ให้กติกาที่ซับซ้อนกลายเป็นสิ่งที่ผู้ใช้เข้าใจ และทีมพัฒนานำไปสร้างต่อได้",
     facts: [["บทบาท", "นักออกแบบ UX/UI"], ["ทำงานร่วมกับ", "นักวิเคราะห์ธุรกิจ · ผู้จัดการโครงการ · ผู้ตรวจงานด้าน UX"], ["ระยะเวลา", "ออกแบบ 2 เดือน · ปรับต่อเนื่องอีก 2 เดือน"], ["สถานะ", "พัฒนาเสร็จแล้ว · กำลังทดสอบก่อนเปิดใช้งาน"]],
     overviewEyebrow: "ภาพรวม",
-    overviewTitle: "ความต้องการทางธุรกิจที่ต้องใช้งานได้จริง",
+    overviewTitle: "หนึ่งระบบ รองรับการโหวตสามแบบ",
     overview: "MeVote ถูกออกแบบให้หน่วยงานสร้างและจัดการการโหวตได้หลายรูปแบบในระบบเดียว รองรับทั้งการใช้งานภายในและการเปิดให้สาธารณะเข้าร่วม โดยผู้ลงคะแนนต้องเข้าใจกติกา สิ่งที่เลือกได้ และผลของการตัดสินใจอย่างชัดเจน",
     brief: [["โจทย์", "เปลี่ยนความต้องการและลำดับการใช้งานที่ได้รับให้เป็นหน้าจอใช้งานจริง"], ["ขอบเขตของผม", "ลำดับหน้าจอ · โครงร่างหน้าจอ · งานออกแบบภาพ"], ["ผู้ร่วมตัดสินใจ", "ทำงานกับนักวิเคราะห์ธุรกิจและผู้จัดการโครงการเป็นหลัก พร้อมรีวิวกับผู้เชี่ยวชาญด้าน UX ที่ผู้ว่าจ้างแต่งตั้ง"], ["ข้อจำกัด", "ความต้องการเพิ่มและเปลี่ยนระหว่างทาง จึงต้องออกแบบและปรับอย่างต่อเนื่อง"]],
     challengeEyebrow: "แกนของโจทย์",
@@ -31,13 +31,13 @@ const mevoteCopy = {
     evidenceEyebrow: "ผลงานและหลักฐาน",
     evidenceTitle: "หน้าจอที่แสดงระบบตั้งแต่การโหวตถึงการจัดการ",
     evidenceIntro: "ภาพที่คัดเลือกครอบคลุมประสบการณ์ผู้ลงคะแนน ลำดับยืนยันผล และมุมมองของผู้ดูแลระบบ โดยใช้ข้อมูลตัวอย่างในแบบ",
-    evidence: [["ประสบการณ์บนมือถือ", "หน้าหลัก รายการโหวต รายละเอียดโครงการ และผลคะแนนในเส้นทางเดียวกัน"], ["ลำดับยืนยันการลงคะแนน", "เลือกตัวเลือก → ยืนยัน → ตรวจสอบข้อมูล → สำเร็จ พร้อมสถานะที่ช่วยลดความผิดพลาด"], ["ภาพรวมระบบจัดการ", "แดชบอร์ดสรุปโครงการสาธารณะ โครงการส่วนตัว หน่วยงาน และผู้เข้าร่วม"], ["แดชบอร์ดผลคะแนน", "เปรียบเทียบคะแนน ผู้เข้าร่วม และอันดับของแต่ละตัวเลือกในมุมมองผู้ดูแล"], ["รายละเอียดโครงการ", "รวมเงื่อนไข รูปแบบการลงคะแนน ระยะเวลา และข้อมูลประกอบไว้ในหน้าที่ตรวจสอบได้"]],
+    evidence: [["ประสบการณ์บนมือถือ", "หน้าหลัก รายการโหวต รายละเอียดโครงการ และผลคะแนนในเส้นทางเดียวกัน"], ["ลำดับยืนยันการลงคะแนน", "เลือกคำตอบ แล้วดูหน้าจอตรวจคำตอบและยืนยันการลงคะแนน"], ["ภาพรวมระบบจัดการ", "แดชบอร์ดสรุปโครงการสาธารณะ โครงการส่วนตัว หน่วยงาน และผู้เข้าร่วม"], ["แดชบอร์ดผลคะแนน", "เปรียบเทียบคะแนน ผู้เข้าร่วม และอันดับของแต่ละตัวเลือกในมุมมองผู้ดูแล"], ["รายละเอียดโครงการ", "รวมเงื่อนไข รูปแบบการลงคะแนน ระยะเวลา และข้อมูลประกอบไว้ในหน้าที่ตรวจสอบได้"]],
     processEyebrow: "กระบวนการ",
     processTitle: "ออกแบบควบคู่กับความต้องการที่พัฒนาขึ้นระหว่างทาง",
     process: [["รับความต้องการและลำดับการใช้งาน", "ทำความเข้าใจเงื่อนไขจากนักวิเคราะห์ธุรกิจและผู้จัดการโครงการ แยกสิ่งที่กระทบหน้าจอและการตัดสินใจของผู้ใช้"], ["สร้างลำดับหน้าจอ", "จัดลำดับหน้าจอ เส้นทางหลัก และจุดที่ต้องอธิบายกติกาเพิ่มเติม"], ["ทำโครงร่างหน้าจอ", "ทดลองลำดับข้อมูลและรูปแบบการโต้ตอบก่อนลงรายละเอียดภาพ"], ["ออกแบบภาพหน้าจอ", "สร้างหน้าจอจริงให้แต่ละประเภทการโหวตอ่านง่ายและใช้ภาษาภาพร่วมกัน"], ["รีวิวและปรับต่อเนื่อง", "รีวิวกับผู้เชี่ยวชาญด้าน UX ที่ผู้ว่าจ้างแต่งตั้ง ใช้ปัญญาประดิษฐ์ช่วยค้นคว้าเบื้องต้น และปรับตามความต้องการกับข้อเสนอแนะที่เพิ่มเข้ามา"]],
     outcomeEyebrow: "ผลลัพธ์ปัจจุบัน",
     outcomeTitle: "จากแบบที่ปรับต่อเนื่อง สู่ระบบที่กำลังเตรียมเปิดใช้งาน",
-    outcome: "ทีมพัฒนาดำเนินการเสร็จแล้วและระบบอยู่ระหว่างการทดสอบก่อนเปิดใช้งานจริง ขณะนี้ยังไม่มีตัวชี้วัดหลังเปิดใช้งาน จึงสื่อสารผลลัพธ์ตามสถานะที่ยืนยันได้โดยไม่สร้างตัวเลขขึ้นมา",
+    outcome: "ทีมพัฒนาดำเนินการเสร็จแล้วและระบบอยู่ระหว่างการทดสอบก่อนเปิดใช้งานจริง ยังไม่มีข้อมูลหลังเปิดใช้งานที่ยืนยันได้",
     outputTitle: "สิ่งที่ส่งมอบ",
     outputs: ["ลำดับหน้าจอ", "โครงร่างหน้าจอ", "งานออกแบบภาพ", "หน้าจอการโหวตหลายรูปแบบ", "หน้าจอสำหรับการใช้งานส่วนตัวและสาธารณะ", "แบบปรับแก้สำหรับทีมพัฒนา"],
     contactTitle: "มีระบบที่มีหลายเงื่อนไข และต้องการทำให้ผู้ใช้เข้าใจง่ายขึ้นหรือไม่?",
@@ -50,9 +50,9 @@ const mevoteCopy = {
     subtitle: "Designing several voting models so complex rules become clear to users and practical for the development team to build.",
     facts: [["Role", "UX/UI Designer"], ["Collaborated with", "BA · PM · UX Reviewer"], ["Timeline", "2 months of design · 2 more months of iteration"], ["Status", "Development complete · Pre-launch testing"]],
     overviewEyebrow: "Overview",
-    overviewTitle: "A tangible business need, translated into a usable system",
+    overviewTitle: "One system, three ways to vote",
     overview: "MeVote enables organizations to create and manage several voting formats in one system, supporting internal participation as well as public voting. Voters need to understand the rules, what they can select, and the consequence of confirming a choice.",
-    brief: [["Brief", "Translate supplied requirements and flows into production-ready screens."], ["My scope", "Screen Flow · Wireframe · Visual UI"], ["Decision partners", "Worked mainly with the BA and PM, with reviews from a client-appointed UX specialist."], ["Constraint", "Requirements continued to evolve, so design and revision happened in parallel."]],
+    brief: [["Brief", "Translate supplied requirements and flows into production-ready screens."], ["My scope", "Screen Flow · Wireframe · Visual UI"], ["Worked with", "Worked mainly with the business analyst and project manager, with reviews from a client-appointed UX specialist."], ["Constraint", "Requirements continued to evolve, so design and revision happened in parallel."]],
     challengeEyebrow: "Core challenge",
     challengeTitle: "One system, multiple voting models and access levels",
     voteTypes: [["Single choice", "Make it unambiguous that only one answer can be selected."], ["Multiple choice", "Communicate selection limits and the state of every option."], ["Ranked vote", "Make ordering meaningful, movable, and reviewable before confirmation."], ["Private / Public", "Separate access and publishing contexts while keeping the interaction language consistent."]],
@@ -62,7 +62,7 @@ const mevoteCopy = {
     evidenceEyebrow: "Selected evidence",
     evidenceTitle: "Screens spanning voting through administration",
     evidenceIntro: "The selected work covers the voter experience, confirmation states, and administrator views using sample content from the design.",
-    evidence: [["Mobile experience", "Home, voting list, project detail, and result screens connected in one journey."], ["Vote confirmation flow", "Select → Confirm → Validate → Success, with states designed to reduce mistakes."], ["Administration overview", "A dashboard summarizing public and private projects, organizations, and participation."], ["Results dashboard", "Compare scores, participation, and option rankings in the administrator view."], ["Project detail", "Bring voting rules, timing, configuration, and supporting content into one reviewable page."]],
+    evidence: [["Mobile experience", "Home, voting list, project detail, and result screens connected in one journey."], ["Vote confirmation flow", "The screens show selection, ballot review, and confirmation."], ["Administration overview", "A dashboard summarizing public and private projects, organizations, and participation."], ["Results dashboard", "Compare scores, participation, and option rankings in the administrator view."], ["Project detail", "Bring voting rules, timing, configuration, and supporting content into one reviewable page."]],
     processEyebrow: "Process",
     processTitle: "Designing alongside requirements that evolved over time",
     process: [["Receive requirements and flows", "Work with the BA and PM to identify conditions that affect screens and user decisions."], ["Create screen flows", "Structure primary paths and moments where the rules need more explanation."], ["Build wireframes", "Test information order and interactions before visual detail."], ["Design visual UI", "Create clear screens for each voting model with one shared visual language."], ["Review and iterate", "Review with the client-appointed UX specialist, use AI-assisted desk research, and refine the work as requirements and feedback evolve."]],
@@ -136,7 +136,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
           </dl>
         </div>
         <PortfolioAnswerSummary project={project} locale={locale} />
-        <OrvanteCaseJumps locale={locale} links={[["case-summary-title", th ? "สรุป" : "Summary"], ["voting-design-decision", th ? "เหตุผลที่เลือกออกแบบแบบนี้" : "Design decision"], ["mevote-moment", th ? "ตัวอย่างหน้าจอ" : "Screens in practice"], ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"]]} />
+        <OrvanteCaseJumps locale={locale} links={[["case-summary-title", th ? "สรุป" : "Summary"], ["voting-design-decision", th ? "เหตุผลที่ออกแบบแบบนี้" : "Design decision"], ["mevote-moment", th ? "ตัวอย่างหน้าจอ" : "Screens in practice"], ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"]]} />
       </div>
     </section>
 

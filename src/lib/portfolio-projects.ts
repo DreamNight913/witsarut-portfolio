@@ -7,6 +7,7 @@ export type PortfolioProject = {
   slug: string;
   title: Localized;
   category: Localized;
+  contributionRole?: Localized;
   summary: Localized;
   role: Localized;
   deliverable?: Localized;
@@ -23,7 +24,8 @@ export type PortfolioProject = {
 const projects: readonly PortfolioProject[] = [
   {
     slug: "mevote", title: { th: "MeVote", en: "MeVote" },
-    category: { th: "UX/UI · ระบบองค์กร", en: "UX/UI · enterprise systems" },
+    category: { th: "ระบบโหวตองค์กร", en: "Organizational voting platform" },
+    contributionRole: { th: "ออกแบบ UX/UI", en: "UX/UI design" },
     searchFocus: { th: "ออกแบบ UX/UI ระบบโหวตหลายรูปแบบ", en: "UX/UI design for a multi-format voting system" },
     summary: { th: "หน่วยงานต้องจัดโหวตแบบเลือกหนึ่งข้อ เลือกหลายข้อ หรือจัดอันดับได้ในระบบเดียว โดยผู้ลงคะแนนเข้าใจกติกาก่อนเลือก", en: "Organizations needed one platform for single-choice, multiple-choice, and ranked voting, with clear rules before voters made a selection." },
     role: { th: "ผมวางลำดับหน้าจอ ทำโครงร่าง และออกแบบหน้าจอ โดยแยกขั้นเลือก ตรวจคำตอบ และยืนยันการลงคะแนน", en: "I mapped the screen flows, built wireframes, and designed the interface, separating vote selection, review, and confirmation." },
@@ -35,7 +37,8 @@ const projects: readonly PortfolioProject[] = [
   },
   {
     slug: "ban-prong", title: { th: "บ้านโปร่ง Walk Run Bike", en: "Baan Prong Walk Run Bike" },
-    category: { th: "UX/UI · กิจกรรมชุมชน", en: "UX/UI · community experience" },
+    category: { th: "เช็กอินและรางวัล", en: "Community check-ins and rewards" },
+    contributionRole: { th: "ออกแบบ UX/UI", en: "UX/UI design" },
     searchFocus: { th: "ออกแบบเว็บกิจกรรมที่มีเช็กอินและสะสมรางวัล", en: "Activity website design with check-ins and rewards" },
     summary: { th: "เชื่อมการเดิน วิ่ง และปั่นจักรยานในบ้านโปร่งกับเส้นทางสำรวจชุมชน จุดเช็กอิน และรางวัลดิจิทัล", en: "The brief was to connect walking, running, and cycling in Baan Prong with local routes, check-ins, and digital rewards." },
     role: { th: "ผมค้นคว้าสถานที่ วางขั้นตอนตั้งแต่เลือกกิจกรรมถึงแลกรางวัล และออกแบบหน้าจอมือถือกับการ์ดเช็กอิน", en: "I researched local landmarks, mapped the journey from activity selection to redeeming rewards, and designed the mobile screens and check-in cards." },

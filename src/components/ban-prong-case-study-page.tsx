@@ -38,7 +38,7 @@ const pageLabels = {
   en: {
     role: "Role",
     roleValue: "UX/UI Designer",
-    surface: "Surface",
+    surface: "Platform",
     surfaceValue: "Mobile Website",
     focus: "Focus",
     focusValue: "Local discovery · Check-in · Coins · Rewards",

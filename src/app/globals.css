@@ -1157,3 +1157,25 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
 .orvante .orvante-content-block .orvante-case-jumps a:is(:hover,:focus-visible){background:var(--photo-parchment);color:var(--ink)}
 .orvante #contact{--secondary:var(--photo-raised);--foreground:var(--photo-on-dark);--secondary-foreground:var(--photo-soft-dark);--primary:var(--photo-parchment);--primary-foreground:var(--ink);--muted:var(--photo-espresso);--border:#e6c0a170}
 .orvante>footer,#home.orvante-home>footer{--primary:var(--photo-deep);--primary-foreground:var(--photo-on-dark);--primary-muted:var(--photo-soft-dark);background:var(--photo-deep);border-color:#e6c0a14d}
+
+/* Recruiter-first hierarchy: practical labels and faster access, same visual identity. */
+#home.orvante-home .orvante-person-name{margin:0 0 10px;color:var(--photo-rust-deep);font-size:clamp(17px,1.7vw,25px);font-weight:700}
+#home.orvante-home[data-locale=th] .orvante-hero-title h1{letter-spacing:-.018em}
+#home.orvante-home[data-locale=en] .orvante-hero-title h1{font-size:clamp(34px,3.65vw,62px);letter-spacing:-.043em}
+#home.orvante-home .orvante-hero-actions{display:flex;flex-wrap:wrap;align-items:center;gap:10px 18px;margin-top:18px}
+#home.orvante-home .orvante-hero-actions>.orvante-button{margin-top:0}
+#home.orvante-home .orvante-secondary-cta{display:inline-flex;align-items:center;min-height:44px;color:var(--photo-rust-deep);text-decoration:underline;text-underline-offset:5px;font-weight:650}
+#home.orvante-home .orvante-preview-feed>span{font-size:13px;letter-spacing:.005em;overflow-wrap:anywhere}
+#home.orvante-home .orvante-case-title small,.orvante-index .portfolio-accent-text{font-size:14px}
+.orvante .orvante-hero-compact .orvante-board{height:auto;min-height:0;overflow:visible;padding:36px clamp(20px,4vw,68px) 36px}
+.orvante .orvante-hero-compact .orvante-top{position:relative;inset:auto;width:auto;margin:0;gap:12px}
+.orvante .orvante-compact-content{margin-top:clamp(30px,5vw,65px)}
+.orvante .orvante-compact-content h1{font-size:clamp(36px,6vw,84px);font-weight:730;line-height:1.12;letter-spacing:-.025em}
+.orvante .orvante-compact-content p{color:var(--photo-muted);margin-top:8px;font-size:clamp(15px,1.5vw,19px);line-height:1.55}
+.orvante-index .orvante-index-list{padding-top:clamp(18px,3vw,42px)}
+.orvante-index .portfolio-project-role{font-size:14px}
+@media(max-width:760px){
+  #home.orvante-home[data-locale=en] .orvante-hero-title h1{font-size:clamp(32px,7.7vw,48px)}
+  .orvante .orvante-hero-compact .orvante-board{padding-top:24px;padding-bottom:26px}
+  .orvante .orvante-hero-compact .orvante-location{display:none}
+}

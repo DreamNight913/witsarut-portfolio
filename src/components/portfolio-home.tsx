@@ -13,27 +13,27 @@ const copy = {
   th: {
     home: "หน้าแรก", about: "เกี่ยวกับ", works: "ผลงาน", contact: "ติดต่อ", localeLabel: "Switch to English",
     where: "กรุงเทพฯ / ประเทศไทย", title: ["เปลี่ยนโจทย์ที่ซับซ้อน", "ให้เป็นระบบที่ใช้งานได้จริง"], semanticTitle: "เปลี่ยนโจทย์ที่ซับซ้อน ให้เป็นระบบที่ใช้งานได้จริง",
-    name: "วิศรุต ปะวันนา", intro: "ผมทำงานร่วมกับทีมธุรกิจและทีมพัฒนา ตั้งแต่ทำความเข้าใจโจทย์ วางขั้นตอน ไปจนถึงทดสอบระบบ",
-    reach: "คุยกับผม", shown: "ผลงานที่คัดเลือก", all: "ผลงานทั้งหมด", featured: "กรณีศึกษาเด่น", available: "พร้อมคุยเรื่องงาน", availableAside: ["เปิดรับโอกาสใหม่", "คุยกันได้ครับ"],
+    name: "วิศรุต ปะวันนา", intro: "วิเคราะห์โจทย์ธุรกิจ วางขั้นตอนการทำงาน และทดสอบระบบร่วมกับทีมพัฒนา",
+    reach: "ติดต่องาน", view: "ดูผลงาน", shown: "ผลงานที่คัดเลือก", all: "ผลงานทั้งหมด", featured: "กรณีศึกษาเด่น", available: "พร้อมคุยเรื่องงาน", availableAside: ["เปิดรับโอกาสใหม่", "คุยกันได้ครับ"],
     statement: "ผมเชื่อว่าระบบที่ใช้งานได้จริง เริ่มจากการเข้าใจว่าคนทำงานอย่างไร ไม่ใช่เริ่มจากหน้าตาของระบบ ผมช่วยทีมแปลงโจทย์ที่ซับซ้อน ให้เป็นขั้นตอนที่ชัดและตรวจสอบได้",
-    sub: "ตั้งแต่ทำความเข้าใจโจทย์ไปจนถึงทดสอบผล", subMuted: "ทำให้ทีมเห็นตรงกันก่อนลงมือ",
-    workTitle: ["ผลงานที่", "คัดเลือก", "มาเล่าให้ฟัง"], workBody: "ดูโจทย์ สิ่งที่ผมรับผิดชอบ และสิ่งที่ส่งมอบจากงานจริง",
+    sub: "เข้าใจโจทย์ก่อน แล้วทำให้ทีมเห็นตรงกันว่าจะสร้างอะไรและตรวจอย่างไร", subMuted: " ",
+    workTitle: ["ผลงานที่คัดเลือก"], workBody: "ดูโจทย์ สิ่งที่ผมรับผิดชอบ และสิ่งที่ส่งมอบจากงานจริง",
     disciplines: ["วิเคราะห์โจทย์", "วางกระบวนการ", "ทดสอบระบบ"], details: "สิ่งที่ผมทำ",
-    invitation: "มีโจทย์ที่อยากทำให้ชัด หรือระบบที่อยากให้ใช้งานง่ายขึ้น มาคุยกันครับ",
+    invitation: "หากมีตำแหน่งหรือโปรเจกต์ที่อยากคุยกัน ติดต่อผมทางอีเมลหรือ LinkedIn ได้ครับ",
     scroll: "เลื่อนลง", story: "อ่านกรณีศึกษา", select: "เลือกดูผลงาน",
     selectedNote: "เปิดแต่ละงานเพื่อดูโจทย์ บทบาท และสิ่งที่ส่งมอบ",
     detailLabels: ["โจทย์", "สิ่งที่ผมทำ", "สิ่งที่ส่งมอบ"]
   },
   en: {
     home: "Home", about: "About", works: "Work", contact: "Contact", localeLabel: "เปลี่ยนเป็นภาษาไทย",
-    where: "Bangkok / Thailand", title: ["Turning complex requirements", "into systems people can use"], semanticTitle: "Turning complex requirements into systems people can use",
-    name: "Witsarut Pawanna", intro: "I work with business and development teams to clarify the problem, map the workflow, and test whether the solution meets the need.",
-    reach: "Get in touch", shown: "Selected case studies", all: "All projects", featured: "Featured case study", available: "Open to work", availableAside: ["Open to new", "opportunities"],
+    where: "Bangkok / Thailand", title: ["From complex requirements", "to usable systems"], semanticTitle: "Turning complex requirements into systems people can use",
+    name: "Witsarut Pawanna", intro: "I clarify business requirements, map workflows, and test solutions with development teams.",
+    reach: "Contact me", view: "View work", shown: "Selected case studies", all: "All projects", featured: "Featured case study", available: "Open to work", availableAside: ["Open to new", "opportunities"],
     statement: "I believe useful systems start with understanding how people work, not how a screen looks. I help teams turn complex requirements into workflows they can explain, build, and test.",
-    sub: "From clarifying requirements to testing outcomes.", subMuted: "Get the team aligned before building.",
-    workTitle: ["Selected", "work", "in practice"], workBody: "The problem, what I was responsible for, and what I delivered in each project.",
+    sub: "Agree on what to build and how to verify it before development starts.", subMuted: " ",
+    workTitle: ["Selected work"], workBody: "The problem, what I was responsible for, and what I delivered in each project.",
     disciplines: ["Requirements", "Workflows", "Testing"], details: "What I do",
-    invitation: "Have a problem to clarify or a system that could work better? Let’s talk.",
+    invitation: "For roles and project inquiries, reach me by email or on LinkedIn.",
     scroll: "Scroll down", story: "Read the case study", select: "Explore the work",
     selectedNote: "Expand each project to see the brief, my role, and the deliverables.",
     detailLabels: ["The brief", "My contribution", "What I delivered"]
@@ -53,7 +53,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
       <OrvanteHeroFrame locale={locale} colorMedia
         media={{ src: "/image/witsarut-portrait-cutout.webp", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: t.where, caption: t.name }}
         title={t.semanticTitle} titleLines={t.title} plate="WITSARUT"
-        location={t.where} kicker={t.name} intro={t.intro} cta={{ href: "#contact", label: t.reach }} disciplines={t.disciplines}
+        location={t.where} kicker={t.name} personName={t.name} intro={t.intro} cta={{ href: path("/work"), label: t.view }} secondaryCta={{ href: "#contact", label: t.reach }} disciplines={t.disciplines}
       >
           <div className="orvante-status" data-enter><span><Check aria-hidden="true" /></span>{t.available}</div>
           <div className="orvante-preview" data-enter>
@@ -66,7 +66,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
               <NavigationLink key={project.slug} asChild className="orvante-preview-feed">
                 <Link href={path("/" + project.slug)} aria-label={t.story + ": " + project.title[locale]}>
                   <Image src={project.image} alt="" width={136} height={124} sizes="(max-width: 760px) 38vw, 68px" />
-                  <span>{t.featured} · {String(index + 1).padStart(2, "0")}</span>
+                  <span>{String(index + 1).padStart(2, "0")} · {project.category[locale]}</span>
                   <strong>{project.title[locale]}</strong>
                 </Link>
               </NavigationLink>
@@ -77,7 +77,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
         <OrvanteScrollBar locale={locale} />
         <div className="orvante-statement" id="statement">
           <OrvanteManifestoText locale={locale} statement={t.statement} />
-          <p className="orvante-sub">{t.sub}<br /><span>{t.subMuted}</span></p>
+          <p className="orvante-sub">{t.sub}</p>
         </div>
       </section>
       <section className="orvante-work" id="work" aria-labelledby="work-title">
