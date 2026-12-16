@@ -48,34 +48,30 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
   const path = (route: string) => localizedPath(locale, route);
   const displayCount = String(projects.length).padStart(2, "0");
   return (
-    <main className="orvante" data-locale={locale} id="home">
+    <main className="orvante orvante-home" data-locale={locale} id="home">
       <OrvanteMotion />
-      <OrvanteHeroFrame locale={locale}
-        media={{ src: "/image/profile-portrait.png", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: "WP / 01", caption: t.name }}
-        title={t.semanticTitle} titleLines={t.title} edition="(’26)" plate="WITSARUT"
-        location={t.where} kicker={t.about} intro={t.intro} cta={{ href: "#contact", label: t.reach }} disciplines={t.disciplines}
+      <OrvanteHeroFrame locale={locale} colorMedia
+        media={{ src: "/image/profile-portrait.png", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: t.where, caption: t.name }}
+        title={t.semanticTitle} titleLines={t.title} plate="WITSARUT"
+        location={t.where} kicker={t.name} intro={t.intro} cta={{ href: "#contact", label: t.reach }} disciplines={t.disciplines}
       >
           <div className="orvante-status" data-enter><span><Check aria-hidden="true" /></span>{t.available}</div>
-          <p className="orvante-aside" data-enter>{t.availableAside[0]}<br />● {t.availableAside[1]}</p>
           <div className="orvante-preview" data-enter>
             <div className="orvante-preview-index">
               <strong aria-hidden="true" data-count={projects.length}>{displayCount}</strong>
               <span className="sr-only">{projects.length} </span><span>{t.shown}</span>
               <Link href={path("/work")}>{t.all}<ArrowUpRight aria-hidden="true" /></Link>
             </div>
-            {projects[1] && <NavigationLink asChild className="orvante-preview-feed"><Link href={path("/" + projects[1].slug)} aria-label={projects[1].title[locale]}>
-              <Image src={projects[1].image} alt={projects[1].imageAlt[locale]} fill sizes="200px" />
-              <span>CASE STUDY · 02</span><strong>{projects[1].title[locale]}</strong>
-            </Link></NavigationLink>}
+            {projects.slice(0, 2).map((project, index) => (
+              <NavigationLink key={project.slug} asChild className="orvante-preview-feed">
+                <Link href={path("/" + project.slug)} aria-label={t.story + ": " + project.title[locale]}>
+                  <Image src={project.image} alt="" width={136} height={124} sizes="(max-width: 760px) 38vw, 68px" />
+                  <span>{t.featured} · {String(index + 1).padStart(2, "0")}</span>
+                  <strong>{project.title[locale]}</strong>
+                </Link>
+              </NavigationLink>
+            ))}
           </div>
-          {featured && <aside className="orvante-spotlight" data-enter>
-            <p className="orvante-spotlight-caption"><span aria-hidden="true">01 / {displayCount}</span><span>{t.featured}</span></p><h2>{featured.title[locale]}</h2>
-            <NavigationLink asChild className="orvante-spotlight-image"><Link href={path("/" + featured.slug)} aria-label={t.story + ": " + featured.title[locale]}>
-              <Image src={featured.image} alt={featured.imageAlt[locale]} fill sizes="(max-width: 760px) 90vw, 320px" />
-              <span className="orvante-arrow"><ArrowUpRight aria-hidden="true" /></span>
-              <span className="orvante-progress" aria-hidden="true"><i /></span>
-            </Link></NavigationLink>
-          </aside>}
       </OrvanteHeroFrame>
       <section className="orvante-manifesto" id="about" aria-label={t.about}>
         <OrvanteScrollBar locale={locale} />
