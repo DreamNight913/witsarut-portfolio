@@ -30,6 +30,26 @@ const memberScreens = [
     th: ["กลับมาเปิดคูปองของฉัน", "แยกคูปองพร้อมใช้กับคูปองหมดอายุ ให้สมาชิกกลับมาหาสิทธิที่ยังใช้ได้"],
     en: ["Open My Coupons", "Available and expired coupons are separated so members can find an offer they can still use."],
   },
+  {
+    image: "promotion",
+    th: ["ข่าวสารและโปรโมชัน", "ให้สมาชิกเปิดอ่านรายละเอียดของข่าวหรือโปรโมชันแยกจากหน้ารวม"],
+    en: ["News and promotions", "Members can open the full announcement or promotion from a separate detail view."],
+  },
+  {
+    image: "catalog",
+    th: ["เลือกดูสินค้า", "แสดงแค็ตตาล็อกเป็นทางเข้าแยกจากคูปอง ให้สมาชิกเลือกดูสินค้าที่สนใจ"],
+    en: ["Product catalog", "A separate catalog gives members a place to explore products outside the coupon flow."],
+  },
+  {
+    image: "service",
+    th: ["ส่งคำขอรับบริการ", "รวมช่องกรอกสำหรับคำขอรับบริการไว้ในฟอร์มเดียว"],
+    en: ["Request support", "A single form collects the details for a service request."],
+  },
+  {
+    image: "expired",
+    th: ["ดูคูปองหมดอายุ", "แท็บหมดอายุแยกคูปองเก่าออกจากสิทธิที่ยังใช้ได้"],
+    en: ["Review expired coupons", "An expired tab keeps past coupons separate from available offers."],
+  },
 ] as const;
 
 const adminScreens = [
@@ -42,6 +62,16 @@ const adminScreens = [
     image: "admin-dashboard",
     th: ["แดชบอร์ดสมาชิก", "วางข้อมูลสรุปเหนือกราฟแนวโน้ม เพื่อให้ผู้ดูแลเห็นภาพรวมก่อนดูรายละเอียด"],
     en: ["Member dashboard", "Summary metrics sit above trends so staff can get an overview before reading the details."],
+  },
+  {
+    image: "redemption-dashboard",
+    th: ["แดชบอร์ดการแลกคูปอง", "จัดยอดรวมและกราฟภาพรวมสำหรับติดตามการแลกคูปอง"],
+    en: ["Redemption dashboard", "Summary metrics and charts provide an overview of coupon redemption."],
+  },
+  {
+    image: "coupon-detail",
+    th: ["ยืนยันการแก้ไขคูปอง", "แยกจังหวะแก้ไขออกจากการบันทึก ให้ผู้ดูแลยืนยันก่อนใช้การเปลี่ยนแปลง"],
+    en: ["Confirm coupon changes", "A separate confirmation asks staff to confirm before saving edits."],
   },
 ] as const;
 

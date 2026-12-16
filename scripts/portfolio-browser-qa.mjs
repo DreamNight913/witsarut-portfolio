@@ -8,6 +8,11 @@ const { chromium } = require("playwright");
 const base = process.env.QA_BASE_URL || "http://127.0.0.1:3000";
 const routes = ["/", "/work", "/mevote", "/ban-prong", "/singer-crm", "/qa-missing-page"];
 const redirects = { "/hospital": "/ban-prong", "/others": "/#work" };
+const caseSections = {
+  "/mevote": ["mevote-moment", "mevote-backoffice"],
+  "/ban-prong": ["activity-flow", "ban-prong-secondary"],
+  "/singer-crm": ["singer-member", "singer-admin"],
+};
 const sizes = [[320, 700], [390, 844], [768, 1024], [1440, 1000]];
 const screenshotDir = process.env.QA_SCREENSHOT_DIR || "qa-screenshots";
 await mkdir(screenshotDir, { recursive: true });
@@ -34,6 +39,13 @@ try {
           if (redirects[route]) assert.equal(page.url(), base + redirects[route]);
           await page.locator("h1").waitFor({ state: "visible" });
           assert.equal(await page.locator("h1").count(), 1);
+          if (caseSections[route]) {
+            const sectionIds = caseSections[route];
+            const counts = await page.evaluate(ids => ids.map(id =>
+              document.getElementById(id)?.closest("section")?.querySelectorAll("figure:has(figcaption)").length ?? 0,
+            ), sectionIds);
+            assert.ok(counts[0] >= 8 && counts[1] >= 4, route + " needs at least 8 + 4 illustrated case cards");
+          }
           const images = page.locator("main img");
           for (const img of await images.all()) {
             await img.scrollIntoViewIfNeeded();

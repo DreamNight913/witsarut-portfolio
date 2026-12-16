@@ -11,6 +11,57 @@ import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { localizedPath, type Locale } from "@/lib/portfolio-locale";
 
+const journey = [
+  ["entry", "เข้าสู่กิจกรรม", "ผมวางทางเข้าให้ผู้เข้าร่วมเริ่มจากมือถือ ก่อนเข้าสู่ส่วนกิจกรรม", "Enter the experience", "I mapped a mobile entry point before participants reach the activities."],
+  ["hub", "จากหน้าเริ่มไปยังเมนูหลัก", "แผนผังแสดงจุดที่ผู้ใช้เลือกไปต่อระหว่างกิจกรรมกับตัวละคร", "Reach the main menu", "This part of the flow separates the activity and avatar paths."],
+  ["activity-map", "เปิดแผนที่เดิน–วิ่ง", "ผมเชื่อมหน้าเริ่มกิจกรรมกับมุมมองแผนที่ เพื่อให้เห็นตำแหน่งก่อนเลือกทางต่อ", "Open the walk and run map", "I linked the activity entry to a map so participants can see locations before moving on."],
+  ["walk-route", "เดินต่อจากแผนที่", "ภาพแสดงลำดับจากแผนที่ไปยังหน้าระหว่างทำกิจกรรมและหน้าสรุป", "Follow the route from the map", "This excerpt shows the progression from map to activity screens and a summary."],
+  ["alternate-route", "รองรับทางเลือกในกิจกรรม", "ผมแยกจุดตัดสินใจในแผนผัง เพื่อให้เห็นว่าหน้าจอไหนตามมาจากแต่ละเส้นทาง", "Handle alternate activity paths", "I mapped the branches so the team could see which screen follows each choice."],
+  ["check-in-cards", "การ์ดเช็กอินหลายแบบ", "ผมออกแบบการ์ดเช็กอินเป็นชุดเพื่อเปรียบเทียบสถานะต่าง ๆ โดยใช้รูปแบบเดียวกัน", "Check-in card variations", "I designed a set of check-in cards so different states could be compared within one pattern."],
+  ["bike-route", "เช็กอินสำหรับการปั่น", "ผมแยกชุดการ์ดของการปั่นออกจากการเดิน–วิ่ง เพื่อให้ทีมเห็นขั้นตอนของแต่ละกิจกรรม", "Cycling check-ins", "I mapped cycling check-in cards separately from walk/run to make the two activity flows explicit."],
+  ["check-in-followup", "หน้าที่ต่อจากการเช็กอิน", "ภาพนี้แสดงขั้นถัดไปในแผนผัง ตั้งแต่กลับมาเห็นแผนที่ไปจนถึงหน้าสรุป", "After check-in", "This excerpt shows the next screens in the design, including a return to the map and follow-up screens."],
+] as const;
+
+const secondary = [
+  ["character-setup", "เริ่มตั้งค่าตัวละคร", "ผมวางขั้นตอนสร้างตัวละครแยกจากเส้นทางทำกิจกรรม", "Set up a character", "I mapped avatar setup separately from the activity journey."],
+  ["wardrobe", "ลองแต่งตัวละคร", "แผนผังการแต่งตัวแยกหน้าพรีวิวจากตัวเลือกไอเทม เพื่อให้เห็นตัวละครและสิ่งที่เปลี่ยนได้", "Customize the character", "The wardrobe flow separates the avatar preview from the item choices."],
+  ["profile", "กลับมาดูโปรไฟล์", "แผนผังแสดงหน้าโปรไฟล์และหน้าถัดไปเป็นอีกเส้นทางหนึ่งนอกเหนือจากการเช็กอิน", "Return to the profile", "The profile and its follow-up screen sit on a separate path from check-ins."],
+  ["merchant-concept", "แนวคิดร้านค้าในระยะที่สอง", "ส่วนนี้เป็นแนวคิดในแผนผัง Phase 2 ไม่ใช่หลักฐานว่าเปิดบริการจริงแล้ว", "Phase-two merchant concept", "This part of the board is a Phase 2 concept, not evidence of a live feature."],
+] as const;
+
+type Screen = (typeof journey)[number] | (typeof secondary)[number];
+
+function ScreenGrid({ screens, locale }: { screens: readonly Screen[]; locale: Locale }) {
+  return (
+    <div className="mt-cluster grid auto-rows-fr gap-content md:grid-cols-2">
+      {screens.map(([image, titleTh, bodyTh, titleEn, bodyEn], i) => {
+        const th = locale === "th";
+        const title = th ? titleTh : titleEn;
+        const src = `/image/projects/ban-prong/${image}.webp`;
+        return (
+          <Card key={image} className="editorial-evidence min-w-0 overflow-hidden bg-card">
+            <figure className="flex h-full flex-col">
+              <div className="relative aspect-video bg-[#404040]">
+                <Image src={src} alt={title} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-contain p-control" />
+                <Button asChild variant="ghost" className="absolute inset-0 z-10 h-full w-full rounded-none p-0 hover:bg-transparent">
+                  <Link href={src} target="_blank" rel="noreferrer" aria-label={`${th ? "เปิดภาพขนาดเต็ม" : "Open full-size image"}: ${title}`} />
+                </Button>
+              </div>
+              <figcaption className="min-h-[15.5rem] flex-1 border-t border-border p-4 min-[380px]:min-h-[14.5rem] lg:min-h-[12.5rem] lg:p-component xl:min-h-[10.5rem]">
+                <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-control">
+                  <span aria-hidden="true" className="text-caption font-bold">{String(i + 1).padStart(2, "0")}</span>
+                  <h3 className="text-title-sm font-semibold">{title}</h3>
+                </div>
+                <p className="mt-control text-body-sm text-muted-foreground">{th ? bodyTh : bodyEn}</p>
+              </figcaption>
+            </figure>
+          </Card>
+        );
+      })}
+    </div>
+  );
+}
+
 const pageLabels = {
   th: {
     role: "บทบาท",
@@ -27,13 +78,12 @@ const pageLabels = {
     talk: "ส่งอีเมล",
     contact: "ติดต่อ",
     imageCaption: "หน้าจอเปิดประสบการณ์และระบบแต่งตัวละครของบ้านโปร่ง Walk Run Bike",
-    flowEyebrow: "หลักฐานกระบวนการ",
-    flowTitle: "ลำดับหน้าจอที่เชื่อมกิจกรรม ตัวละคร และรางวัล",
-    flowIntro: "User Flow ครอบคลุมตั้งแต่การเข้าสู่ระบบ การเลือกกิจกรรมและเส้นทาง การเช็กอิน ไปจนถึงการแต่งตัวละคร โปรไฟล์ และแนวคิดร้านค้าในระยะที่สอง",
-    flowCaptions: [
-      "ภาพรวมการเข้าสู่ระบบ ตัวละคร การแต่งตัว และแผนที่กิจกรรม",
-      "รายละเอียดการ์ดเช็กอิน การปั่นจักรยาน โปรไฟล์ และแนวคิดระยะที่สอง",
-    ],
+    flowEyebrow: "01 / เส้นทางผู้เข้าร่วม",
+    flowTitle: "เลือกกิจกรรม ดูแผนที่ และเช็กอิน",
+    flowIntro: "ภาพตัดจากแผนผังงานออกแบบเดิม ไม่ใช่ภาพจากระบบจริง กดรูปเพื่อขยาย",
+    secondaryEyebrow: "02 / ตัวละครและโปรไฟล์",
+    secondaryTitle: "สิ่งที่ผู้เล่นกลับมาทำได้นอกกิจกรรม",
+    secondaryIntro: "ดูส่วนตัวละครและโปรไฟล์ที่ผมออกแบบ พร้อมแนวคิดร้านค้าระยะที่สองที่แยกจากงานหลัก",
   },
   en: {
     role: "Role",
@@ -50,13 +100,12 @@ const pageLabels = {
     talk: "Send an email",
     contact: "Contact",
     imageCaption: "Experience entry and character-customization screens for Baan Prong Walk Run Bike.",
-    flowEyebrow: "Process evidence",
-    flowTitle: "A screen system connecting activities, characters, and rewards",
-    flowIntro: "The user flow covers sign-in, activity and route selection, check-ins, character customization, profile states, and the phase-two merchant concept.",
-    flowCaptions: [
-      "System overview covering entry, character setup, customization, and activity maps.",
-      "Check-in cards, cycling states, profile screens, and the phase-two concept in detail.",
-    ],
+    flowEyebrow: "01 / Participant journey",
+    flowTitle: "Choose an activity, find the route, and check in",
+    flowIntro: "Cropped excerpts from the original design board, not live product screenshots. Select an image to enlarge it.",
+    secondaryEyebrow: "02 / Characters and profile",
+    secondaryTitle: "What participants can return to between activities",
+    secondaryIntro: "See the avatar and profile design, plus a separately labeled phase-two merchant concept.",
   },
 } as const;
 
@@ -78,7 +127,7 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
         <div className="mx-auto max-w-portfolio">
         <OrvanteBreadcrumb locale={locale} current={project.title[locale]} />
           <div className="border-b border-border pb-content">
-            <Badge variant="eyebrow">02 / {t.eyebrow}</Badge>
+            <Badge variant="eyebrow">{t.eyebrow}</Badge>
           </div>
           <div className="grid gap-block pt-cluster xl:grid-cols-[minmax(0,1.2fr)_minmax(20rem,0.8fr)]">
             <div className="editorial-reveal">
@@ -95,7 +144,7 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
             </dl>
           </div>
           <PortfolioAnswerSummary project={project} locale={locale} />
-        <OrvanteCaseJumps locale={locale} links={[["case-summary-title", th ? "สรุป" : "Summary"], ["activity-flow", th ? "ลำดับการใช้งาน" : "Activity flow"], ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"]]} />
+        <OrvanteCaseJumps locale={locale} links={[["case-summary-title", th ? "สรุป" : "Summary"], ["activity-flow", th ? "ลำดับการใช้งาน" : "Activity flow"], ["ban-prong-secondary", th ? "ตัวละครและโปรไฟล์" : "Characters and profile"], ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"]]} />
         </div>
       </section>
 
@@ -154,38 +203,21 @@ export function BanProngCaseStudyPage({ study, locale, project }: { study: CaseS
         </div>
       </section>
 
-      <section className="border-t border-border px-page py-section-sm">
+      <section className="border-t border-border px-page py-section-sm" aria-labelledby="activity-flow">
         <div className="mx-auto max-w-portfolio">
-          <div className="grid gap-component md:grid-cols-[0.65fr_1.35fr] xl:grid-cols-[10rem_1fr]">
-            <Badge variant="eyebrow">{labels.flowEyebrow}</Badge>
-            <div>
-              <h2 id="activity-flow" className="max-w-[22ch] text-heading font-semibold xl:max-w-none">{labels.flowTitle}</h2>
-              <p className="mt-component max-w-3xl text-body-lg text-secondary-foreground">{labels.flowIntro}</p>
-            </div>
-          </div>
-          <div className="mt-block grid gap-component lg:grid-cols-2">
-            {[
-              "/image/projects/ban-prong-user-flow-overview.png",
-              "/image/projects/ban-prong-user-flow-detail.png",
-            ].map((src, index) => (
-              <Card className="overflow-hidden bg-card" key={src}>
-                <figure>
-                  <div className="relative aspect-[4/3] bg-secondary">
-                    <Image
-                      alt={labels.flowCaptions[index]}
-                      className="object-contain"
-                      fill
-                      sizes="(max-width: 1023px) 100vw, 50vw"
-                      src={src}
-                    />
-                  </div>
-                  <figcaption className="border-t border-border p-component text-body-sm text-muted-foreground">
-                    {labels.flowCaptions[index]}
-                  </figcaption>
-                </figure>
-              </Card>
-            ))}
-          </div>
+          <Badge variant="eyebrow">{labels.flowEyebrow}</Badge>
+          <h2 id="activity-flow" className="mt-content scroll-mt-28 text-heading font-semibold">{labels.flowTitle}</h2>
+          <p className="mt-control max-w-3xl text-body-sm text-muted-foreground">{labels.flowIntro}</p>
+          <ScreenGrid screens={journey} locale={locale} />
+        </div>
+      </section>
+
+      <section className="border-t border-border px-page py-section-sm" aria-labelledby="ban-prong-secondary">
+        <div className="mx-auto max-w-portfolio">
+          <Badge variant="eyebrow">{labels.secondaryEyebrow}</Badge>
+          <h2 id="ban-prong-secondary" className="mt-content scroll-mt-28 text-heading font-semibold">{labels.secondaryTitle}</h2>
+          <p className="mt-control max-w-3xl text-body-sm text-muted-foreground">{labels.secondaryIntro}</p>
+          <ScreenGrid screens={secondary} locale={locale} />
         </div>
       </section>
 

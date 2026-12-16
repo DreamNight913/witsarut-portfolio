@@ -49,6 +49,11 @@ const variations = [
     th: ["หน้ารายละเอียดโหวตบนเดสก์ท็อปและมือถือ", "หน้าจอเดียวกันจัดภาพและรายละเอียดต่างกันตามพื้นที่ แต่ยังเห็นปุ่มลงคะแนนชัดเจนทั้งสองขนาดจอ"],
     en: ["Ballot details on desktop and mobile", "The same ballot adapts its image and details to the available space while keeping the voting action easy to locate."],
   },
+  {
+    id: "mevote-queue", image: "queue",
+    th: ["เห็นลำดับคิวก่อนดำเนินการต่อ", "หน้ารอแสดงลำดับและเวลารอโดยประมาณ ให้ผู้ใช้ตัดสินใจว่าจะรอหรือยกเลิก"],
+    en: ["See your place in the queue", "The waiting screen shows queue position and estimated wait so voters can decide whether to stay or cancel."],
+  },
 ] as const;
 
 const admin = [
@@ -61,6 +66,16 @@ const admin = [
     id: "mevote-admin-overview", image: "admin-overview",
     th: ["แดชบอร์ดภาพรวม", "วางตัวเลขภาพรวมไว้ด้านบน และแยกกราฟแนวโน้มไว้ให้ไล่อ่านต่อ"],
     en: ["Overview dashboard", "Summary figures appear at the top, with trend charts below."],
+  },
+  {
+    id: "mevote-admin-results-list", image: "admin-results-list",
+    th: ["ค้นหาผลโหวต", "ค้นหาหรือกรองรายการก่อนเปิดผลรายโหวต"],
+    en: ["Find voting results", "Search or filter published ballots before opening an individual result."],
+  },
+  {
+    id: "mevote-admin-results-detail", image: "admin-results-detail",
+    th: ["รายละเอียดผลรายโหวต", "แยกหน้ารายละเอียดจากแดชบอร์ดผล และมีทางเลือกดาวน์โหลดรายงาน"],
+    en: ["Ballot result details", "Review ballot settings, switch to the results dashboard, or download the report."],
   },
 ] as const;
 
@@ -147,7 +162,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
       <div className="mx-auto max-w-portfolio">
         <Badge variant="eyebrow">{th ? "02 / ฝั่งผู้ดูแล" : "02 / Administrator experience"}</Badge>
         <h2 id="mevote-backoffice" className="mt-content scroll-mt-28 text-heading font-semibold">{th ? "หน้าจอสำหรับผู้ดูแลการโหวต" : "Voting administration screens"}</h2>
-        <p className="mt-control text-body-sm text-muted-foreground">{th ? "คัดเฉพาะสองหน้าหลัก ปิดชื่อรายการและส่วนบัญชี ตัวเลขเป็นข้อมูลตัวอย่าง" : "Two core screens only. Campaign names and account areas are withheld; figures are illustrative."}</p>
+        <p className="mt-control text-body-sm text-muted-foreground">{th ? "คัดหน้าจอหลักจาก Figma ปิดชื่อรายการและส่วนบัญชี ตัวเลขเป็นข้อมูลตัวอย่าง" : "Selected Figma screens. Campaign names and account areas are withheld; figures are illustrative."}</p>
         <div className={screenGridClass} data-mevote-admin-grid>
           {admin.map((stage, i) => (
             <ScreenSection key={stage.id} id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
