@@ -987,13 +987,14 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
 #home.orvante-home .orvante-bio>p+p{margin-top:8px}
 #home.orvante-home .orvante-bio .orvante-button{margin-top:18px;background:#713c2b;color:#fff;min-height:44px;border-radius:999px}
 #home.orvante-home .orvante-photo{grid-area:photo;z-index:0;align-self:stretch;height:clamp(370px,39vw,570px);margin:0;overflow:hidden;border-radius:clamp(18px,2.5vw,36px);filter:none;mask:none;transform:none;background:#d9b498}
-#home.orvante-home .orvante-photo img{object-fit:cover;object-position:50% 38%}
+#home.orvante-home .orvante-photo img{object-fit:cover!important;object-position:50% 38%!important;padding:0}
 @media(prefers-reduced-motion:no-preference){
   #home.orvante-home .orvante-photo img{transition:transform .5s ease}
   #home.orvante-home .orvante-photo:hover img{transform:scale(1.025)}
 }
-#home.orvante-home .orvante-portrait-caption{grid-area:caption;display:flex;justify-content:space-between;gap:12px;transform:none;margin:11px 0 0;color:#5e4f46;font-size:12px}
-#home.orvante-home .orvante-disciplines{grid-area:skills;display:flex;flex-wrap:wrap;gap:8px;align-self:center;margin:16px 0 0;transform:none}
+#home.orvante-home .orvante-portrait-caption{grid-area:caption;display:flex;justify-content:space-between;gap:12px;transform:none;margin:11px 0 0;color:#5e4f46;font-size:12px;text-shadow:none}
+#home.orvante-home .orvante-portrait-caption>span:first-child{background:none;border:0;padding:0}
+#home.orvante-home .orvante-disciplines{grid-area:skills;display:flex;flex-wrap:wrap;gap:8px;align-self:center;margin:16px 0 0;transform:none;text-shadow:none;justify-content:flex-start}
 #home.orvante-home .orvante-disciplines span{border:1px solid #cab1a0;border-radius:999px;padding:5px 11px;color:#634f45;font-size:12px;white-space:nowrap}
 #home.orvante-home .orvante-plate{display:none}
 #home.orvante-home .orvante-preview{
@@ -1006,7 +1007,7 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
 #home.orvante-home .orvante-preview-feed{display:grid;grid-template-columns:68px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:11px;position:relative;inset:auto;width:auto;height:auto;min-height:80px;border:0;border-radius:13px;padding:7px 9px;background:#f4ebe2;color:#241e1a;text-align:left}
 #home.orvante-home .orvante-preview-feed>img{grid-area:1/1/3/2;position:static!important;width:68px!important;height:62px!important;align-self:center;border-radius:8px;object-fit:cover;filter:none;opacity:1}
 #home.orvante-home .orvante-preview-feed>span{position:static;align-self:end;color:#713c2b;font-size:10px;letter-spacing:.08em}
-#home.orvante-home .orvante-preview-feed>strong{position:static;color:#241e1a;align-self:start;font-size:15px;line-height:1.2;overflow-wrap:anywhere}
+#home.orvante-home .orvante-preview-feed>strong{position:static;color:#241e1a;align-self:start;font-size:15px;line-height:1.2;overflow-wrap:anywhere;text-align:start}
 #home.orvante-home .orvante-preview-feed::before,#home.orvante-home .orvante-preview-feed::after{content:none}
 @media(max-width:760px){
   #home.orvante-home .orvante-board{grid-template-columns:minmax(0,1fr);grid-template-areas:"nav" "status" "title" "bio" "photo" "caption" "skills" "work";grid-template-rows:none}
@@ -1017,7 +1018,7 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
   #home.orvante-home[data-locale=th] .orvante-hero-title h1{font-size:clamp(31px,8vw,54px)}
   #home.orvante-home .orvante-bio{margin:16px 0 22px}
   #home.orvante-home .orvante-photo{height:auto;aspect-ratio:1.12}
-  #home.orvante-home .orvante-photo img{object-position:50% 31%}
+  #home.orvante-home .orvante-photo img{object-position:50% 31%!important}
   #home.orvante-home .orvante-preview{grid-template-columns:1fr 1fr}
   #home.orvante-home .orvante-preview-index{grid-column:1/-1;padding:6px 8px}
   #home.orvante-home .orvante-preview-feed{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto;gap:4px}
