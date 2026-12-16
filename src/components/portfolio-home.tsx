@@ -51,7 +51,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
     <main className="orvante orvante-home" data-locale={locale} id="home">
       <OrvanteMotion />
       <OrvanteHeroFrame locale={locale} colorMedia
-        media={{ src: "/image/profile-portrait.png", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: t.where, caption: t.name }}
+        media={{ src: "/image/witsarut-portrait-cutout.webp", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: t.where, caption: t.name }}
         title={t.semanticTitle} titleLines={t.title} plate="WITSARUT"
         location={t.where} kicker={t.name} intro={t.intro} cta={{ href: "#contact", label: t.reach }} disciplines={t.disciplines}
       >
