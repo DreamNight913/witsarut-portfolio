@@ -1001,7 +1001,7 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
   grid-area:work;display:grid;grid-template-columns:minmax(150px,.8fr) repeat(2,minmax(0,1fr));gap:10px;
   margin:clamp(24px,3vw,42px) 0 0;padding:10px;background:#fff8f1;border:1px solid #ddccbe;border-radius:20px;height:auto;
 }
-#home.orvante-home .orvante-preview-index{position:static;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10px 14px;font-size:13px;line-height:1.2;color:#5e4f46}
+#home.orvante-home .orvante-preview-index{position:static;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;padding:10px 14px;font-size:13px;line-height:1.2;color:#5e4f46;background:#eee1d5;border-radius:13px}
 #home.orvante-home .orvante-preview-index>strong{line-height:1.08;font-size:30px;color:#713c2b}
 #home.orvante-home .orvante-preview-index a{margin-top:8px;color:#713c2b;font-weight:650}
 #home.orvante-home .orvante-preview-feed{display:grid;grid-template-columns:68px minmax(0,1fr);grid-template-rows:1fr 1fr;column-gap:11px;position:relative;inset:auto;width:auto;height:auto;min-height:80px;border:0;border-radius:13px;padding:7px 9px;background:#f4ebe2;color:#241e1a;text-align:left}
