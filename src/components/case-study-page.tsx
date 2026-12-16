@@ -1,6 +1,5 @@
 import { OrvanteInnerHero } from "@/components/orvante-inner-hero";
 import { OrvanteBreadcrumb, OrvanteCaseJumps, OrvanteNextCase } from "@/components/orvante-page-navigation";
-import { PortfolioAnswerSummary } from "@/components/portfolio-answer-summary";
 import type { PortfolioProject } from "@/lib/portfolio-projects";
 import Image from "next/image";
 import Link from "next/link";
@@ -14,30 +13,30 @@ import { localizedPath, type Locale } from "@/lib/portfolio-locale";
 const stages = [
   {
     id: "mevote-discover", image: "discover",
-    th: ["ดูรายการและอ่านกติกา", "จากรายการโหวต ผู้ใช้เปิดดูเงื่อนไขของแต่ละรายการก่อนเริ่มเลือก", "ลองให้คนที่ไม่เคยใช้หาเงื่อนไขโดยไม่ต้องมีคนบอก"],
-    en: ["Find a vote and read its rules", "Open a ballot from the list to see its rules before making a choice.", "Can a first-time voter find the rules without help?"],
+    th: ["ดูรายการและอ่านกติกา", "เปิดรายละเอียดจากรายการเพื่ออ่านกติกาก่อนลงคะแนน", "ลองให้คนที่ไม่เคยใช้หาเงื่อนไขโดยไม่ต้องมีคนบอก"],
+    en: ["Find a vote and read its rules", "Open the ballot details to read the rules before voting.", "Can a first-time voter find the rules without help?"],
   },
   {
     id: "voting-design-decision", image: "vote",
-    th: ["เลือกคำตอบ แล้วยืนยัน", "ตัวอย่างนี้ระบุว่าเลือกได้หนึ่งข้อ และแสดงคำตอบที่เลือกอีกครั้งก่อนส่ง", "ดูว่าคนแยกได้ไหมว่าตอนนี้แค่เลือกไว้หรือส่งคะแนนแล้ว"],
-    en: ["Select, then confirm", "This single-choice ballot states the limit and shows the selected option again before submission.", "Do voters know whether they have selected a choice or submitted it?"],
+    th: ["เลือกคำตอบ แล้วยืนยัน", "บอกว่าเลือกได้หนึ่งข้อ แล้วให้ตรวจคำตอบอีกครั้งก่อนส่ง", "ดูว่าคนแยกได้ไหมว่าตอนนี้แค่เลือกไว้หรือส่งคะแนนแล้ว"],
+    en: ["Select, then confirm", "Show the one-choice limit and let voters review their answer before sending it.", "Do voters know whether they have selected a choice or submitted it?"],
   },
   {
     id: "mevote-status", image: "states",
-    th: ["รู้ว่าโหวตสำเร็จเมื่อไร", "หน้าจอแยกช่วงรอระบบออกจากสถานะส่งสำเร็จ ไม่ต้องเดาจากการที่ปุ่มเปลี่ยน", "ลองกับเครือข่ายช้า แล้วดูว่าคนรู้ไหมว่าควรรอหรือทำอะไรต่อ"],
+    th: ["รู้ว่าโหวตสำเร็จเมื่อไร", "แยกหน้ากำลังส่งกับหน้าส่งสำเร็จ ให้รู้ว่าควรรอหรือไปต่อ", "ลองกับเครือข่ายช้า แล้วดูว่าคนรู้ไหมว่าควรรอหรือทำอะไรต่อ"],
     en: ["Know when the vote went through", "Separate processing and success states tell voters whether to wait or move on.", "On a slow connection, do people know what to do next?"],
   },
   {
     id: "mevote-results", image: "results",
-    th: ["อ่านผลคะแนน", "จัดอันดับและสัดส่วนการโหวตให้อ่านคู่กัน ตัวเลขในภาพเป็นตัวอย่างจาก Figma", "ให้คนลองชี้ว่าอะไรคืออันดับ อะไรคือสัดส่วนของคะแนน"],
-    en: ["Read the results", "Rank and vote share sit together for comparison. The figures are Figma examples.", "Can viewers tell rank and vote share apart?"],
+    th: ["อ่านผลคะแนน", "วางอันดับกับสัดส่วนคะแนนไว้ด้วยกันให้อ่านเทียบได้", "ให้คนลองชี้ว่าอะไรคืออันดับ อะไรคือสัดส่วนของคะแนน"],
+    en: ["Read the results", "Place rank and vote share together for easy comparison.", "Can viewers tell rank and vote share apart?"],
   },
 ] as const;
 
 const admin = [
   {
     id: "mevote-admin-list", image: "admin-list",
-    th: ["รายการจัดการโหวต", "ค้นหาและดูสถานะได้จากรายการ ไม่ต้องเปิดทีละโหวต"],
+    th: ["รายการจัดการโหวต", "ค้นหาและเช็กสถานะได้จากรายการ ไม่ต้องเปิดทีละโหวต"],
     en: ["Campaign list", "Find a vote and check its status without opening campaigns one by one."],
   },
   {
@@ -47,8 +46,8 @@ const admin = [
   },
 ] as const;
 
-function ScreenSection({ id, number, image, title, caption, nextCheck, locale }: {
-  id: string; number: string; image: string; title: string; caption: string; nextCheck?: string; locale: Locale;
+function ScreenSection({ id, number, image, title, caption, locale }: {
+  id: string; number: string; image: string; title: string; caption: string; locale: Locale;
 }) {
   const src = `/image/projects/mevote-figma-${image}.webp`;
   const th = locale === "th";
@@ -66,7 +65,6 @@ function ScreenSection({ id, number, image, title, caption, nextCheck, locale }:
           <div>
             <h3 className="text-title-sm font-semibold">{title}</h3>
             <p className="mt-control text-body-sm text-muted-foreground">{caption}</p>
-            {nextCheck && <p className="mt-content text-body-sm text-muted-foreground"><strong className="text-foreground">{th ? "สิ่งที่ควรทดสอบ: " : "What to test: "}</strong>{nextCheck}</p>}
           </div>
         </figcaption>
       </figure>
@@ -85,10 +83,21 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
     <div className="orvante-content-block px-page pt-section-sm">
       <div className="mx-auto max-w-portfolio">
         <OrvanteBreadcrumb locale={locale} current={project.title[locale]} />
+        <h2 id="case-summary-title" className="sr-only">{th ? "บทบาทและสถานะโครงการ" : "My role and project status"}</h2>
+        <dl className="mt-content grid gap-content border-y border-border py-content sm:grid-cols-2">
+          <div>
+            <dt className="text-caption font-semibold">{th ? "ส่วนที่ผมทำ" : "My contribution"}</dt>
+            <dd className="mt-control text-body-sm text-muted-foreground">{th ? "วางลำดับหน้าจอ ทำ Wireframe และออกแบบ UI ฝั่งผู้ลงคะแนนกับผู้ดูแล" : "Mapped flows, wireframed, and designed the voter and admin interfaces."}</dd>
+          </div>
+          <div>
+            <dt className="text-caption font-semibold">{th ? "สถานะล่าสุดที่ยืนยันได้" : "Last verified status"}</dt>
+            <dd className="mt-control text-body-sm text-muted-foreground">{th ? "พัฒนาเสร็จแล้ว อยู่ช่วงทดสอบก่อนเปิดใช้ ยังไม่มีผลหลังเปิดใช้" : "Development complete; in pre-launch testing. No post-launch results yet."}</dd>
+          </div>
+        </dl>
         <OrvanteCaseJumps locale={locale} links={[
           ["mevote-moment", th ? "หน้าจอผู้ลงคะแนน" : "Voter screens"],
           ["mevote-backoffice", "Backoffice"],
-          ["case-summary-title", th ? "บทบาทและสิ่งที่ส่งมอบ" : "Role and deliverables"],
+          ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"],
         ]} />
       </div>
     </div>
@@ -97,12 +106,18 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
       <div className="mx-auto max-w-portfolio">
         <Badge variant="eyebrow">{th ? "01 / ฝั่งผู้ลงคะแนน" : "01 / Voter experience"}</Badge>
         <h2 id="mevote-moment" className="mt-content text-heading font-semibold">{th ? "จากรายการโหวตถึงผลคะแนน" : "From ballot list to results"}</h2>
-        <p id="mevote-ux-review" className="mt-control scroll-mt-28 text-body-sm text-muted-foreground">{th ? "ภาพจากแบบ Figma พร้อมจุดที่ควรทดสอบต่อ กดที่ภาพเพื่อดูขนาดเต็ม" : "Figma screens with suggested usability checks. Select an image to open it full-size."}</p>
+        <p className="mt-control text-body-sm text-muted-foreground">{th ? "ภาพจาก Figma: ตัวอย่างโหวตแบบเลือกหนึ่งข้อ ตัวเลขไม่ใช่ผลจริง กดภาพเพื่อขยาย" : "Figma example of a single-choice vote. Figures are illustrative. Select an image to enlarge it."}</p>
         <div className="mt-cluster grid gap-content md:grid-cols-2">
           {stages.map((stage, i) => (
-            <ScreenSection key={stage.id} id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} nextCheck={stage[locale][2]} locale={locale} />
+            <ScreenSection key={stage.id} id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
           ))}
         </div>
+        <details id="mevote-ux-review" className="mt-component scroll-mt-28 border-y border-border py-content">
+          <summary className="cursor-pointer text-body-sm font-semibold">{th ? "ดูประเด็นที่ควรทดสอบกับผู้ใช้" : "See suggested usability checks"}</summary>
+          <ul className="mt-content list-disc space-y-control pl-component text-body-sm text-muted-foreground">
+            {stages.map((stage) => <li key={stage.id}>{stage[locale][2]}</li>)}
+          </ul>
+        </details>
       </div>
     </section>
 
@@ -121,8 +136,8 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
 
     <div id="case-outcome" className="orvante-content-block scroll-mt-28 border-t border-border px-page py-section-sm">
       <div className="mx-auto max-w-portfolio">
-        <p className="text-body-sm text-muted-foreground">{th ? "ออกแบบร่วมกับ BA และ PM · รีวิวกับผู้เชี่ยวชาญด้าน UX" : "Designed with the BA and PM · Reviewed with a UX specialist"}</p>
-        <PortfolioAnswerSummary project={project} locale={locale} />
+        <h2 className="text-title-sm font-semibold">{th ? "สิ่งที่ส่งมอบ" : "Deliverables"}</h2>
+        <p className="mt-control max-w-3xl text-body-sm text-muted-foreground">{th ? "Screen Flow, Wireframe และแบบหน้าจอสำหรับทีมพัฒนา ครอบคลุมแบบเลือกหนึ่งข้อ หลายข้อ จัดอันดับ และการโหวตสาธารณะหรือส่วนตัว" : "Screen flows, wireframes, and UI designs for development, covering single-choice, multiple-choice, ranked, public, and private voting."}</p>
       </div>
     </div>
 
