@@ -124,12 +124,26 @@ const projects: readonly PortfolioProject[] = [
     updatedAt: "2026-12-16",
     published: true,
   },
+  {
+    slug: "emr",
+    title: {"th": "ระบบเวชระเบียนอิเล็กทรอนิกส์", "en": "Electronic Medical Records"},
+    category: {"th": "เวชระเบียนและการจัดการเอกสาร", "en": "Medical records and document workflows"},
+    summary: {"th": "กรณีศึกษาการจัดหมวดและลำดับหน้าจอ EMR ให้บุคลากรเริ่มจากเอกสารที่ต้องใช้และสลับระหว่างงานแพทย์กับงานพยาบาลได้ชัดเจน", "en": "A case study in organizing an EMR so staff can start with the document they need and navigate between medical and nursing sections."},
+    role: {"th": "กรณีศึกษานี้นำเสนอการค้นเอกสาร ตัวกรอง และทางเข้าจัดการผู้ใช้จากแบบ iPad และเว็บ", "en": "This case study covers document discovery, filters, and access-management entry points from the iPad and web designs."},
+    outcome: {"th": "แสดงเฉพาะส่วนติดต่อจาก Figma ไม่แสดงข้อมูลผู้ป่วย ผลตรวจ หรือบันทึกการรักษารายบุคคล", "en": "Shows Figma interface excerpts only, with no patient details, examination results, or individual care notes."},
+    deliverable: {"th": "แบบหน้าจอและเมนูสำหรับจัดหมวด ค้นเอกสาร กรองตามวัน และทางเข้าจัดการผู้ใช้", "en": "Screen and navigation designs for document categories, search, date filtering, and staff entry points."},
+    image: "/image/projects/emr/hero.webp",
+    imageAlt: {"th": "เมนูเวชระเบียน EMR และตัวอย่างรายการแบบฟอร์มฝั่งแพทย์", "en": "EMR navigation with an example medical forms menu"},
+    socialImage: "/social/emr.jpg",
+    updatedAt: "2026-12-16",
+    published: true,
+  },
 ];
 
 export const MAX_FEATURED_PROJECTS = 4;
 
 const reservedSlugs = new Set(["en", "th", "work", "others", "hospital"]);
-export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm", "ubon-zoo", "olympus", "gold-shop", "queue-management"] as const;
+export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm", "ubon-zoo", "olympus", "gold-shop", "queue-management", "emr"] as const;
 
 function validateProjects() {
   const seen = new Set<string>();

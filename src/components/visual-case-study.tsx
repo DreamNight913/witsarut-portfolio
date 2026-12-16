@@ -29,7 +29,7 @@ function ScreenGrid({ screens, locale, slug }: { screens: readonly Screen[]; loc
                   <Link href={src} target="_blank" rel="noreferrer" aria-label={`${locale === "th" ? "เปิดภาพขนาดเต็ม" : "Open full-size image"}: ${title}`} />
                 </Button>
               </div>
-              <figcaption className={`border-t border-border p-4 min-[380px]:min-h-[14.5rem] lg:min-h-[12.5rem] lg:p-component xl:min-h-[10.5rem] ${slug === "queue-management" ? "min-h-[16.75rem]" : "min-h-[15.5rem]"}`}>
+              <figcaption className={`border-t border-border p-4 min-[380px]:min-h-[14.5rem] lg:min-h-[12.5rem] lg:p-component xl:min-h-[10.5rem] ${(slug === "queue-management" || slug === "emr") ? "min-h-[16.75rem]" : "min-h-[15.5rem]"}`}>
                 <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-control">
                   <span aria-hidden="true" className="text-caption font-bold">{String(i + 1).padStart(2, "0")}</span>
                   <h3 className="text-title-sm font-semibold">{title}</h3>

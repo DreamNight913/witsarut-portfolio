@@ -662,5 +662,171 @@ export const visualCaseCopy = {
         }
       ]
     ]
+  },
+  "emr": {
+    "purpose": {
+      "th": "หาเอกสารที่ต้องใช้โดยไม่ต้องไล่เปิดทีละหมวด",
+      "en": "Help staff find the right record or form"
+    },
+    "labels": [
+      [
+        {
+          "th": "การค้นหาเวชระเบียน",
+          "en": "Finding records"
+        },
+        {
+          "th": "จากหมวดเวชระเบียนถึงแบบฟอร์มที่ต้องใช้",
+          "en": "From the record workspace to the right form"
+        }
+      ],
+      [
+        {
+          "th": "งานสนับสนุนของทีม",
+          "en": "Staff workflows"
+        },
+        {
+          "th": "งานเอกสาร สิทธิ์ และการเข้าถึง",
+          "en": "Document workflows and access"
+        }
+      ]
+    ],
+    "sections": [
+      [
+        {
+          "image": "services",
+          "th": [
+            "สลับหมวดข้อมูลในเวชระเบียน",
+            "รวมทางไปสรุป บันทึกแพทย์ บันทึกพยาบาล และเอกสารสแกนไว้ในแนวนำทางเดียว"
+          ],
+          "en": [
+            "Switch between record sections",
+            "A shared navigation row brings summaries, medical notes, nursing records, and scanned documents together."
+          ]
+        },
+        {
+          "image": "document-types",
+          "th": [
+            "เลือกประเภทเอกสารก่อน",
+            "แยกหมวดตามหน้าที่ของเอกสาร เพื่อเริ่มค้นจากกลุ่มที่เกี่ยวข้อง"
+          ],
+          "en": [
+            "Start with a document category",
+            "Group document types by purpose so staff can narrow the search first."
+          ]
+        },
+        {
+          "image": "document-search",
+          "th": [
+            "ค้นเอกสารจากคำที่จำได้",
+            "วางช่องค้นหาไว้เหนือผล และแสดงหมวดของผลที่พบเพื่อช่วยแยกบริบท"
+          ],
+          "en": [
+            "Search by a remembered term",
+            "Keep search above the results and display the parent category to clarify context."
+          ]
+        },
+        {
+          "image": "clinical-menu",
+          "th": [
+            "เลือกเอกสารฝั่งแพทย์",
+            "แสดงชื่อแบบฟอร์มตามภาษาในงาน เช่น บันทึกรับเข้า บันทึกความคืบหน้า และใบส่งปรึกษา"
+          ],
+          "en": [
+            "Find a medical form",
+            "Use familiar names for admission, progress, and consultation records."
+          ]
+        },
+        {
+          "image": "nursing-menu",
+          "th": [
+            "เลือกเอกสารตามงานพยาบาล",
+            "จัดเมนูให้แยกระหว่างแบบประเมิน บันทึกพยาบาล และการติดตามสารน้ำ"
+          ],
+          "en": [
+            "Find a nursing form",
+            "Distinguish assessments, nursing notes, and fluid-balance records in the menu."
+          ]
+        },
+        {
+          "image": "transfer-menu",
+          "th": [
+            "แยกแบบฟอร์มส่งต่อในโรงพยาบาล",
+            "ทำให้แบบฟอร์มส่งต่ออยู่ในหมวดของตัวเอง ไม่ปะปนกับบันทึกตรวจ"
+          ],
+          "en": [
+            "Find the internal transfer form",
+            "Give internal transfers a separate document path rather than mixing them with examination notes."
+          ]
+        },
+        {
+          "image": "lab-categories",
+          "th": [
+            "กรองหมวดแล็บโดยไม่เปิดผลตรวจ",
+            "ใช้สถานะที่เลือกให้เห็นว่ารายการกำลังกรองตามหมวดใด ภาพนี้แสดงเฉพาะตัวกรอง"
+          ],
+          "en": [
+            "Filter laboratory categories",
+            "Show which category is selected. This excerpt shows the filters only, not patient results."
+          ]
+        },
+        {
+          "image": "date-filter",
+          "th": [
+            "กรองตามวันที่และเวลา",
+            "แยกตัวเลือกวันที่อย่างเดียวออกจากกรณีที่ต้องกำหนดเวลาด้วย"
+          ],
+          "en": [
+            "Filter by date and time",
+            "Use a date-only picker where appropriate and add a time control only when needed."
+          ]
+        }
+      ],
+      [
+        {
+          "image": "team-access",
+          "th": [
+            "ทางเข้าจัดการกลุ่มผู้ใช้",
+            "แยกการจัดการกลุ่มผู้ใช้จากงานอ่านเวชระเบียน ภาพแสดงการ์ดทางเข้า ไม่แสดงบัญชี"
+          ],
+          "en": [
+            "Open user-group management",
+            "Give group management its own entry point, without showing any accounts."
+          ]
+        },
+        {
+          "image": "document-log",
+          "th": [
+            "ทางเข้าประวัติเอกสาร",
+            "แยกทางเข้า Log Document สำหรับการย้อนดูประวัติ ไม่เปิดข้อมูลในบันทึกจริง"
+          ],
+          "en": [
+            "Open the document log",
+            "Give document history its own entry point without showing any actual log entries."
+          ]
+        },
+        {
+          "image": "discharge-workstream",
+          "th": [
+            "แยกงานเตรียมจำหน่ายผู้ป่วย",
+            "แถบเมนูแยกแผนจำหน่าย การให้คำแนะนำ และสรุปการจำหน่าย ภาพแสดงเฉพาะเมนู"
+          ],
+          "en": [
+            "Separate discharge tasks",
+            "Use separate tabs for discharge planning, teaching, and summary. Only the navigation is shown."
+          ]
+        },
+        {
+          "image": "account-recovery",
+          "th": [
+            "กู้การเข้าถึงเมื่อจำรหัสไม่ได้",
+            "ฟอร์มขอรีเซ็ตรหัสผ่านแยกจากงานเวชระเบียนและขอเพียงอีเมล"
+          ],
+          "en": [
+            "Recover account access",
+            "Use a separate password-reset dialog with a single email field."
+          ]
+        }
+      ]
+    ]
   }
 } as const;
