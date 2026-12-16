@@ -1230,3 +1230,6 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
   .orvante .orvante-top .orvante-nav>a{padding-inline:6px}
   .orvante .orvante-language{padding-inline:6px}
 }
+
+.orvante .orvante-resume-download{min-height:44px;display:inline-flex;align-items:center;gap:.4em;white-space:normal}
+.orvante .orvante-resume-download:focus-visible{outline:2px solid currentColor;outline-offset:4px}

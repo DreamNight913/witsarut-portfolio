@@ -28,6 +28,7 @@ export function PortfolioContact({ locale, invitation }: { locale: Locale; invit
         <NavigationLink href="https://www.linkedin.com/in/witsarut-pawanna-92153031a/" target="_blank" rel="noreferrer" className="studio-external-link">LinkedIn <ArrowUpRight className="size-icon" aria-hidden="true" /></NavigationLink>
       </div>
       <div className="mt-content flex flex-wrap items-center gap-content">
+        <NavigationLink asChild className="studio-external-link orvante-resume-download"><a href={`/resume/Witsarut-Pawanna-Resume-${th ? "TH" : "EN"}.pdf`} download>{th ? "ดาวน์โหลดเรซูเม่ (PDF)" : "Download résumé (PDF)"} <ArrowUpRight className="size-icon" aria-hidden="true" /></a></NavigationLink>
         <NavigationLink href={`mailto:${PORTFOLIO_EMAIL}`} className="studio-email-address">{PORTFOLIO_EMAIL}</NavigationLink>
         <Button type="button" variant="outline" size="sm" onClick={copyEmail}>{th ? "คัดลอกอีเมล" : "Copy email"}</Button>
       </div>

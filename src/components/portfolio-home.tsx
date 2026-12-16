@@ -53,7 +53,7 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
       <OrvanteHeroFrame locale={locale} colorMedia
         media={{ src: "/image/witsarut-portrait-cutout.webp", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: t.where, caption: t.name }}
         title={t.semanticTitle} titleLines={t.title}
-        location={t.where} kicker={t.name} personName={t.name} intro={t.intro} cta={{ href: path("/work"), label: t.view }} secondaryCta={{ href: "#contact", label: t.reach }}
+        location={t.where} kicker={t.name} personName={t.name} intro={t.intro} cta={{ href: path("/work"), label: t.view }} secondaryCta={{ href: "#contact", label: t.reach }} resumeDownload={{ href: `/resume/Witsarut-Pawanna-Resume-${thai ? "TH" : "EN"}.pdf`, label: thai ? "ดาวน์โหลดเรซูเม่ (PDF)" : "Download résumé (PDF)" }}
       >
           <div className="orvante-preview" data-enter>
             <div className="orvante-preview-index">

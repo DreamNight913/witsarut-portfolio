@@ -10,7 +10,7 @@ type CTA = { href: string; label: string };
 
 export function OrvanteHeroFrame({
   locale, route = "/", current = "home", media, title, searchFocus, titleLines, edition,
-  location, kicker, intro, cta, children, colorMedia = false, personName, secondaryCta, compact = false,
+  location, kicker, intro, cta, children, colorMedia = false, personName, secondaryCta, resumeDownload, compact = false,
 }: {
   locale: Locale;
   route?: string;
@@ -28,6 +28,7 @@ export function OrvanteHeroFrame({
   colorMedia?: boolean;
   personName?: string;
   secondaryCta?: CTA;
+  resumeDownload?: CTA;
   compact?: boolean;
 }) {
   const th = locale === "th";
@@ -64,7 +65,8 @@ export function OrvanteHeroFrame({
           {!personName ? <p className="orvante-kicker">● &nbsp; ({kicker})</p> : null}
           <p>{intro}</p>
           <div className="orvante-hero-actions"><NavigationLink asChild className="orvante-button"><Link href={cta.href}>{cta.label}<ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
-          {secondaryCta ? <NavigationLink asChild className="orvante-secondary-cta"><Link href={secondaryCta.href}>{secondaryCta.label}</Link></NavigationLink> : null}</div>
+          {secondaryCta ? <NavigationLink asChild className="orvante-secondary-cta"><Link href={secondaryCta.href}>{secondaryCta.label}</Link></NavigationLink> : null}
+          {resumeDownload ? <NavigationLink asChild className="orvante-secondary-cta orvante-resume-download"><a href={resumeDownload.href} download>{resumeDownload.label}</a></NavigationLink> : null}</div>
         </div>
         {children}
         </>}
