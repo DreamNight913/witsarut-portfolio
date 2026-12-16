@@ -10,7 +10,7 @@ type CTA = { href: string; label: string };
 
 export function OrvanteHeroFrame({
   locale, route = "/", current = "home", media, title, searchFocus, titleLines, edition,
-  location, kicker, intro, cta, children, colorMedia = false, personName, secondaryCta, resumeDownload, compact = false,
+  location, kicker, intro, cta, children, colorMedia = false, personName, secondaryCta, resumeDownload, compact = false, projectBrief,
 }: {
   locale: Locale;
   route?: string;
@@ -30,6 +30,7 @@ export function OrvanteHeroFrame({
   secondaryCta?: CTA;
   resumeDownload?: CTA;
   compact?: boolean;
+  projectBrief?: { purpose: string; role: string };
 }) {
   const th = locale === "th";
   const path = (value: string) => localizedPath(locale, value);
@@ -37,7 +38,7 @@ export function OrvanteHeroFrame({
   const work = th ? "ผลงาน" : "Work";
   const contact = th ? "ติดต่องาน" : "Contact";
   return (
-    <section className={compact ? "orvante-hero orvante-hero-compact" : "orvante-hero"} aria-labelledby="hero-title">
+    <section className={compact || projectBrief ? "orvante-hero orvante-hero-compact" : "orvante-hero"} aria-labelledby="hero-title">
       <div className="orvante-board">
         <header className="orvante-top" data-enter>
           <Navigation className="orvante-nav" aria-label={th ? "เมนูหลัก" : "Primary navigation"}>
@@ -51,7 +52,24 @@ export function OrvanteHeroFrame({
           <NavigationLink asChild className="orvante-button orvante-top-contact"><Link href={current === "home" ? "#contact" : path("/#contact")} aria-label={contact}><span>{contact}</span><ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
           </div>
         </header>
-        {compact ? <div className="orvante-compact-content"><h1 id="hero-title">{title}</h1><p>{intro}</p></div> : <>
+        {projectBrief ? (
+          <div className="orvante-compact-content grid min-w-0 items-center gap-cluster pb-component lg:grid-cols-[minmax(0,0.8fr)_minmax(0,1.2fr)]" data-project-brief>
+            <div className="min-w-0">
+              <p className="orvante-kicker">{kicker}</p>
+              <h1 id="hero-title">{title}</h1>
+              <p><strong className="font-semibold text-[var(--photo-espresso)]">{projectBrief.purpose}</strong></p>
+              <p>{projectBrief.role}</p>
+              <div className="orvante-hero-actions">
+                <NavigationLink asChild className="orvante-button">
+                  <Link href={cta.href}>{cta.label}<ArrowUpRight aria-hidden="true" /></Link>
+                </NavigationLink>
+              </div>
+            </div>
+            <figure className="relative aspect-[8/5] min-w-0 overflow-hidden rounded-2xl border border-border">
+              <Image src={media.src} alt={media.alt} fill priority sizes="(max-width: 1023px) 100vw, 55vw" className="object-cover" />
+            </figure>
+          </div>
+        ) : compact ? <div className="orvante-compact-content"><h1 id="hero-title">{title}</h1><p>{intro}</p></div> : <>
         <figure className={colorMedia ? "orvante-photo orvante-photo-color" : "orvante-photo"} data-enter>
           <Image src={media.src} alt={media.alt} fill priority sizes="(max-width: 760px) 100vw, 55vw" />
         </figure>

@@ -9,6 +9,25 @@ import { projectPath, publishedProjects, type PortfolioProject } from "@/lib/por
 
 export function OrvanteInnerHero({ locale, project, error = false }: { locale: Locale; project?: PortfolioProject; error?: boolean }) {
   const th = locale === "th";
+  if (project?.slug === "mevote") {
+    return (
+      <OrvanteHeroFrame
+        locale={locale}
+        route="/mevote"
+        current="work"
+        media={{ src: project.homeImage?.src ?? project.image, alt: project.homeImage?.alt[locale] ?? project.imageAlt[locale], label: "MeVote" }}
+        title={project.title[locale]}
+        titleLines={[project.title[locale]]}
+        kicker={th ? "กรณีศึกษา UX/UI" : "UX/UI case study"}
+        intro=""
+        projectBrief={{
+          purpose: th ? "ระบบโหวตออนไลน์สำหรับหน่วยงาน" : "An online voting platform for organizations",
+          role: th ? "ผมออกแบบขั้นตอนตั้งแต่เลือกคำตอบ ตรวจคำตอบ ไปจนถึงยืนยันการลงคะแนน" : "I designed the flow for selecting, reviewing, and confirming a vote.",
+        }}
+        cta={{ href: "#mevote-moment", label: th ? "ดูหน้าจอตัวอย่าง" : "See the voting screens" }}
+      />
+    );
+  }
   const projects = publishedProjects();
   const current = project ? projects.findIndex((item) => item.slug === project.slug) : -1;
   const next = projects.length ? projects[(current + 1) % projects.length] : undefined;
@@ -17,13 +36,13 @@ export function OrvanteInnerHero({ locale, project, error = false }: { locale: L
   const number = current < 0 ? total : String(current + 1).padStart(2, "0");
   const name = project?.title[locale] ?? (error ? "404" : th ? "ผลงานทั้งหมด" : "All projects");
   const kind = project ? (th ? "กรณีศึกษา" : "Case study") : error ? "404" : (th ? "แฟ้มผลงาน" : "Work index");
-  const target = project ? (project.slug === "mevote" ? "#mevote-moment" : "#case-summary-title") : error ? "#find-your-way" : "#project-list";
+  const target = project ? "#case-summary-title" : error ? "#find-your-way" : "#project-list";
   const caseLink = (value: PortfolioProject) => localizedPath(locale, projectPath(value.slug));
   const intro = project?.searchFocus?.[locale] ?? (error ? (th ? "ไม่พบหน้าที่คุณกำลังค้นหา" : "This page has moved or does not exist.") : (th ? "โจทย์ บทบาท และงานที่ผมลงมือทำ" : "The problem, my role, and the work I contributed."));
   const statement = project?.summary[locale] ?? (error ? (th ? "ลองกลับไปที่หน้าแรก หรือเลือกดูกรณีศึกษาจากผลงานทั้งหมด" : "Return home or explore the available case studies.") : (th ? "ทุกกรณีศึกษาเล่าว่าโจทย์คืออะไร ผมรับผิดชอบส่วนไหน และส่งมอบอะไรให้ทีม" : "Each study explains the problem, what I was responsible for, and what I delivered to the team."));
   const titleLines = project?.slug === "ban-prong" ? (th ? ["บ้านโปร่ง", "Walk Run Bike"] : ["Baan Prong", "Walk Run Bike"]) : project || error ? [name] : (th ? ["ผลงาน", "ทั้งหมด"] : ["ALL", "PROJECTS"]);
   const browse = th ? "ผลงานทั้งหมด" : "All projects";
-  const cta = project ? (project.slug === "mevote" ? (th ? "ดูตัวอย่างการลงคะแนน" : "See the voting flow") : (th ? "ดูสรุปและสิ่งที่ส่งมอบ" : "See the case summary")) : (error ? (th ? "กลับหน้าแรก" : "Back home") : (th ? "ดูรายการ" : "Explore projects"));
+  const cta = project ? (th ? "ดูสรุปและสิ่งที่ส่งมอบ" : "See the case summary") : (error ? (th ? "กลับหน้าแรก" : "Back home") : (th ? "ดูรายการ" : "Explore projects"));
   return (
     <>
       <OrvanteMotion />
