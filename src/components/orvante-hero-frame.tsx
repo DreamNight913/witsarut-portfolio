@@ -64,7 +64,7 @@ export function OrvanteHeroFrame({
           {!personName ? <p className="orvante-kicker">● &nbsp; ({kicker})</p> : null}
           <p>{intro}</p>
           <div className="orvante-hero-actions"><NavigationLink asChild className="orvante-button"><Link href={cta.href}>{cta.label}<ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
-          {secondaryCta ? <Link className="orvante-secondary-cta" href={secondaryCta.href}>{secondaryCta.label}</Link> : null}</div>
+          {secondaryCta ? <NavigationLink asChild className="orvante-secondary-cta"><Link href={secondaryCta.href}>{secondaryCta.label}</Link></NavigationLink> : null}</div>
         </div>
         <div className="orvante-plate" data-enter>
           <svg viewBox="0 0 40 33" aria-hidden="true"><path fill="currentColor" d="M0 30 12 3l8 16-5 11zM19 30 30 4l10 26z" /></svg>
