@@ -64,13 +64,15 @@ const admin = [
   },
 ] as const;
 
+const screenGridClass = "mt-cluster grid auto-rows-fr gap-content md:grid-cols-2";
+
 function ScreenSection({ id, number, image, title, caption, locale }: {
   id: string; number: string; image: string; title: string; caption: string; locale: Locale;
 }) {
   const src = `/image/projects/mevote-figma-${image}.webp`;
   const th = locale === "th";
   return (
-    <Card id={id} className="editorial-evidence scroll-mt-28 overflow-hidden bg-card">
+    <Card id={id} className="editorial-evidence min-w-0 scroll-mt-28 overflow-hidden bg-card">
       <figure>
         <div className="relative aspect-video">
           <Image src={src} alt={title} fill sizes="(max-width: 767px) 100vw, 50vw" className="object-contain" />
@@ -78,12 +80,12 @@ function ScreenSection({ id, number, image, title, caption, locale }: {
             <Link href={src} target="_blank" rel="noreferrer" aria-label={`${th ? "เปิดภาพขนาดเต็ม" : "Open full-size image"}: ${title}`} />
           </Button>
         </div>
-        <figcaption className="grid gap-content border-t border-border p-component sm:grid-cols-[3rem_1fr]">
-          <span aria-hidden="true" className="text-caption font-bold">{number}</span>
-          <div>
+        <figcaption className="min-h-[15.5rem] min-[380px]:min-h-[14.5rem] border-t border-border p-4 lg:min-h-[12.5rem] xl:min-h-[10.5rem] lg:p-component">
+          <div className="grid grid-cols-[1.75rem_minmax(0,1fr)] items-baseline gap-control">
+            <span aria-hidden="true" className="text-caption font-bold">{number}</span>
             <h3 className="text-title-sm font-semibold">{title}</h3>
-            <p className="mt-control text-body-sm text-muted-foreground">{caption}</p>
           </div>
+          <p className="mt-control text-body-sm text-muted-foreground">{caption}</p>
         </figcaption>
       </figure>
     </Card>
@@ -125,7 +127,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
         <Badge variant="eyebrow">{th ? "01 / ฝั่งผู้ลงคะแนน" : "01 / Voter experience"}</Badge>
         <h2 id="mevote-moment" className="mt-content text-heading font-semibold">{th ? "จากรายการโหวตถึงผลคะแนน" : "From ballot list to results"}</h2>
         <p className="mt-control text-body-sm text-muted-foreground">{th ? "ภาพจาก Figma: ดูขั้นตอนหลักและรูปแบบโหวตอื่น ๆ ตัวเลขเป็นเพียงตัวอย่าง กดภาพเพื่อขยาย" : "Figma screens showing the main voting flow and other ballot formats. Figures are illustrative. Select an image to enlarge it."}</p>
-        <div className="mt-cluster grid auto-rows-fr gap-content md:grid-cols-2" data-mevote-voter-grid>
+        <div className={screenGridClass} data-mevote-voter-grid>
           {[...stages, ...variations].map((stage, i) => (
             <div key={stage.id} id={i === stages.length ? "mevote-variations" : undefined} className="grid min-w-0 scroll-mt-28">
               <ScreenSection id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
@@ -146,7 +148,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
         <Badge variant="eyebrow">{th ? "02 / ฝั่งผู้ดูแล" : "02 / Administrator experience"}</Badge>
         <h2 id="mevote-backoffice" className="mt-content scroll-mt-28 text-heading font-semibold">{th ? "หน้าจอสำหรับผู้ดูแลการโหวต" : "Voting administration screens"}</h2>
         <p className="mt-control text-body-sm text-muted-foreground">{th ? "คัดเฉพาะสองหน้าหลัก ปิดชื่อรายการและส่วนบัญชี ตัวเลขเป็นข้อมูลตัวอย่าง" : "Two core screens only. Campaign names and account areas are withheld; figures are illustrative."}</p>
-        <div className="mt-cluster grid gap-content md:grid-cols-2">
+        <div className={screenGridClass} data-mevote-admin-grid>
           {admin.map((stage, i) => (
             <ScreenSection key={stage.id} id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
           ))}
