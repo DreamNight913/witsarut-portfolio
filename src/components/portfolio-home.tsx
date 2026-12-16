@@ -12,7 +12,7 @@ import { featuredProjects } from "@/lib/portfolio-projects";
 const copy = {
   th: {
     home: "หน้าแรก", about: "เกี่ยวกับ", works: "ผลงาน", contact: "ติดต่อ", localeLabel: "Switch to English",
-    where: "กรุงเทพฯ / ประเทศไทย", title: ["คิดให้ชัด", "ทำให้จริง"], semanticTitle: "เปลี่ยนโจทย์ที่ซับซ้อน ให้เป็นระบบที่ใช้งานได้จริง",
+    where: "กรุงเทพฯ / ประเทศไทย", title: ["เปลี่ยนโจทย์ที่ซับซ้อน", "ให้เป็นระบบที่ใช้งานได้จริง"], semanticTitle: "เปลี่ยนโจทย์ที่ซับซ้อน ให้เป็นระบบที่ใช้งานได้จริง",
     name: "วิศรุต ปะวันนา", intro: "ผมทำงานร่วมกับทีมธุรกิจและทีมพัฒนา ตั้งแต่ทำความเข้าใจโจทย์ วางขั้นตอน ไปจนถึงทดสอบระบบ",
     reach: "คุยกับผม", shown: "ผลงานที่คัดเลือก", all: "ผลงานทั้งหมด", featured: "กรณีศึกษาเด่น", available: "พร้อมคุยเรื่องงาน", availableAside: ["เปิดรับโอกาสใหม่", "คุยกันได้ครับ"],
     statement: "ผมเชื่อว่าระบบที่ใช้งานได้จริง เริ่มจากการเข้าใจว่าคนทำงานอย่างไร ไม่ใช่เริ่มจากหน้าตาของระบบ ผมช่วยทีมแปลงโจทย์ที่ซับซ้อน ให้เป็นขั้นตอนที่ชัดและตรวจสอบได้",
@@ -26,7 +26,7 @@ const copy = {
   },
   en: {
     home: "Home", about: "About", works: "Work", contact: "Contact", localeLabel: "เปลี่ยนเป็นภาษาไทย",
-    where: "Bangkok / Thailand", title: ["THINK CLEAR.", "BUILD REAL."], semanticTitle: "Turning complex requirements into systems people can use",
+    where: "Bangkok / Thailand", title: ["Turning complex requirements", "into systems people can use"], semanticTitle: "Turning complex requirements into systems people can use",
     name: "Witsarut Pawanna", intro: "I work with business and development teams to clarify the problem, map the workflow, and test whether the solution meets the need.",
     reach: "Get in touch", shown: "Selected case studies", all: "All projects", featured: "Featured case study", available: "Open to work", availableAside: ["Open to new", "opportunities"],
     statement: "I believe useful systems start with understanding how people work, not how a screen looks. I help teams turn complex requirements into workflows they can explain, build, and test.",
