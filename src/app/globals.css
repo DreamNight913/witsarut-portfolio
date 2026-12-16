@@ -986,7 +986,7 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
 #home.orvante-home .orvante-bio .orvante-kicker{font-size:15px;color:#292929;letter-spacing:.025em}
 #home.orvante-home .orvante-bio>p+p{margin-top:8px}
 #home.orvante-home .orvante-bio .orvante-button{margin-top:18px;background:#171717;color:#fff;min-height:44px;border-radius:6px}
-#home.orvante-home .orvante-photo{grid-area:photo;z-index:0;align-self:stretch;height:clamp(370px,39vw,570px);margin:0;overflow:hidden;border-radius:clamp(18px,2.5vw,36px);filter:none;mask:none;transform:none;background:#c9c9c9}
+#home.orvante-home .orvante-photo{grid-area:photo;z-index:0;align-self:stretch;height:clamp(370px,39vw,570px);margin:0;overflow:hidden;border-radius:0;filter:none;mask:none;transform:none;background:transparent}
 #home.orvante-home .orvante-photo img{object-fit:cover!important;object-position:50% 38%!important;padding:0}
 @media(prefers-reduced-motion:no-preference){
   #home.orvante-home .orvante-photo img{transition:transform .5s ease}
