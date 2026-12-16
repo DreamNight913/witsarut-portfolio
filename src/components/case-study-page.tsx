@@ -125,20 +125,12 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
         <Badge variant="eyebrow">{th ? "01 / ฝั่งผู้ลงคะแนน" : "01 / Voter experience"}</Badge>
         <h2 id="mevote-moment" className="mt-content text-heading font-semibold">{th ? "จากรายการโหวตถึงผลคะแนน" : "From ballot list to results"}</h2>
         <p className="mt-control text-body-sm text-muted-foreground">{th ? "ภาพจาก Figma: ดูขั้นตอนหลักและรูปแบบโหวตอื่น ๆ ตัวเลขเป็นเพียงตัวอย่าง กดภาพเพื่อขยาย" : "Figma screens showing the main voting flow and other ballot formats. Figures are illustrative. Select an image to enlarge it."}</p>
-        <div className="mt-cluster grid gap-content md:grid-cols-2">
-          {stages.map((stage, i) => (
-            <ScreenSection key={stage.id} id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
+        <div className="mt-cluster grid auto-rows-fr gap-content md:grid-cols-2" data-mevote-voter-grid>
+          {[...stages, ...variations].map((stage, i) => (
+            <div key={stage.id} id={i === stages.length ? "mevote-variations" : undefined} className="grid min-w-0 scroll-mt-28">
+              <ScreenSection id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
+            </div>
           ))}
-        </div>
-        <div id="mevote-variations" className="mt-cluster scroll-mt-28">
-          <p className="text-title-sm font-semibold">{th ? "รูปแบบโหวตและขนาดจอเพิ่มเติม" : "More voting formats and screen sizes"}</p>
-          <div className="mt-content grid gap-content md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
-            {variations.map((stage, i) => (
-              <div className={i === 2 ? "min-w-0 md:col-span-2 md:mx-auto md:w-full md:max-w-5xl" : "min-w-0"} key={stage.id}>
-                <ScreenSection id={stage.id} number={String(stages.length + i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
-              </div>
-            ))}
-          </div>
         </div>
         <details id="mevote-ux-review" className="mt-component scroll-mt-28 border-y border-border py-content">
           <summary className="cursor-pointer text-body-sm font-semibold">{th ? "ดูประเด็นที่ควรทดสอบกับผู้ใช้" : "See suggested usability checks"}</summary>
