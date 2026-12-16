@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight } from "lucide-react";
 import { OrvanteHeroFrame, OrvanteManifestoText, OrvanteScrollBar } from "@/components/orvante-hero-frame";
 import { OrvanteMotion } from "@/components/orvante-motion";
 import { NavigationLink } from "@/components/ui/navigation";
@@ -24,16 +24,14 @@ export function OrvanteInnerHero({ locale, project, error = false }: { locale: L
   const titleLines = project?.slug === "ban-prong" ? (th ? ["บ้านโปร่ง", "Walk Run Bike"] : ["Baan Prong", "Walk Run Bike"]) : project || error ? [name] : (th ? ["ผลงาน", "ทั้งหมด"] : ["ALL", "PROJECTS"]);
   const browse = th ? "ผลงานทั้งหมด" : "All projects";
   const cta = project ? (project.slug === "mevote" ? (th ? "ดูตัวอย่างการลงคะแนน" : "See the voting flow") : (th ? "ดูสรุปและสิ่งที่ส่งมอบ" : "See the case summary")) : (error ? (th ? "กลับหน้าแรก" : "Back home") : (th ? "ดูรายการ" : "Explore projects"));
-  const disciplines = th ? ["โจทย์", "บทบาท", "สิ่งที่ส่งมอบ"] : ["The brief", "My role", "Deliverables"];
   return (
     <>
       <OrvanteMotion />
       <OrvanteHeroFrame locale={locale} route={project ? projectPath(project.slug) : error ? "/404-preview" : "/work"} current="work" colorMedia={!!project} compact={!project && !error}
         media={project ? { src: project.image, alt: project.imageAlt[locale], label: "CASE / " + number, caption: name } : { src: "/image/profile-portrait.png", alt: th ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: error ? "WP / 404" : "WP / INDEX", caption: th ? "วิศรุต ปะวันนา" : "Witsarut Pawanna" }}
-        title={name} searchFocus={project?.searchFocus?.[locale]} titleLines={titleLines} plate={project ? (project.slug === "ban-prong" ? "BAAN PRONG" : project.slug === "mevote" ? "MEVOTE" : "CASE STUDY") : "WITSARUT"}
-        kicker={kind} intro={intro} cta={{ href: error ? localizedPath(locale, "/") : target, label: cta }} disciplines={disciplines}
+        title={name} searchFocus={project?.searchFocus?.[locale]} titleLines={titleLines}
+        kicker={kind} intro={intro} cta={{ href: error ? localizedPath(locale, "/") : target, label: cta }}
       >
-        <div className="orvante-status" data-enter><span><Check aria-hidden="true" /></span>{kind}</div>
         <p className="orvante-aside" data-enter>{project?.category[locale] ?? (th ? "วิศรุต ปะวันนา" : "Witsarut Pawanna")}<br />● PORTFOLIO / 2026</p>
         <div className="orvante-preview" data-enter>
           <div className="orvante-preview-index">

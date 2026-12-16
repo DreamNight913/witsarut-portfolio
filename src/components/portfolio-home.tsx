@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, Asterisk, Check, Grid2X2, Plus } from "lucide-react";
+import { ArrowUpRight, Asterisk, Grid2X2, Plus } from "lucide-react";
 import { NavigationLink } from "@/components/ui/navigation";
 import { OrvanteHeroFrame, OrvanteManifestoText, OrvanteScrollBar } from "@/components/orvante-hero-frame";
 import { OrvanteMotion } from "@/components/orvante-motion";
@@ -52,10 +52,9 @@ export function PortfolioHome({ locale }: { locale: Locale; showLayoutPreview?: 
       <OrvanteMotion />
       <OrvanteHeroFrame locale={locale} colorMedia
         media={{ src: "/image/witsarut-portrait-cutout.webp", alt: thai ? "ภาพวิศรุต ปะวันนา" : "Portrait of Witsarut Pawanna", label: t.where, caption: t.name }}
-        title={t.semanticTitle} titleLines={t.title} plate="WITSARUT"
-        location={t.where} kicker={t.name} personName={t.name} intro={t.intro} cta={{ href: path("/work"), label: t.view }} secondaryCta={{ href: "#contact", label: t.reach }} disciplines={t.disciplines}
+        title={t.semanticTitle} titleLines={t.title}
+        location={t.where} kicker={t.name} personName={t.name} intro={t.intro} cta={{ href: path("/work"), label: t.view }} secondaryCta={{ href: "#contact", label: t.reach }}
       >
-          <div className="orvante-status" data-enter><span><Check aria-hidden="true" /></span>{t.available}</div>
           <div className="orvante-preview" data-enter>
             <div className="orvante-preview-index">
               <strong aria-hidden="true" data-count={projects.length}>{displayCount}</strong>

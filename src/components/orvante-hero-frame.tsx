@@ -9,8 +9,8 @@ type Media = { src: string; alt: string; label: string; caption?: string };
 type CTA = { href: string; label: string };
 
 export function OrvanteHeroFrame({
-  locale, route = "/", current = "home", media, title, searchFocus, titleLines, edition, plate,
-  location, kicker, intro, cta, disciplines, children, colorMedia = false, personName, secondaryCta, compact = false,
+  locale, route = "/", current = "home", media, title, searchFocus, titleLines, edition,
+  location, kicker, intro, cta, children, colorMedia = false, personName, secondaryCta, compact = false,
 }: {
   locale: Locale;
   route?: string;
@@ -20,12 +20,10 @@ export function OrvanteHeroFrame({
   searchFocus?: string;
   titleLines: readonly string[];
   edition?: string;
-  plate: string;
   location?: string;
   kicker: string;
   intro: string;
   cta: CTA;
-  disciplines: readonly string[];
   children?: ReactNode;
   colorMedia?: boolean;
   personName?: string;
@@ -45,10 +43,12 @@ export function OrvanteHeroFrame({
             <Link href={path("/")} aria-current={current === "home" ? "page" : undefined}>{th ? "หน้าแรก" : "Home"}</Link>
             <Link href={current === "home" ? "#about" : path("/#about")}>{th ? "เกี่ยวกับ" : "About"}</Link>
             <Link href={path("/work")} aria-current={current === "work" ? (route === "/work" ? "page" : "location") : undefined}>{work}</Link>
-            <Link href={alternateLocalePath(locale, here)} hrefLang={th ? "en" : "th"} aria-label={th ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}>{th ? "EN" : "TH"}</Link>
           </Navigation>
           <p className="orvante-location">{location ?? (th ? "กรุงเทพฯ / ประเทศไทย" : "Bangkok / Thailand")}<br />PORTFOLIO / 2026</p>
+          <div className="orvante-header-actions">
+            <NavigationLink asChild className="orvante-language"><Link href={alternateLocalePath(locale, here)} hrefLang={th ? "en" : "th"} lang={th ? "en" : "th"} aria-label={th ? "Switch to English" : "เปลี่ยนเป็นภาษาไทย"}>{th ? "EN" : "TH"}</Link></NavigationLink>
           <NavigationLink asChild className="orvante-button orvante-top-contact"><Link href={current === "home" ? "#contact" : path("/#contact")} aria-label={contact}><span>{contact}</span><ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
+          </div>
         </header>
         {compact ? <div className="orvante-compact-content"><h1 id="hero-title">{title}</h1><p>{intro}</p></div> : <>
         <figure className={colorMedia ? "orvante-photo orvante-photo-color" : "orvante-photo"} data-enter>
@@ -66,12 +66,6 @@ export function OrvanteHeroFrame({
           <div className="orvante-hero-actions"><NavigationLink asChild className="orvante-button"><Link href={cta.href}>{cta.label}<ArrowUpRight aria-hidden="true" /></Link></NavigationLink>
           {secondaryCta ? <NavigationLink asChild className="orvante-secondary-cta"><Link href={secondaryCta.href}>{secondaryCta.label}</Link></NavigationLink> : null}</div>
         </div>
-        <div className="orvante-plate" data-enter>
-          <svg viewBox="0 0 40 33" aria-hidden="true"><path fill="currentColor" d="M0 30 12 3l8 16-5 11zM19 30 30 4l10 26z" /></svg>
-          <span>{plate}</span>
-          <Link href={path("/work")} aria-label={th ? "ไปหน้าผลงานทั้งหมด" : "Browse all projects"}><ArrowUpRight aria-hidden="true" /></Link>
-        </div>
-        <p className="orvante-disciplines">{disciplines.map((label) => <span key={label}>{label}</span>)}</p>
         {children}
         </>}
       </div>
