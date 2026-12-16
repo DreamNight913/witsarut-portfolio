@@ -13,18 +13,18 @@ import { localizedPath, type Locale } from "@/lib/portfolio-locale";
 const stages = [
   {
     id: "mevote-discover", image: "discover",
-    th: ["ดูรายการและอ่านกติกา", "เปิดรายละเอียดจากรายการเพื่ออ่านกติกาก่อนลงคะแนน", "ลองให้คนที่ไม่เคยใช้หาเงื่อนไขโดยไม่ต้องมีคนบอก"],
-    en: ["Find a vote and read its rules", "Open the ballot details to read the rules before voting.", "Can a first-time voter find the rules without help?"],
+    th: ["ดูรายการและอ่านกติกา", "ผมจัดให้เห็นกติกาในหน้ารายละเอียดก่อนเริ่มลงคะแนน", "ลองให้คนที่ไม่เคยใช้หาเงื่อนไขโดยไม่ต้องมีคนบอก"],
+    en: ["Find a vote and read its rules", "I put voting rules on the ballot details screen, before voters make a choice.", "Can a first-time voter find the rules without help?"],
   },
   {
     id: "voting-design-decision", image: "vote",
-    th: ["เลือกคำตอบ แล้วยืนยัน", "บอกว่าเลือกได้หนึ่งข้อ แล้วให้ตรวจคำตอบอีกครั้งก่อนส่ง", "ดูว่าคนแยกได้ไหมว่าตอนนี้แค่เลือกไว้หรือส่งคะแนนแล้ว"],
-    en: ["Select, then confirm", "Show the one-choice limit and let voters review their answer before sending it.", "Do voters know whether they have selected a choice or submitted it?"],
+    th: ["เลือกคำตอบ แล้วยืนยัน", "ผมแยกการเลือกออกจากการส่งคะแนน เพื่อให้ผู้ใช้ตรวจคำตอบอีกครั้งก่อนยืนยัน", "ดูว่าคนแยกได้ไหมว่าตอนนี้แค่เลือกไว้หรือส่งคะแนนแล้ว"],
+    en: ["Select, then confirm", "I separated selection from submission so voters can review their choice before confirming.", "Do voters know whether they have selected a choice or submitted it?"],
   },
   {
     id: "mevote-status", image: "states",
-    th: ["รู้ว่าโหวตสำเร็จเมื่อไร", "แยกหน้ากำลังส่งกับหน้าส่งสำเร็จ ให้รู้ว่าควรรอหรือไปต่อ", "ลองกับเครือข่ายช้า แล้วดูว่าคนรู้ไหมว่าควรรอหรือทำอะไรต่อ"],
-    en: ["Know when the vote went through", "Separate processing and success states tell voters whether to wait or move on.", "On a slow connection, do people know what to do next?"],
+    th: ["รู้ว่าโหวตสำเร็จเมื่อไร", "ใช้หน้าจอคนละแบบระหว่างกำลังส่งกับส่งสำเร็จ เพื่อให้ผู้ใช้รู้ว่าควรรอหรือไปต่อ", "ลองกับเครือข่ายช้า แล้วดูว่าคนรู้ไหมว่าควรรอหรือทำอะไรต่อ"],
+    en: ["Know when the vote went through", "Distinct processing and success screens show voters when to wait and when to move on.", "On a slow connection, do people know what to do next?"],
   },
   {
     id: "mevote-results", image: "results",
@@ -36,13 +36,13 @@ const stages = [
 const admin = [
   {
     id: "mevote-admin-list", image: "admin-list",
-    th: ["รายการจัดการโหวต", "ค้นหาและเช็กสถานะได้จากรายการ ไม่ต้องเปิดทีละโหวต"],
-    en: ["Campaign list", "Find a vote and check its status without opening campaigns one by one."],
+    th: ["รายการจัดการโหวต", "ผมวางสถานะไว้ในรายการ เพื่อให้ผู้ดูแลเช็กได้โดยไม่ต้องเปิดทีละโหวต"],
+    en: ["Campaign list", "I put statuses in the campaign list so administrators can check them without opening each vote."],
   },
   {
     id: "mevote-admin-overview", image: "admin-overview",
-    th: ["แดชบอร์ดภาพรวม", "ดูตัวเลขสรุปและแนวโน้มก่อนลงรายละเอียด ไม่แสดงข้อมูลรายคน"],
-    en: ["Overview dashboard", "See metrics and trends before drilling down. No individual-level data is shown."],
+    th: ["แดชบอร์ดภาพรวม", "วางตัวเลขภาพรวมไว้ด้านบน และแยกกราฟแนวโน้มไว้ให้ไล่อ่านต่อ"],
+    en: ["Overview dashboard", "Summary figures appear at the top, with trend charts below."],
   },
 ] as const;
 
@@ -87,16 +87,16 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
         <dl className="mt-content grid gap-content border-y border-border py-content sm:grid-cols-2">
           <div>
             <dt className="text-caption font-semibold">{th ? "ส่วนที่ผมทำ" : "My contribution"}</dt>
-            <dd className="mt-control text-body-sm text-muted-foreground">{th ? "วางลำดับหน้าจอ ทำ Wireframe และออกแบบ UI ฝั่งผู้ลงคะแนนกับผู้ดูแล" : "Mapped flows, wireframed, and designed the voter and admin interfaces."}</dd>
+            <dd className="mt-control text-body-sm text-muted-foreground">{th ? "ผมออกแบบหน้าจอสองฝั่ง: ให้ผู้ลงคะแนนตรวจคำตอบก่อนส่ง และให้ผู้ดูแลติดตามสถานะโหวตจากรายการ" : "I designed two interfaces: one for voters to review choices before submitting, and one for admins to track voting status from the campaign list."}</dd>
           </div>
           <div>
             <dt className="text-caption font-semibold">{th ? "สถานะล่าสุดที่ยืนยันได้" : "Last verified status"}</dt>
-            <dd className="mt-control text-body-sm text-muted-foreground">{th ? "พัฒนาเสร็จแล้ว อยู่ช่วงทดสอบก่อนเปิดใช้ ยังไม่มีผลหลังเปิดใช้" : "Development complete; in pre-launch testing. No post-launch results yet."}</dd>
+            <dd className="mt-control text-body-sm text-muted-foreground">{th ? "ทีมพัฒนาเสร็จแล้ว อยู่ช่วงทดสอบก่อนเปิดใช้ ยังไม่มีผลหลังเปิดใช้" : "The team completed development and is testing before launch. No post-launch results are available."}</dd>
           </div>
         </dl>
         <OrvanteCaseJumps locale={locale} links={[
           ["mevote-moment", th ? "หน้าจอผู้ลงคะแนน" : "Voter screens"],
-          ["mevote-backoffice", "Backoffice"],
+          ["mevote-backoffice", th ? "หน้าจอผู้ดูแล" : "Admin screens"],
           ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"],
         ]} />
       </div>
@@ -124,7 +124,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
     <section className="border-t border-border px-page py-section-sm" aria-labelledby="mevote-backoffice">
       <div className="mx-auto max-w-portfolio">
         <Badge variant="eyebrow">{th ? "02 / ฝั่งผู้ดูแล" : "02 / Administrator experience"}</Badge>
-        <h2 id="mevote-backoffice" className="mt-content scroll-mt-28 text-heading font-semibold">Backoffice</h2>
+        <h2 id="mevote-backoffice" className="mt-content scroll-mt-28 text-heading font-semibold">{th ? "หน้าจอสำหรับผู้ดูแลการโหวต" : "Voting administration screens"}</h2>
         <p className="mt-control text-body-sm text-muted-foreground">{th ? "คัดเฉพาะสองหน้าหลัก ปิดชื่อรายการและส่วนบัญชี ตัวเลขเป็นข้อมูลตัวอย่าง" : "Two core screens only. Campaign names and account areas are withheld; figures are illustrative."}</p>
         <div className="mt-cluster grid gap-content md:grid-cols-2">
           {admin.map((stage, i) => (
@@ -137,7 +137,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
     <div id="case-outcome" className="orvante-content-block scroll-mt-28 border-t border-border px-page py-section-sm">
       <div className="mx-auto max-w-portfolio">
         <h2 className="text-title-sm font-semibold">{th ? "สิ่งที่ส่งมอบ" : "Deliverables"}</h2>
-        <p className="mt-control max-w-3xl text-body-sm text-muted-foreground">{th ? "Screen Flow, Wireframe และแบบหน้าจอสำหรับทีมพัฒนา ครอบคลุมแบบเลือกหนึ่งข้อ หลายข้อ จัดอันดับ และการโหวตสาธารณะหรือส่วนตัว" : "Screen flows, wireframes, and UI designs for development, covering single-choice, multiple-choice, ranked, public, and private voting."}</p>
+        <p className="mt-control max-w-3xl text-body-sm text-muted-foreground">{th ? "ผมส่งมอบลำดับหน้าจอ โครงร่าง และแบบ UI ให้ทีมพัฒนาใช้อ้างอิง ครอบคลุมการโหวตแบบเลือกหนึ่งข้อ หลายข้อ และจัดอันดับ" : "I handed off screen flows, wireframes, and UI designs for single-choice, multiple-choice, and ranked voting to the development team."}</p>
       </div>
     </div>
 
