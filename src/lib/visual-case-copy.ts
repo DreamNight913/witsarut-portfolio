@@ -693,7 +693,7 @@ export const visualCaseCopy = {
     "sections": [
       [
         {
-          "image": "work-patient-history",
+          "image": "figma-patient-history",
           "th": [
             "ประวัติการเข้ารับบริการ",
             "ใช้ตัวกรองและตารางเพื่อย้อนดูการเข้ารับบริการแต่ละครั้ง"
@@ -704,7 +704,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-chart-summary",
+          "image": "figma-chart-summary",
           "th": [
             "ภาพรวมเวชระเบียน",
             "รวมประวัติการตรวจ ยา และผลตรวจไว้ในหน้าสรุปเดียว"
@@ -715,7 +715,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-summary-opd",
+          "image": "figma-summary-opd",
           "th": [
             "สรุปผู้ป่วยนอก (OPD)",
             "แยกเวลารับบริการ สัญญาณชีพ และประวัติผู้ป่วยเป็นส่วน ๆ"
@@ -726,7 +726,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-summary-ipd",
+          "image": "figma-summary-ipd",
           "th": [
             "สรุปผู้ป่วยใน (IPD)",
             "วางข้อมูลรับเข้าและจำหน่ายไว้ก่อนการวินิจฉัยและหัตถการ"
@@ -737,7 +737,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-vital-signs",
+          "image": "figma-vital-signs",
           "th": [
             "สัญญาณชีพ",
             "แยกตัวชี้วัดและให้เลือกช่วงเวลาก่อนอ่านกราฟ"
@@ -748,7 +748,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-diagnosis",
+          "image": "figma-diagnosis",
           "th": [
             "การวินิจฉัยและหัตถการ",
             "แยกการวินิจฉัยเบื้องต้น ผลสรุป และหัตถการให้อ่านเป็นลำดับ"
@@ -759,7 +759,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-medical-note",
+          "image": "figma-medical-note",
           "th": [
             "บันทึกแพทย์",
             "วางรายการประเภทบันทึกข้างเนื้อหา เพื่อสลับเอกสารในหน้าเดียว"
@@ -770,7 +770,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-nurse-assessment",
+          "image": "figma-nurse-assessment",
           "th": [
             "การประเมินของพยาบาล",
             "แยกแบบประเมินแรกรับและความเสี่ยงต่อการล้มเป็นคนละส่วน"
@@ -805,7 +805,7 @@ export const visualCaseCopy = {
           ]
         },
         {
-          "image": "work-discharge-teaching",
+          "image": "figma-discharge-teaching",
           "th": [
             "คำแนะนำก่อนกลับบ้าน",
             "แยกแผนจำหน่าย การให้คำแนะนำ และสรุปการจำหน่ายเป็นสามแท็บ"
