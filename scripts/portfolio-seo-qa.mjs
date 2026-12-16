@@ -114,7 +114,7 @@ try {
     assert.equal((await page.goto(base+url)).status(),404,url);
     assert.match(await page.locator('meta[name="robots"]').first().getAttribute("content"),/noindex/);
   }
-  for (const [alias,target] of [["/hospital","/ban-prong"],["/others","/#work"],["/singer-crm","/#work"]]) {
+  for (const [alias,target] of [["/hospital","/ban-prong"],["/others","/#work"]]) {
     const res=await fetch(base+alias,{redirect:"manual"});
     assert.equal(res.status,307,alias);
     assert.equal(res.headers.get("location"),target,alias);

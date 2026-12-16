@@ -53,12 +53,25 @@ const projects: readonly PortfolioProject[] = [
     imageAlt: { th: "หน้าจอเริ่มกิจกรรมและแต่งตัวละครบ้านโปร่ง", en: "Baan Prong activity entry and avatar customization screens" },
     socialImage: "/social/ban-prong.jpg", featuredOrder: 2, published: true,
   },
+  {
+    slug: "singer-crm", title: { th: "SINGER Membership CRM", en: "SINGER Membership CRM" },
+    category: { th: "ระบบสมาชิกและสิทธิประโยชน์", en: "Membership and loyalty" },
+    contributionRole: { th: "ออกแบบ UX/UI", en: "UX/UI design" },
+    searchFocus: { th: "ออกแบบระบบสมาชิก คะแนน และคูปอง", en: "Membership, loyalty points, and coupon design" },
+    summary: { th: "งานออกแบบ SINGER Membership CRM เชื่อมการดูคะแนน การค้นหาคูปอง การยืนยันแลก และหน้าจอหลักสำหรับผู้ดูแล", en: "A SINGER Membership CRM design case study connecting points, coupon discovery, redemption confirmation, and key admin screens." },
+    role: { th: "ผมออกแบบ UX/UI สำหรับการเข้าสู่ระบบผ่าน LINE โปรไฟล์สมาชิก คะแนน โปรโมชัน คูปอง และขั้นตอนที่เกี่ยวข้องกับ Backoffice", en: "I designed UX/UI for LINE login, member profiles, points, promotions, coupons, and related backoffice flows." },
+    outcome: { th: "ภาพที่เห็นเป็นงานออกแบบจาก Figma ยังไม่มีข้อมูลผลลัพธ์หลังเปิดใช้ที่ยืนยันได้", en: "These are Figma design examples. No verified post-launch results are available." },
+    deliverable: { th: "แบบหน้าจอและลำดับการใช้งาน ตั้งแต่เข้าสู่ระบบผ่าน LINE จนถึงแลกคะแนนและเก็บคูปอง พร้อมหน้าจอหลักสำหรับจัดการคูปอง", en: "Screen designs and user flows from LINE login through points redemption and My Coupons, plus key coupon management screens." },
+    image: "/image/projects/singer-crm/hero.webp",
+    imageAlt: { th: "ม็อกอัปหน้ารายการคูปองและยืนยันแลกคะแนน SINGER Membership CRM", en: "SINGER Membership CRM mockup showing coupon browsing and redemption confirmation" },
+    updatedAt: "2026-12-16", socialImage: "/social/singer-crm.jpg", featuredOrder: 3, published: true,
+  },
 ];
 
 export const MAX_FEATURED_PROJECTS = 4;
 
-const reservedSlugs = new Set(["en", "th", "work", "others", "singer-crm", "hospital"]);
-export const bespokeProjectSlugs = ["mevote", "ban-prong"] as const;
+const reservedSlugs = new Set(["en", "th", "work", "others", "hospital"]);
+export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm"] as const;
 
 function validateProjects() {
   const seen = new Set<string>();

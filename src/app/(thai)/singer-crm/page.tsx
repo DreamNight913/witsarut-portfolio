@@ -1,5 +1,10 @@
-import { redirect } from "next/navigation";
+import { SingerCrmCaseStudy } from "@/components/singer-crm-case-study";
+import { projectForRoute, requireProjectSeo } from "@/lib/portfolio-route";
 
-export default function SingerCRMPage() {
-  redirect("/#work");
+export function generateMetadata() {
+  return requireProjectSeo("singer-crm", "th");
+}
+
+export default function Page() {
+  return <SingerCrmCaseStudy locale="th" project={projectForRoute(["singer-crm"])} />;
 }
