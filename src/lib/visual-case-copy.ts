@@ -496,5 +496,171 @@ export const visualCaseCopy = {
         }
       ]
     ]
+  },
+  "queue-management": {
+    "purpose": {
+      "th": "รู้ว่ารออะไร และต้องไปจุดไหนต่อ",
+      "en": "Know what you are waiting for and where to go next"
+    },
+    "labels": [
+      [
+        {
+          "th": "เส้นทางผู้มารับบริการ",
+          "en": "Visitor journey"
+        },
+        {
+          "th": "จากรับบัตรคิวถึงหน้าจอเรียก",
+          "en": "From receiving a ticket to being called"
+        }
+      ],
+      [
+        {
+          "th": "ฝั่งเจ้าหน้าที่",
+          "en": "Staff workflow"
+        },
+        {
+          "th": "เรียกคิวและส่งต่อไปยังจุดบริการ",
+          "en": "Call and route queues between service points"
+        }
+      ]
+    ],
+    "sections": [
+      [
+        {
+          "image": "mobile-entry",
+          "th": [
+            "เปิดดูคิวจากมือถือ",
+            "ออกแบบทางเข้าที่ใช้ข้อมูลอ้างอิงเพื่อเปิดสถานะคิว ไม่ต้องไล่หาผ่านเมนูหลายชั้น"
+          ],
+          "en": [
+            "Open queue status on mobile",
+            "Use a reference field to open queue status directly rather than navigating through multiple menus."
+          ]
+        },
+        {
+          "image": "coverage",
+          "th": [
+            "เลือกสิทธิ์ก่อนออกคิว",
+            "แยกประเภทสิทธิ์เป็นปุ่มที่มีทั้งไอคอนและข้อความ เพื่อให้เข้าใจตัวเลือกก่อนยืนยัน"
+          ],
+          "en": [
+            "Select a coverage category",
+            "Pair labels with icons so the available categories are clear before confirmation."
+          ]
+        },
+        {
+          "image": "arrival",
+          "th": [
+            "แจ้งลักษณะการมารับบริการ",
+            "แยกตัวเลือกเดิน รถเข็น เปล และคิวด่วนให้เห็นชัด เพื่อส่งต่อข้อมูลที่เจ้าหน้าที่ต้องใช้"
+          ],
+          "en": [
+            "Indicate arrival needs",
+            "Separate walking, wheelchair, stretcher, and urgent options so staff can see the relevant arrival details."
+          ]
+        },
+        {
+          "image": "ticket",
+          "th": [
+            "ตรวจบัตรคิวก่อนพิมพ์",
+            "ให้หมายเลขคิวเด่นที่สุด และวางลำดับจุดบริการไว้ในบัตรเดียวกัน"
+          ],
+          "en": [
+            "Review a ticket before printing",
+            "Make the queue number prominent and include the sequence of service steps on the same ticket."
+          ]
+        },
+        {
+          "image": "appointments",
+          "th": [
+            "ดูสถานะนัดและคิวที่กำลังรอ",
+            "แยกรายการนัดกับสถานะรอเข้ารับบริการ ให้เห็นว่ายังมีอะไรต้องทำต่อ"
+          ],
+          "en": [
+            "Review appointments and waiting status",
+            "Show appointments beside their status so people can see which steps are still pending."
+          ]
+        },
+        {
+          "image": "progress",
+          "th": [
+            "ตามขั้นตอนการรับบริการ",
+            "ทำรายการความคืบหน้าแบบทีละจุด เพื่อแยกขั้นที่ผ่านแล้วออกจากขั้นถัดไป"
+          ],
+          "en": [
+            "Track progress through service steps",
+            "Use a step-by-step progress view to distinguish completed steps from what comes next."
+          ]
+        },
+        {
+          "image": "call-screen",
+          "th": [
+            "เห็นเลขคิวที่ถูกเรียก",
+            "ให้เลขคิวและช่องบริการเป็นข้อมูลหลักบนจอ เพื่ออ่านได้จากระยะไกล"
+          ],
+          "en": [
+            "Read a called queue number",
+            "Make the queue number and destination counter the largest items on the display."
+          ]
+        },
+        {
+          "image": "waiting-screen",
+          "th": [
+            "แยกคิวรอจากคิวที่ต้องติดต่อเจ้าหน้าที่",
+            "ใช้สองพื้นที่บนจอเดียว ช่วยให้คนรออ่านเฉพาะส่วนที่เกี่ยวข้องกับตัวเอง"
+          ],
+          "en": [
+            "Separate waiting from follow-up",
+            "Use two clear display areas so people can tell whether to keep waiting or contact staff."
+          ]
+        }
+      ],
+      [
+        {
+          "image": "staff-screening",
+          "th": [
+            "ค้นหาและเรียกคิวคัดกรอง",
+            "รวมตัวกรอง ค้นหา และปุ่มเรียกไว้ในรายการเดียว โดยซ่อนข้อมูลบุคคลในภาพนี้"
+          ],
+          "en": [
+            "Find and call a screening queue",
+            "Keep filters, search, and the call action in one view, with personal fields hidden in this example."
+          ]
+        },
+        {
+          "image": "staff-counter",
+          "th": [
+            "เลือกช่องบริการที่จะเรียก",
+            "ใช้ปุ่มหมายเลขขนาดใหญ่ แยกการเลือกช่องออกจากการค้นหาคิว"
+          ],
+          "en": [
+            "Choose a service counter",
+            "Use large numbered controls and separate counter selection from finding the queue."
+          ]
+        },
+        {
+          "image": "staff-room",
+          "th": [
+            "เลือกห้องตรวจให้เห็นภาระคิว",
+            "วางจำนวนคิวเทียบกันรายห้อง เพื่อให้เจ้าหน้าที่เห็นข้อมูลก่อนส่งต่อ"
+          ],
+          "en": [
+            "Compare examination room queues",
+            "Show queue counts by room so staff can compare them before routing a patient."
+          ]
+        },
+        {
+          "image": "staff-procedure",
+          "th": [
+            "กำหนดขั้นถัดไปหลังหัตถการ",
+            "แยกว่าจะกลับมาพบแพทย์หรือไม่ ให้เจ้าหน้าที่เลือกเส้นทางชัดเจนก่อนยืนยัน"
+          ],
+          "en": [
+            "Route the next step after a procedure",
+            "Distinguish between returning to the doctor and continuing without a return visit."
+          ]
+        }
+      ]
+    ]
   }
 } as const;

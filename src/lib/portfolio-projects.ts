@@ -110,12 +110,26 @@ const projects: readonly PortfolioProject[] = [
     updatedAt: "2026-12-16",
     published: true,
   },
+  {
+    slug: "queue-management",
+    title: {"th": "ระบบบริหารจัดการคิว", "en": "Hospital Queue Management"},
+    category: {"th": "ระบบคิวและขั้นตอนรับบริการ", "en": "Queue and service workflows"},
+    summary: {"th": "กรณีศึกษาออกแบบระบบคิวโรงพยาบาล ให้ผู้มารับบริการรู้ว่าต้องรอตรงไหน และเจ้าหน้าที่ส่งต่อคิวไปยังจุดถัดไปได้ชัดเจน", "en": "A hospital queue design that helps visitors know where to wait and staff understand how to route each queue to its next service point."},
+    role: {"th": "กรณีศึกษาครอบคลุมหน้าติดตามคิวบนมือถือ บัตรคิว จอเรียก และหน้าจัดการคิวของเจ้าหน้าที่", "en": "The case study covers mobile queue tracking, printed tickets, public queue displays, and staff workflows."},
+    deliverable: {"th": "ตัวอย่างภาพจาก Figma ต้นฉบับ ปิดชื่อ รูปบุคคล หมายเลข HN เลขบัตรประชาชน บาร์โค้ด และ QR Code ก่อนเผยแพร่", "en": "Original Figma examples, with names, personal photographs, medical record and national ID numbers, barcodes, and QR codes removed before publication."},
+    outcome: {"th": "เป็นตัวอย่างงานออกแบบ ไม่ได้แสดงข้อมูลผู้ป่วยจริงหรือผลวัดระยะเวลารอ", "en": "These are design examples, not live patient information or measured waiting-time outcomes."},
+    image: "/image/projects/queue-management/hero.webp",
+    imageAlt: {"th": "ม็อกอัปติดตามขั้นตอนรับบริการบนมือถือและจอคิวโรงพยาบาล", "en": "A mobile service progress screen beside a hospital queue display"},
+    socialImage: "/social/queue-management.jpg",
+    updatedAt: "2026-12-16",
+    published: true,
+  },
 ];
 
 export const MAX_FEATURED_PROJECTS = 4;
 
 const reservedSlugs = new Set(["en", "th", "work", "others", "hospital"]);
-export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm", "ubon-zoo", "olympus", "gold-shop"] as const;
+export const bespokeProjectSlugs = ["mevote", "ban-prong", "singer-crm", "ubon-zoo", "olympus", "gold-shop", "queue-management"] as const;
 
 function validateProjects() {
   const seen = new Set<string>();
