@@ -33,6 +33,24 @@ const stages = [
   },
 ] as const;
 
+const variations = [
+  {
+    id: "mevote-ranked", image: "ranked",
+    th: ["โหวตแบบจัดอันดับ", "ผมแยกขั้นกำหนดอันดับกับขั้นตรวจลำดับ ให้ผู้ใช้ทวนได้ว่าคำตอบไหนอยู่ลำดับใดก่อนส่ง"],
+    en: ["Ranked voting", "I separated assigning ranks from reviewing them so voters can check the order before submitting."],
+  },
+  {
+    id: "mevote-multiple", image: "multiple",
+    th: ["โหวตแบบเลือกหลายข้อ", "เมื่อเลือกได้หลายข้อ หน้ายืนยันแสดงทุกคำตอบที่เลือกให้ตรวจพร้อมกัน"],
+    en: ["Multiple-choice voting", "When voters can choose several options, the confirmation screen shows all selected answers together."],
+  },
+  {
+    id: "mevote-desktop-mobile", image: "desktop-mobile",
+    th: ["หน้ารายละเอียดโหวตบนเดสก์ท็อปและมือถือ", "หน้าจอเดียวกันจัดภาพและรายละเอียดต่างกันตามพื้นที่ แต่ยังเห็นปุ่มลงคะแนนชัดเจนทั้งสองขนาดจอ"],
+    en: ["Ballot details on desktop and mobile", "The same ballot adapts its image and details to the available space while keeping the voting action easy to locate."],
+  },
+] as const;
+
 const admin = [
   {
     id: "mevote-admin-list", image: "admin-list",
@@ -96,6 +114,7 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
         </dl>
         <OrvanteCaseJumps locale={locale} links={[
           ["mevote-moment", th ? "หน้าจอผู้ลงคะแนน" : "Voter screens"],
+          ["mevote-variations", th ? "มุมมองเพิ่มเติม" : "More design examples"],
           ["mevote-backoffice", th ? "หน้าจอผู้ดูแล" : "Admin screens"],
           ["case-outcome", th ? "สิ่งที่ส่งมอบ" : "Deliverables"],
         ]} />
@@ -118,6 +137,19 @@ export function CaseStudyPage({ study, locale, project }: { study: CaseStudy; lo
             {stages.map((stage) => <li key={stage.id}>{stage[locale][2]}</li>)}
           </ul>
         </details>
+      </div>
+    </section>
+
+    <section className="border-t border-border px-page py-section-sm" aria-labelledby="mevote-variations">
+      <div className="mx-auto max-w-portfolio">
+        <h2 id="mevote-variations" className="scroll-mt-28 text-heading font-semibold">{th ? "ออกแบบให้เข้ากับกติกาและขนาดจอ" : "Designing for different rules and screens"}</h2>
+        <div className="mt-cluster grid gap-content md:grid-cols-[minmax(0,1.1fr)_minmax(0,0.9fr)]">
+          {variations.map((stage, i) => (
+            <div className={i === 2 ? "min-w-0 md:col-span-2 md:mx-auto md:w-full md:max-w-5xl" : "min-w-0"} key={stage.id}>
+              <ScreenSection id={stage.id} number={String(i + 1).padStart(2, "0")} image={stage.image} title={stage[locale][0]} caption={stage[locale][1]} locale={locale} />
+            </div>
+          ))}
+        </div>
       </div>
     </section>
 
