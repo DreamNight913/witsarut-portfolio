@@ -949,3 +949,12 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
   .orvante-inner-manifesto .orvante-statement-text{font-size:calc(28 * var(--u))}
   .orvante-inner .orvante-scroll-bar>span:first-child{max-width:100%;text-overflow:ellipsis;overflow:hidden;white-space:nowrap;padding-right:5px}
 }
+
+/* Fit the original, longer homepage headline without changing inner-page heroes. */
+#home.orvante .orvante-hero-title h1{font-size:calc(42 * var(--u));line-height:1.08;letter-spacing:-.045em}
+#home.orvante[data-locale=th] .orvante-hero-title h1{font-size:calc(54 * var(--u));line-height:1.12;letter-spacing:-.035em}
+@media(max-width:760px){
+  #home.orvante .orvante-hero-title h1{font-size:calc(22 * var(--u))}
+  #home.orvante[data-locale=th] .orvante-hero-title h1{font-size:calc(30 * var(--u))}
+  #home.orvante .orvante-edition{margin-top:.35em}
+}
