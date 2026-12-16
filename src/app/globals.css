@@ -582,7 +582,7 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
 :is(#voting-design-decision,#activity-flow,#how-i-can-help) { scroll-margin-top:calc(var(--spacing-header) + 1rem); }
 
 /* Orvante-inspired portfolio homepage. Coordinates use the reference's 1440 artboard. */
-.orvante{--u:min(100vw / 1440,1.333px);--paper:#dadada;--ink:#111;--white:#f4f4f4;--soft:#a0a0a0;background:var(--paper);color:var(--ink);overflow:clip;}
+.orvante{--u:min(100vw / 1440,1.333px);--paper:#dedbd7;--ink:#171615;--white:#f4f4f4;--soft:#a0a0a0;background:var(--paper);color:var(--ink);overflow:clip;}
 .orvante,.orvante *{box-sizing:border-box}
 .orvante [id]{scroll-margin-top:1rem}
 .orvante a:focus-visible{outline:2px solid currentColor;outline-offset:4px}
@@ -812,7 +812,7 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
   --primary:#131313;--primary-foreground:#fff;--primary-muted:#cecece;
   --secondary:#111;--secondary-foreground:#d1d1d1;--muted:#1a1a1a;--muted-foreground:#bdbdbd;
   --accent:#222;--accent-foreground:#fff;--border:#fff3;--border-inverse:#fff3;--ring:#fff;
-  --orvante-paper:#dadada;--orvante-ink:#111;--color-media-neutral:#222;
+  --orvante-paper:var(--paper);--orvante-ink:var(--ink);--color-media-neutral:#222;
   min-width:0;background:var(--background);color:var(--foreground);
 }
 .orvante-inner a:focus-visible{outline:2px solid currentColor;outline-offset:3px}
@@ -1035,4 +1035,23 @@ html:lang(en) .editorial-case .text-heading { font-family:inherit; font-weight:7
 @media(max-width:370px){
   #home.orvante-home .orvante-top{gap:6px}
   #home.orvante-home .orvante-nav>a,#home.orvante-home .orvante-top-contact{padding-inline:7px}
+}
+
+/* A continuous portfolio palette: warm neutral paper and the same color portrait treatment. */
+#home.orvante-home .orvante-photo{
+  -webkit-mask-image:linear-gradient(90deg,transparent,#000 7%,#000 94%,transparent);
+  mask-image:linear-gradient(90deg,transparent,#000 7%,#000 94%,transparent);
+}
+#home.orvante-home .orvante-photo img,
+.orvante-index .orvante-hero .orvante-photo img{filter:saturate(.78) contrast(.96)}
+.orvante.orvante-index .orvante-hero .orvante-photo[data-enter]{filter:none!important}
+#home.orvante-home .orvante-preview{background:#d3cfca;border-color:#bcb7b2}
+#home.orvante-home .orvante-preview-index{background:#efedea}
+#home.orvante-home .orvante-preview-feed{background:#252422}
+#home.orvante-home .orvante-plate{background:#1d1b19e8}
+@media(max-width:760px){
+  #home.orvante-home .orvante-photo{
+    -webkit-mask-image:linear-gradient(90deg,transparent,#000 4%,#000 97%,transparent);
+    mask-image:linear-gradient(90deg,transparent,#000 4%,#000 97%,transparent)
+  }
 }
