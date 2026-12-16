@@ -21,7 +21,7 @@ export function PortfolioContact({ locale, invitation }: { locale: Locale; invit
   return <section id="contact" className="bg-secondary px-page py-section-sm" aria-labelledby="contact-title">
     <div className="studio-wrap mx-auto">
       <Badge variant="eyebrow">04 / {th ? "ติดต่อ" : "Contact"}</Badge>
-      <h2 id="contact-title" className="mt-control text-heading font-semibold">{th ? "มาคุยกันครับ" : "Let’s talk."}</h2>
+      <h2 id="contact-title" className="mt-control text-heading font-semibold">{th ? "ติดต่องาน" : "Contact me"}</h2>
       <p className="mt-content max-w-3xl text-body-lg text-secondary-foreground">{invitation}</p>
       <div className="mt-component flex flex-wrap items-center gap-content">
         <ContactLink variant="primary">{th ? "ส่งอีเมล" : "Send an email"}</ContactLink>

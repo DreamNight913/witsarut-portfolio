@@ -27,6 +27,7 @@ export function PortfolioProjectCard({ project, locale, number, lead = false }: 
     <div className="border-b border-border py-component">
       <p className="portfolio-accent-text text-caption font-bold">{lead ? (locale === "th" ? "งานแนะนำ" : "Featured") : String(number).padStart(2, "0")} / {project.category[locale]}</p>
       <h3 className="portfolio-work-heading mt-control">{title}</h3>
+      {project.contributionRole && <p className="portfolio-project-role mt-control text-body-sm text-secondary-foreground">{th ? "บทบาท: " : "Role: "}{project.contributionRole[locale]}</p>}
       <dl className="mt-content grid gap-control" data-project-facts>{facts.map(([label, value]) => <div className="studio-project-fact" key={label}><dt className="text-label font-semibold">{label}</dt><dd className="min-w-0 text-body-sm text-secondary-foreground">{value}</dd></div>)}</dl>
       <ArrowLink href={localizedPath(locale, projectPath(project.slug))} className="mt-content w-fit" variant="text">{label}</ArrowLink>
     </div>
